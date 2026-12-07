@@ -371,20 +371,23 @@ def build_bedrock(icons):
     os.makedirs(f"{B}/textures/zenith")
     os.makedirs(f"{B}/font")
     # glyph_E3.png : 16x16 cases de 16 px, case = U+E3xy
-    CELL = 16
+    # cases de 64 px (4x plus net) : Bedrock affiche toujours une case à la taille du texte
+    CELL, F = 64, 4
     sheet = Image.new("RGBA", (CELL * 16, CELL * 16), (0, 0, 0, 0))
 
-    def put(ch, img):
+    def put(ch, img, smooth=False):
         k = ord(ch) - 0xE300
         cx, cy = (k % 16) * CELL, (k // 16) * CELL
-        if img.height > CELL - 2 or img.width > CELL:
-            r = min((CELL - 2) / img.height, CELL / img.width)
+        if not smooth:
+            img = img.resize((img.width * F, img.height * F), Image.NEAREST)
+        if img.height > CELL - 2 * F or img.width > CELL:
+            r = min((CELL - 2 * F) / img.height, CELL / img.width)
             img = img.resize((max(1, round(img.width * r)), max(1, round(img.height * r))), Image.LANCZOS)
-        sheet.alpha_composite(img, (cx, cy + CELL - 2 - img.height))   # collé à gauche, posé en bas
+        sheet.alpha_composite(img, (cx, cy + CELL - 2 * F - img.height))   # collé à gauche, posé en bas
 
     logo = logo_cropped()
     for name in ("logo_tab", "logo_sb", "logo_menu", "logo_chat"):
-        put(GLYPHS[name], logo)
+        put(GLYPHS[name], logo, smooth=True)
     for rid, img in BADGES.items():
         chars = GLYPHS["rank_" + rid]
         for k, ch in enumerate(chars):
@@ -426,8 +429,11 @@ def build_bedrock(icons):
     for root, _, files in sorted(os.walk(B)):
         for fn in sorted(files):
             h.update(open(os.path.join(root, fn), "rb").read())
-    ver = [1, int(h.hexdigest()[:4], 16) % 1000, int(h.hexdigest()[4:8], 16) % 1000]
-    ns = uuid.UUID("6f1c8a52-3b0e-4c4e-9a57-2d7a3c1e9b10")
+    # version qui monte toujours (Bedrock garde l'ancien pack en cache sinon)
+    import time
+    t = time.gmtime()
+    ver = [2, t.tm_yday, t.tm_hour * 60 + t.tm_min]
+    ns = uuid.UUID("6f1c8a52-3b0e-4c4e-9a57-2d7a3c1e9b11")   # nouvel identifiant : force un nouveau téléchargement
     wj(f"{B}/manifest.json", {
         "format_version": 2,
         "header": {"name": "ZenithSMP", "description": "Pack officiel ZenithSMP",
