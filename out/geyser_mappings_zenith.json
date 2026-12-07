@@ -1,0 +1,101 @@
+{
+ "format_version": 2,
+ "items": {
+  "minecraft:netherite_sword": [
+   {
+    "type": "definition",
+    "model": "zenith:jackpot_sword",
+    "bedrock_identifier": "zenith:jackpot_sword",
+    "display_name": "Epee Jackpot",
+    "bedrock_options": {
+     "icon": "zenith_jackpot_sword",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:lifesteal_sword",
+    "bedrock_identifier": "zenith:lifesteal_sword",
+    "display_name": "Epee Lifesteal",
+    "bedrock_options": {
+     "icon": "zenith_lifesteal_sword",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:diamond_sword": [
+   {
+    "type": "definition",
+    "model": "zenith:dash_sword",
+    "bedrock_identifier": "zenith:dash_sword",
+    "display_name": "Epee Dash",
+    "bedrock_options": {
+     "icon": "zenith_dash_sword",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:netherite_pickaxe": [
+   {
+    "type": "definition",
+    "model": "zenith:wild_pickaxe",
+    "bedrock_identifier": "zenith:wild_pickaxe",
+    "display_name": "Pioche du Zenith",
+    "bedrock_options": {
+     "icon": "zenith_wild_pickaxe",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:netherite_shovel": [
+   {
+    "type": "definition",
+    "model": "zenith:wild_shovel",
+    "bedrock_identifier": "zenith:wild_shovel",
+    "display_name": "Pelle du Zenith",
+    "bedrock_options": {
+     "icon": "zenith_wild_shovel",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:netherite_axe": [
+   {
+    "type": "definition",
+    "model": "zenith:wild_axe",
+    "bedrock_identifier": "zenith:wild_axe",
+    "display_name": "Hache du Bucheron",
+    "bedrock_options": {
+     "icon": "zenith_wild_axe",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:netherite_hoe": [
+   {
+    "type": "definition",
+    "model": "zenith:wild_hoe",
+    "bedrock_identifier": "zenith:wild_hoe",
+    "display_name": "Houe du Fermier",
+    "bedrock_options": {
+     "icon": "zenith_wild_hoe",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ]
+ }
+}

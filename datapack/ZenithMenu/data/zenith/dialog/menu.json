@@ -1,0 +1,157 @@
+{
+ "type": "minecraft:multi_action",
+ "title": {
+  "text": "ZenithSMP",
+  "color": "#2FB8B8",
+  "bold": true
+ },
+ "external_title": {
+  "text": " ZenithSMP",
+  "color": "#2FB8B8"
+ },
+ "body": [
+  {
+   "type": "minecraft:plain_message",
+   "width": 290,
+   "contents": [
+    {
+     "text": "Raccourcis du serveur",
+     "color": "gray"
+    }
+   ]
+  }
+ ],
+ "can_close_with_escape": true,
+ "pause": false,
+ "after_action": "close",
+ "columns": 2,
+ "actions": [
+  {
+   "label": {
+    "text": "Spawn",
+    "color": "#7AF0FF"
+   },
+   "tooltip": {
+    "text": "Retour au spawn",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/spawn"
+   }
+  },
+  {
+   "label": {
+    "text": "Teleportation aleatoire",
+    "color": "#7AF0FF"
+   },
+   "tooltip": {
+    "text": "Part a l'aventure",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/rtp"
+   }
+  },
+  {
+   "label": {
+    "text": "Warzone",
+    "color": "#FF5A5A"
+   },
+   "tooltip": {
+    "text": "Zone PvP",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/warzone"
+   }
+  },
+  {
+   "label": {
+    "text": "Metiers",
+    "color": "#FFD966"
+   },
+   "tooltip": {
+    "text": "Ton metier, ton niveau, tes quetes",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/jobs"
+   }
+  },
+  {
+   "label": {
+    "text": "Team",
+    "color": "#9B5CFF"
+   },
+   "tooltip": {
+    "text": "Ta team",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/team"
+   }
+  },
+  {
+   "label": {
+    "text": "Hotel des ventes",
+    "color": "#FFD966"
+   },
+   "tooltip": {
+    "text": "Acheter et vendre",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/ah"
+   }
+  },
+  {
+   "label": {
+    "text": "Discord",
+    "color": "#8C9EFF"
+   },
+   "tooltip": {
+    "text": "Rejoins le Discord",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/discord"
+   }
+  },
+  {
+   "label": {
+    "text": "Aide",
+    "color": "#AAAAAA"
+   },
+   "tooltip": {
+    "text": "Liste des commandes",
+    "color": "gray"
+   },
+   "width": 140,
+   "action": {
+    "type": "run_command",
+    "command": "/help"
+   }
+  }
+ ],
+ "exit_action": {
+  "label": {
+   "text": "Retour",
+   "color": "gray"
+  },
+  "width": 200
+ }
+}

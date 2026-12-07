@@ -1,0 +1,357 @@
+"""Construit le resource pack Java de ZenithSMP.
+
+python3 build.py <dossier_alternate_3d_swords> <dossier_alternate_3d_tools>
+
+Sortie : out/ZenithPack/ (dossier) et out/ZenithPack.zip + sha1.
+Modèles 3D : "Alternate 3D Swords" et "Alternate 3D Tools" par keyschain / pikachurro (CC-BY 4.0),
+recolorés pour ZenithSMP. Voir CREDITS.txt.
+"""
+import colorsys
+import hashlib
+import json
+import os
+import shutil
+import sys
+import zipfile
+
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "src")
+OUT = os.path.join(HERE, "out")
+PACK = os.path.join(OUT, "ZenithPack")
+SWORDS, TOOLS = sys.argv[1], sys.argv[2]
+
+# ---------------------------------------------------------------- caractères
+# Plage U+E300.. : libre côté Java, et côté Bedrock elle tombe dans glyph_E3.png
+GLYPHS = {
+    "logo_tab": "",
+    "logo_sb": "",
+    "logo_menu": "",
+    "logo_chat": "",
+}
+RANKS = [  # id, texte, couleur haut, couleur bas
+    ("owner", "OWNER", (232, 72, 64), (150, 30, 30)),
+    ("admin", "ADMIN", (255, 120, 40), (180, 60, 10)),
+    ("mod", "MODO", (70, 140, 255), (30, 70, 180)),
+    ("helper", "HELPER", (70, 215, 120), (25, 130, 60)),
+    ("builder", "BUILDER", (255, 210, 70), (190, 130, 20)),
+    ("vip", "VIP", (40, 200, 200), (10, 110, 120)),
+    ("default", "JOUEUR", (150, 150, 160), (85, 85, 95)),
+]
+# un badge = plusieurs caractères qui se suivent (morceaux de l'image d'au plus 11 px de large) :
+# sur Bedrock chaque caractère est une case carrée, un badge entier y serait minuscule.
+# Les caractères sont attribués dans build_fonts, une fois la largeur des badges connue.
+PART_W = 11
+
+# matériau Java de base et nom affiché (pour Geyser)
+BASE = {
+    "jackpot_sword": ("minecraft:netherite_sword", "Epee Jackpot"),
+    "lifesteal_sword": ("minecraft:netherite_sword", "Epee Lifesteal"),
+    "dash_sword": ("minecraft:diamond_sword", "Epee Dash"),
+    "wild_pickaxe": ("minecraft:netherite_pickaxe", "Pioche du Zenith"),
+    "wild_shovel": ("minecraft:netherite_shovel", "Pelle du Zenith"),
+    "wild_axe": ("minecraft:netherite_axe", "Hache du Bucheron"),
+    "wild_hoe": ("minecraft:netherite_hoe", "Houe du Fermier"),
+}
+
+# ---------------------------------------------------------------- objets
+# id : (fichier modèle source, texture source, couleur cible ou None)
+ITEMS = {
+    "jackpot_sword": (f"{SWORDS}/assets/minecraft/models/item/golden_sword.json", "golden_sword", None),
+    "lifesteal_sword": (f"{SWORDS}/assets/minecraft/models/item/iron_sword.json", "iron_sword", (235, 45, 50)),
+    "dash_sword": (f"{SWORDS}/assets/minecraft/models/item/diamond_sword.json", "diamond_sword", (60, 150, 255)),
+    "wild_pickaxe": (f"{TOOLS}/assets/minecraft/models/item/netherite_pickaxe.json", "netherite_pickaxe", (30, 200, 190)),
+    "wild_shovel": (f"{TOOLS}/assets/minecraft/models/item/iron_shovel.json", "iron_shovel", (30, 200, 190)),
+    "wild_axe": (f"{TOOLS}/assets/minecraft/models/item/netherite_axe.json", "netherite_axe", (30, 200, 190)),
+    "wild_hoe": (f"{TOOLS}/assets/minecraft/models/item/netherite_hoe.json", "netherite_pickaxe", (30, 200, 190)),
+}
+
+
+def wj(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+def tex_path(root, name):
+    for base in (SWORDS, TOOLS):
+        p = f"{base}/assets/minecraft/textures/item/{name}.png"
+        if os.path.exists(p):
+            return p
+    raise FileNotFoundError(name)
+
+
+def is_handle(r, g, b):
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    return 0.02 <= h <= 0.14 and s > 0.30 and v < 0.80
+
+
+def recolor(img, target):
+    th, ts, tv = colorsys.rgb_to_hsv(*(c / 255 for c in target))
+    img = img.convert("RGBA")
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            if a == 0 or is_handle(r, g, b):
+                continue
+            h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            # garde la lumière d'origine, prend la teinte cible ; les noirs restent noirs
+            nv = min(1.0, v * (0.55 + 0.6 * tv))
+            ns = ts * (0.55 + 0.45 * min(1.0, v * 1.4)) if v > 0.08 else s
+            nr, ng, nb = colorsys.hsv_to_rgb(th, ns, nv)
+            px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), a)
+    return img
+
+
+def build_items():
+    for iid, (model_src, tex, color) in ITEMS.items():
+        m = json.load(open(model_src))
+        img = Image.open(tex_path(None, tex))
+        if color:
+            img = recolor(img, color)
+        os.makedirs(f"{PACK}/assets/zenith/textures/item", exist_ok=True)
+        img.save(f"{PACK}/assets/zenith/textures/item/{iid}.png")
+        key = next(k for k in m["textures"] if k != "particle")
+        m["textures"] = {key: f"zenith:item/{iid}", "particle": f"zenith:item/{iid}"}
+        m.pop("groups", None)
+        m["credit"] = "Alternate 3D Swords/Tools - keyschain & pikachurro (CC-BY 4.0), recolore pour ZenithSMP"
+        wj(f"{PACK}/assets/zenith/models/item/{iid}.json", m)
+        wj(f"{PACK}/assets/zenith/items/{iid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/{iid}"}})
+
+
+# ---------------------------------------------------------------- polices
+def logo_cropped():
+    im = Image.open(os.path.join(SRC, "logo.png")).convert("RGBA")
+    return im.crop(im.split()[3].getbbox())
+
+
+def fit_h(im, h):
+    w = round(im.width * h / im.height)
+    return im.resize((w, h), Image.LANCZOS)
+
+
+def mc_font():
+    """Glyphes ASCII 8x8 de Minecraft lus dans le jeu installé (seulement pour dessiner les badges)."""
+    import io
+    jar = os.path.expanduser("~/.minecraft/versions/26.3/26.3.jar")
+    with zipfile.ZipFile(jar) as z:
+        return Image.open(io.BytesIO(z.read("assets/minecraft/textures/font/ascii.png"))).convert("RGBA")
+
+
+def text_width(font, s):
+    w = 0
+    for ch in s:
+        if ch == " ":
+            w += 4
+            continue
+        c = ord(ch)
+        cell = font.crop(((c % 16) * 8, (c // 16) * 8, (c % 16) * 8 + 8, (c // 16) * 8 + 8))
+        bb = cell.split()[3].getbbox()
+        w += (bb[2] if bb else 0) + 1
+    return w - 1
+
+
+def draw_text(img, font, s, x, y, color):
+    for ch in s:
+        if ch == " ":
+            x += 4
+            continue
+        c = ord(ch)
+        cell = font.crop(((c % 16) * 8, (c // 16) * 8, (c % 16) * 8 + 8, (c // 16) * 8 + 8))
+        bb = cell.split()[3].getbbox()
+        mask = cell.split()[3]
+        solid = Image.new("RGBA", cell.size, color)
+        img.paste(solid, (x, y), mask)
+        x += (bb[2] if bb else 0) + 1
+
+
+def rank_badge(font, text, top, bottom):
+    tw = text_width(font, text)
+    w, h = tw + 6, 11
+    n = -(-w // PART_W)
+    w = n * PART_W           # coupable en n morceaux de PART_W
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for y in range(h):
+        t = y / (h - 1)
+        c = tuple(int(top[i] * (1 - t) + bottom[i] * t) for i in range(3)) + (255,)
+        d.line([(1, y), (w - 2, y)], fill=c)
+    dark = tuple(int(c * 0.45) for c in bottom) + (255,)
+    d.line([(1, 0), (w - 2, 0)], fill=dark)
+    d.line([(1, h - 1), (w - 2, h - 1)], fill=dark)
+    d.line([(0, 1), (0, h - 2)], fill=dark)
+    d.line([(w - 1, 1), (w - 1, h - 2)], fill=dark)
+    x0 = (w - tw) // 2
+    draw_text(img, font, text, x0 + 1, 3, dark)      # ombre
+    draw_text(img, font, text, x0, 2, (255, 255, 255, 255))
+    return img
+
+
+BADGES = {}
+
+
+def build_fonts():
+    tdir = f"{PACK}/assets/zenith/textures/font"
+    os.makedirs(tdir, exist_ok=True)
+    logo = logo_cropped()
+    providers = []
+
+    def add(name, img, height, ascent):
+        img.save(f"{tdir}/{name}.png")
+        providers.append({"type": "bitmap", "file": f"zenith:font/{name}.png",
+                          "height": height, "ascent": ascent, "chars": [GLYPHS[name]]})
+
+    add("logo_tab", fit_h(logo, 256), 64, 7)        # en haut du tab, descend sur 7 lignes
+    add("logo_sb", fit_h(logo, 160), 40, 38)        # au-dessus du titre du scoreboard
+    add("logo_menu", fit_h(logo, 160), 40, 30)      # titre du menu Echap
+    add("logo_chat", fit_h(logo, 64), 9, 8)         # petit logo dans le chat
+
+    font = mc_font()
+    nxt = 0xE310
+    for rid, text, top, bottom in RANKS:
+        img = rank_badge(font, text, top, bottom)
+        n = img.width // PART_W
+        GLYPHS["rank_" + rid] = "".join(chr(nxt + k) for k in range(n))
+        nxt += n
+        BADGES[rid] = img
+        # Java : le 1er caractère porte le badge entier (sinon 1 px de vide entre les morceaux),
+        # les suivants ne prennent pas de place. Bedrock utilise les morceaux (build_bedrock).
+        chars = GLYPHS["rank_" + rid]
+        img.save(f"{tdir}/rank_{rid}.png")
+        providers.append({"type": "bitmap", "file": f"zenith:font/rank_{rid}.png",
+                          "height": 11, "ascent": 9, "chars": [chars[0]]})
+        if len(chars) > 1:
+            providers.append({"type": "space", "advances": {c: 0 for c in chars[1:]}})
+
+    vanilla = {"providers": [
+        {"type": "reference", "id": "minecraft:include/space"},
+        {"type": "reference", "id": "minecraft:include/default", "filter": {"uniform": False}},
+        {"type": "reference", "id": "minecraft:include/unifont"},
+    ]}
+    vanilla["providers"] = providers + vanilla["providers"]
+    wj(f"{PACK}/assets/minecraft/font/default.json", vanilla)
+
+
+# ---------------------------------------------------------------- textes du jeu
+def build_lang():
+    t = {"menu.game": GLYPHS["logo_menu"], "menu.paused": GLYPHS["logo_menu"]}
+    for lang in ("fr_fr", "en_us", "fr_ca"):
+        wj(f"{PACK}/assets/minecraft/lang/{lang}.json", t)
+
+
+def build_meta():
+    wj(f"{PACK}/pack.mcmeta", {"pack": {
+        "description": "§3§lZenithSMP §7- pack officiel",
+        "pack_format": 97, "min_format": 97, "max_format": [97, 1]}})
+    fit_h(logo_cropped(), 128).save(f"{PACK}/pack.png")
+    with open(f"{PACK}/CREDITS.txt", "w", encoding="utf-8") as f:
+        f.write("Modeles 3D des epees et outils :\n"
+                "  Alternate 3D Swords et Alternate 3D Tools, par keyschain (modeles de pikachurro)\n"
+                "  https://modrinth.com/resourcepack/alternate-3d-swords\n"
+                "  https://modrinth.com/resourcepack/alternate-3d-tools\n"
+                "  Licence CC-BY 4.0 : https://creativecommons.org/licenses/by/4.0/\n"
+                "  Modifications : textures recolorees, renommees pour ZenithSMP.\n\n"
+                "Logo et badges de grade : ZenithSMP.\n")
+
+
+def build_bedrock(icons):
+    """Pack Bedrock (.mcpack) pour Geyser + correspondances des objets."""
+    import uuid
+    B = os.path.join(OUT, "ZenithPack-bedrock")
+    shutil.rmtree(B, ignore_errors=True)
+    os.makedirs(f"{B}/textures/zenith")
+    os.makedirs(f"{B}/font")
+    # glyph_E3.png : 16x16 cases de 16 px, case = U+E3xy
+    CELL = 16
+    sheet = Image.new("RGBA", (CELL * 16, CELL * 16), (0, 0, 0, 0))
+
+    def put(ch, img):
+        k = ord(ch) - 0xE300
+        cx, cy = (k % 16) * CELL, (k // 16) * CELL
+        if img.height > CELL - 2 or img.width > CELL:
+            r = min((CELL - 2) / img.height, CELL / img.width)
+            img = img.resize((max(1, round(img.width * r)), max(1, round(img.height * r))), Image.LANCZOS)
+        sheet.alpha_composite(img, (cx, cy + CELL - 2 - img.height))   # collé à gauche, posé en bas
+
+    logo = logo_cropped()
+    for name in ("logo_tab", "logo_sb", "logo_menu", "logo_chat"):
+        put(GLYPHS[name], logo)
+    for rid, img in BADGES.items():
+        chars = GLYPHS["rank_" + rid]
+        for k, ch in enumerate(chars):
+            put(ch, img.crop((k * PART_W, 0, (k + 1) * PART_W, img.height)))
+    sheet.save(f"{B}/font/glyph_E3.png")
+
+    tex = {}
+    mappings = {}
+    for iid, (java_item, display) in BASE.items():
+        icon = Image.open(os.path.join(icons, iid + ".png")).convert("RGBA")
+        icon = icon.crop(icon.split()[3].getbbox())
+        side = max(icon.size)
+        sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        sq.alpha_composite(icon, ((side - icon.width) // 2, (side - icon.height) // 2))
+        sq.resize((64, 64), Image.LANCZOS).save(f"{B}/textures/zenith/{iid}.png")
+        tex["zenith_" + iid] = {"textures": f"textures/zenith/{iid}"}
+        mappings.setdefault(java_item, []).append({
+            "type": "definition",
+            "model": "zenith:" + iid,
+            "bedrock_identifier": "zenith:" + iid,
+            "display_name": display,
+            "bedrock_options": {"icon": "zenith_" + iid, "allow_offhand": True, "display_handheld": True,
+                                "creative_category": "equipment"},
+        })
+    wj(f"{B}/textures/item_texture.json", {"resource_pack_name": "zenith", "texture_name": "atlas.items",
+                                            "texture_data": tex})
+    fit_h(logo, 128).save(f"{B}/pack_icon.png")
+    # la version change avec le contenu, sinon les joueurs gardent l'ancien pack en cache
+    h = hashlib.sha1()
+    for root, _, files in sorted(os.walk(B)):
+        for fn in sorted(files):
+            h.update(open(os.path.join(root, fn), "rb").read())
+    ver = [1, int(h.hexdigest()[:4], 16) % 1000, int(h.hexdigest()[4:8], 16) % 1000]
+    ns = uuid.UUID("6f1c8a52-3b0e-4c4e-9a57-2d7a3c1e9b10")
+    wj(f"{B}/manifest.json", {
+        "format_version": 2,
+        "header": {"name": "ZenithSMP", "description": "Pack officiel ZenithSMP",
+                   "uuid": str(uuid.uuid5(ns, "header")), "version": ver, "min_engine_version": [1, 21, 0]},
+        "modules": [{"type": "resources", "uuid": str(uuid.uuid5(ns, "resources")), "version": ver}],
+    })
+    mp = os.path.join(OUT, "ZenithPack.mcpack")
+    if os.path.exists(mp):
+        os.remove(mp)
+    with zipfile.ZipFile(mp, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(B):
+            for fn in sorted(files):
+                full = os.path.join(root, fn)
+                z.write(full, os.path.relpath(full, B))
+    wj(os.path.join(OUT, "geyser_mappings_zenith.json"), {"format_version": 2, "items": mappings})
+    print("mcpack", mp, os.path.getsize(mp), "version", ver)
+
+
+def zip_pack():
+    zp = os.path.join(OUT, "ZenithPack.zip")
+    if os.path.exists(zp):
+        os.remove(zp)
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(PACK):
+            for fn in sorted(files):
+                full = os.path.join(root, fn)
+                info = zipfile.ZipInfo(os.path.relpath(full, PACK), (2026, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, open(full, "rb").read())
+    sha = hashlib.sha1(open(zp, "rb").read()).hexdigest()
+    open(os.path.join(OUT, "ZenithPack.sha1"), "w").write(sha + "\n")
+    wj(os.path.join(OUT, "glyphs.json"), GLYPHS)
+    print("zip", zp, os.path.getsize(zp), "sha1", sha)
+
+
+if __name__ == "__main__":
+    shutil.rmtree(PACK, ignore_errors=True)
+    build_items()
+    build_fonts()
+    build_lang()
+    build_meta()
+    zip_pack()
+    build_bedrock(os.path.join(SRC, "icons"))
