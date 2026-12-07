@@ -474,14 +474,29 @@ class Furni:
         return self.m.center_cube(name, center, size, self.tiles(spec), "main", rotation=rot, origin=origin)
 
     def cyl(self, name, cx, cz, y0, h, r, spec, n=2, top=None):
-        """Cylindre approché : n pavés tournés autour de Y (octogone pour n=2).
-        Seul le premier garde le dessus et le dessous (sinon faces superposées qui scintillent)."""
-        for i in range(n):
-            s = dict(spec) if isinstance(spec, dict) else {"side": spec, "ud": top or spec}
-            if i:
-                s["up"] = s["down"] = None
-            k = 0.002 * i   # décale un peu les copies
-            self.c(name, (cx, y0 + h / 2, cz), (r * 1.85 - k, h - k, r * 1.85 - k), s, rot=(0, i * 90 / n, 0))
+        """Cylindre approché par un octogone régulier (rayon intérieur ~r) : 4 pavés,
+        deux droits en croix et deux tournés de 45°. Chaque face extérieure tombe sur un côté
+        de l'octogone (l'ancienne version, 2 carrés, donnait une étoile à 8 branches)."""
+        a = r * 0.95
+        t = a * 0.4142          # demi-côté de l'octogone (tan 22.5°)
+        k = 0
+        for rot in (0, 45):
+            for sx, sz in ((a, t), (t, a)):
+                sp = dict(spec) if isinstance(spec, dict) else {"side": spec, "ud": top or spec}
+                k += 1
+                d = 0.004 * k   # dessus/dessous à des hauteurs un peu différentes : pas de scintillement
+                self.c(name, (cx, y0 + h / 2, cz), (sx * 2, h - d, sz * 2), sp, rot=(0, rot, 0))
+
+    def cyl_x(self, name, cy, cz, x0, l, r, spec):
+        """Même octogone, couché le long de X (tonneaux)."""
+        a = r * 0.95
+        t = a * 0.4142
+        k = 0
+        for rot in (0, 45):
+            for sy, sz in ((a, t), (t, a)):
+                k += 1
+                d = 0.004 * k
+                self.c(name, (x0 + l / 2, cy, cz), (l - d, sy * 2, sz * 2), dict(spec), rot=(rot, 0, 0), origin=(0, cy, cz))
 
     def texture(self):
         tiles = [MATS[n](random.Random(self.id + n)) for n in self.names]
@@ -557,14 +572,11 @@ def f_verre_vin(f):
 
 
 def barrel_lying(f, s=1.0, y=0.0, liquid="biere"):
-    for i in range(2):
-        ends = "chene_bout" if i == 0 else None
-        f.c("douelles", (0, y + 6 * s, 0), (12 * s - i * 0.01, 11 * s, 11 * s), {"side": "chene", "east": ends, "west": ends},
-            rot=(i * 45, 0, 0), origin=(0, y + 6 * s, 0))
+    cy = y + 6 * s
+    f.cyl_x("douelles", cy, 0, -6 * s, 12 * s, 5.6 * s, {"side": "chene", "east": "chene_bout", "west": "chene_bout"})
+    f.cyl_x("ventre", cy, 0, -3 * s, 6 * s, 5.9 * s, {"side": "chene", "east": None, "west": None})
     for x in (-4, 4):
-        for i in range(2):
-            f.c("cerclage", (x * s, y + 6 * s, 0), (1 * s, 11.6 * s, 11.6 * s), {"side": "fer_noir", "east": None, "west": None},
-                rot=(i * 45, 0, 0), origin=(0, y + 6 * s, 0))
+        f.cyl_x("cerclage", cy, 0, x * s - 0.5 * s, 1 * s, 6.05 * s, {"side": "fer_noir", "east": "fer_noir", "west": "fer_noir"})
     f.c("robinet", (-6.6 * s, y + 3 * s, 0), (1.6 * s, 1 * s, 1 * s), {"all": "cuivre"})
     f.c("robinet", (-7.2 * s, y + 2.2 * s, 0), (0.8 * s, 1.6 * s, 0.8 * s), {"all": "cuivre"})
 
