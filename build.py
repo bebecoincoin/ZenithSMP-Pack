@@ -430,6 +430,7 @@ def build_bedrock(icons):
         for fn in sorted(files):
             h.update(open(os.path.join(root, fn), "rb").read())
     bedrock_attachables(B)
+    bedrock_blocks(B)
     # version qui monte toujours (Bedrock garde l'ancien pack en cache sinon)
     import time
     t = time.gmtime()
@@ -576,6 +577,126 @@ def bedrock_attachables(B):
     print("Bedrock 3D en main :", n)
 
 
+INSTRUMENTS = ["basedrum", "snare", "hat", "bass", "flute", "bell", "guitar", "chime", "xylophone",
+               "iron_xylophone", "cow_bell", "didgeridoo", "bit", "banjo", "pling", "trumpet", "trumpet_exposed",
+               "trumpet_oxidized", "trumpet_weathered", "zombie", "skeleton", "creeper", "dragon",
+               "wither_skeleton", "piglin", "custom_head"]   # "harp" (défaut) reste au vanilla
+ALL_INSTRUMENTS = ["harp"] + INSTRUMENTS
+BLOCKS = {}   # id -> {"model": chemin modèle item, "tex": chemin texture, "states": [4 états], "light": n}
+
+
+def note_state(k):
+    return f"instrument={INSTRUMENTS[k // 25]},note={k % 25},powered=true"
+
+
+def build_furniture_blocks():
+    """Meubles et box en blocs de note (méthode Nexo) : Java via blockstate, Bedrock via Geyser (custom blocks).
+    Direction d (0..3) = rotation y de 90*d ; le devant du modèle regarde le nord à d=0."""
+    A = os.path.join(PACK, "assets", "zenith")
+    reg = json.load(open(os.path.join(OUT, "furniture.json")))
+    entries = [(f"crate_{n}", f"item/crate/{n}_full", 0) for n in reg["crates"]]
+    entries += [(f"f_{fid}", f"item/furniture/{fid}", int(info.get("light", 0))) for fid, info in reg["furniture"].items()]
+    variants = {}
+    k = 0
+    os.makedirs(f"{A}/models/block/meuble", exist_ok=True)
+    os.makedirs(f"{A}/textures/block/meuble", exist_ok=True)
+    for bid, mpath, light in entries:
+        j = json.load(open(f"{A}/models/{mpath}.json"))
+        tex = [v for kk, v in j["textures"].items() if kk != "particle"][0]
+        tname = tex.split(":", 1)[1].replace("/", "_")
+        shutil.copy(f"{A}/textures/{tex.split(':', 1)[1]}.png", f"{A}/textures/block/meuble/{tname}.png")
+        jb = {kk: v for kk, v in j.items() if kk not in ("display", "gui_light")}
+        jb["ambientocclusion"] = False
+        jb["textures"] = {kk: f"zenith:block/meuble/{tname}" for kk in j["textures"]}
+        wj(f"{A}/models/block/meuble/{bid}.json", jb)
+        states = []
+        for d in range(4):
+            st = note_state(k)
+            k += 1
+            states.append(st)
+            v = {"model": f"zenith:block/meuble/{bid}"}
+            if d:
+                v["y"] = 90 * d
+            variants[st] = v
+        BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states, "light": light}
+    # blockstate complet : tous les autres états restent le bloc de note vanilla
+    full = {}
+    for ins in ALL_INSTRUMENTS:
+        for note in range(25):
+            for pw in ("false", "true"):
+                st = f"instrument={ins},note={note},powered={pw}"
+                full[st] = variants.get(st, {"model": "minecraft:block/note_block"})
+    os.makedirs(f"{PACK}/assets/minecraft/blockstates", exist_ok=True)
+    wj(f"{PACK}/assets/minecraft/blockstates/note_block.json", {"variants": full})
+    reg["blocks"] = {bid: b["states"] for bid, b in BLOCKS.items()}
+    wj(os.path.join(OUT, "furniture.json"), reg)
+    print("blocs meubles :", len(BLOCKS), "états", k)
+
+
+def bedrock_blocks(B):
+    """Côté Bedrock : géométries, textures terrain et correspondances Geyser des blocs de note."""
+    A = os.path.join(PACK, "assets", "zenith")
+    os.makedirs(f"{B}/models/blocks", exist_ok=True)
+    os.makedirs(f"{B}/textures/zenith/blocks", exist_ok=True)
+    r4 = lambda v: round(v * 10000) / 10000
+    terrain = {}
+    overrides = {}
+    first = None
+    for bid, b in BLOCKS.items():
+        j = json.load(open(f"{A}/models/{b['model']}.json"))
+        shutil.copy(f"{A}/textures/{b['tex'].split(':', 1)[1]}.png", f"{B}/textures/zenith/blocks/{bid}.png")
+        terrain[f"zenith_{bid}"] = {"textures": f"textures/zenith/blocks/{bid}"}
+        # Bedrock : géométrie dans 30x30x30 px (x,z dans -15..15, y dans 0..30) -> on réduit si besoin
+        xs, ys, zs = [], [], []
+        for e in j["elements"]:
+            for p in (e["from"], e["to"]):
+                xs.append(p[0] - 8); ys.append(p[1]); zs.append(p[2] - 8)
+        sc = min(1.0, 14.9 / max(1e-6, max(abs(v) for v in xs + zs)), 29.9 / max(1e-6, max(ys)))
+        dy = -min(0.0, min(ys))
+        T = lambda p: [8 + (p[0] - 8) * sc, (p[1] + dy) * sc, 8 + (p[2] - 8) * sc]
+        plain, groups = [], {}
+        for e in j["elements"]:
+            fr, to = T(e["from"]), T(e["to"])
+            cube = {"origin": [r4(-to[0] + 8), r4(fr[1]), r4(fr[2] - 8)],
+                    "size": [r4(to[0] - fr[0]), r4(to[1] - fr[1]), r4(to[2] - fr[2])], "uv": {}}
+            for face, fd in e.get("faces", {}).items():
+                u0, v0, u1, v1 = fd.get("uv", [0, 0, 16, 16])
+                if face in ("up", "down"):
+                    cube["uv"][face] = {"uv": [r4(u1), r4(v1)], "uv_size": [r4(u0 - u1), r4(v0 - v1)]}
+                else:
+                    cube["uv"][face] = {"uv": [r4(u0), r4(v0)], "uv_size": [r4(u1 - u0), r4(v1 - v0)]}
+            r = e.get("rotation")
+            if r and r.get("angle"):
+                o = T(r.get("origin", [8, 8, 8]))
+                groups.setdefault((r["axis"], r["angle"], tuple(round(v, 4) for v in o)), []).append(cube)
+            else:
+                plain.append(cube)
+        bones = [{"name": "root", "pivot": [0, 0, 0], "cubes": plain}]
+        for i, ((ax, ang, o), cubes) in enumerate(groups.items()):
+            rot = {"x": [-ang, 0, 0], "y": [0, -ang, 0], "z": [0, 0, ang]}[ax]
+            bones.append({"name": f"r{i}", "parent": "root", "pivot": [r4(-o[0] + 8), r4(o[1]), r4(o[2] - 8)],
+                          "rotation": rot, "cubes": cubes})
+        geo = f"geometry.zenith.{bid}"
+        wj(f"{B}/models/blocks/{bid}.geo.json", {"format_version": "1.16.0", "minecraft:geometry": [{
+            "description": {"identifier": geo, "texture_width": 16, "texture_height": 16,
+                            "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]},
+            "bones": bones}]})
+        mat = {"*": {"texture": f"zenith_{bid}", "render_method": "alpha_test", "face_dimming": True, "ambient_occlusion": False}}
+        for d, st in enumerate(b["states"]):
+            ov = {"geometry": geo, "material_instances": mat,
+                  "transformation": {"rotation": [0, (360 - 90 * d) % 360, 0]}}
+            if b["light"]:
+                ov["light_emission"] = b["light"]
+            overrides[st] = ov
+        first = first or (geo, mat)
+    wj(f"{B}/textures/terrain_texture.json", {"resource_pack_name": "zenith", "texture_name": "atlas.terrain",
+                                             "padding": 8, "num_mip_levels": 4, "texture_data": terrain})
+    wj(os.path.join(OUT, "geyser_blocks_zenith.json"), {"format_version": 1, "blocks": {"minecraft:note_block": {
+        "name": "zenith_meuble", "display_name": "Meuble ZenithSMP", "geometry": first[0], "material_instances": first[1],
+        "included_in_creative_inventory": False, "only_override_states": True, "state_overrides": overrides}}})
+    print("Bedrock blocs :", len(overrides), "états")
+
+
 def legacy_rotations():
     """Rotations au format classique (un seul axe, -45/-22.5/0/22.5/45).
     Le format x/y/z de 26.x n'est pas lu par tous les clients (ex. clients modifiés) : modèle rose/noir."""
@@ -635,5 +756,6 @@ if __name__ == "__main__":
     build_lang()
     build_meta()
     legacy_rotations()
+    build_furniture_blocks()
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
