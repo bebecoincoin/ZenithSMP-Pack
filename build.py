@@ -429,6 +429,7 @@ def build_bedrock(icons):
     for root, _, files in sorted(os.walk(B)):
         for fn in sorted(files):
             h.update(open(os.path.join(root, fn), "rb").read())
+    bedrock_attachables(B)
     # version qui monte toujours (Bedrock garde l'ancien pack en cache sinon)
     import time
     t = time.gmtime()
@@ -467,6 +468,112 @@ def zip_pack():
     open(os.path.join(OUT, "ZenithPack.sha1"), "w").write(sha + "\n")
     wj(os.path.join(OUT, "glyphs.json"), GLYPHS)
     print("zip", zp, os.path.getsize(zp), "sha1", sha)
+
+
+def bedrock_attachables(B):
+    """Objets tenus en main en 3D sur Bedrock : géométrie + animations + attachable (méthode java2bedrock)."""
+    A = os.path.join(PACK, "assets", "zenith")
+    held = [i for i in BASE if i.endswith("_sword") or i.startswith("wild_") or i.startswith("key_")]
+    for d in ("models/entity", "animations", "attachables", "textures/zenith/models"):
+        os.makedirs(f"{B}/{d}", exist_ok=True)
+    r4 = lambda v: round(v * 10000) / 10000
+
+    def bed_rot(ax, ang):
+        return {"x": [-ang, 0, 0], "y": [0, -ang, 0], "z": [0, 0, ang]}[ax]
+
+    def piv(o):
+        return [r4(-o[0] + 8), r4(o[1]), r4(o[2] - 8)]
+
+    n = 0
+    for iid in held:
+        item = json.load(open(f"{A}/items/{iid}.json"))
+        mid = item["model"]["model"].split(":", 1)[1]
+        j = json.load(open(f"{A}/models/{mid}.json"))
+        tex = [v for k, v in j.get("textures", {}).items() if k != "particle"][0]
+        tns, tpath = tex.split(":", 1)
+        shutil.copy(f"{PACK}/assets/{tns}/textures/{tpath}.png", f"{B}/textures/zenith/models/{iid}.png")
+        geo = f"geometry.zenith.{iid}"
+        plain, groups = [], {}
+        for e in j["elements"]:
+            fr, to = e["from"], e["to"]
+            cube = {"origin": [r4(-to[0] + 8), r4(fr[1]), r4(fr[2] - 8)],
+                    "size": [r4(to[0] - fr[0]), r4(to[1] - fr[1]), r4(to[2] - fr[2])], "uv": {}}
+            for face, fd in e.get("faces", {}).items():
+                u0, v0, u1, v1 = fd.get("uv", [0, 0, 16, 16])
+                xs = max(-1, min(1, u1 - u0)); ys = max(-1, min(1, v1 - v0))
+                if face in ("up", "down"):
+                    cube["uv"][face] = {"uv": [r4(u1 - 0.016 * xs), r4(v1 - 0.016 * ys)],
+                                        "uv_size": [r4(u0 - u1 + 0.016 * xs), r4(v0 - v1 + 0.016 * ys)]}
+                else:
+                    cube["uv"][face] = {"uv": [r4(u0 + 0.016 * xs), r4(v0 + 0.016 * ys)],
+                                        "uv_size": [r4(u1 - u0 - 0.016 * xs), r4(v1 - v0 - 0.016 * ys)]}
+            r = e.get("rotation")
+            if r and r.get("angle"):
+                key = (r["axis"], r["angle"], tuple(r.get("origin", [8, 8, 8])))
+                groups.setdefault(key, []).append(cube)
+            else:
+                plain.append(cube)
+        bones = [{"name": "geyser_custom", "binding": "c.item_slot == 'head' ? 'head' : q.item_slot_to_bone_name(c.item_slot)", "pivot": [0, 8, 0]},
+                 {"name": "geyser_custom_x", "parent": "geyser_custom", "pivot": [0, 8, 0]},
+                 {"name": "geyser_custom_y", "parent": "geyser_custom_x", "pivot": [0, 8, 0]},
+                 {"name": "geyser_custom_z", "parent": "geyser_custom_y", "pivot": [0, 8, 0], "cubes": plain}]
+        for k, ((ax, ang, org), cubes) in enumerate(groups.items()):
+            bones.append({"name": f"rot_{k + 1}", "parent": "geyser_custom_z", "pivot": piv(org), "rotation": bed_rot(ax, ang), "cubes": cubes})
+        wj(f"{B}/models/entity/{iid}.geo.json", {"format_version": "1.16.0", "minecraft:geometry": [{
+            "description": {"identifier": geo, "texture_width": 16, "texture_height": 16,
+                            "visible_bounds_width": 4, "visible_bounds_height": 4.5, "visible_bounds_offset": [0, 0.75, 0]},
+            "bones": bones}]})
+
+        d = j.get("display", {})
+
+        def hand(key, mirror):
+            t = d.get(key, {})
+            rot, tr, sc = t.get("rotation"), t.get("translation"), t.get("scale")
+            x = {}
+            if rot: x["rotation"] = [-rot[0], 0, 0]
+            if tr: x["position"] = [tr[0] if mirror else -tr[0], tr[1], tr[2]]
+            if sc: x["scale"] = sc
+            b = {"geyser_custom": {"rotation": [90, 0, 0], "position": [0, 13, -3]}}
+            if x: b["geyser_custom_x"] = x
+            if rot:
+                b["geyser_custom_y"] = {"rotation": [0, -rot[1], 0]}
+                b["geyser_custom_z"] = {"rotation": [0, 0, rot[2]]}
+            return {"loop": True, "bones": b}
+
+        def first(key, mirror):
+            t = d.get(key, {})
+            rot, tr, sc = t.get("rotation"), t.get("translation"), t.get("scale")
+            x = {"rotation": [-rot[0], 0, 0] if rot else [0.1, 0.1, 0.1]}
+            if tr: x["position"] = [tr[0] if mirror else -tr[0], tr[1], -tr[2]]
+            if sc: x["scale"] = sc
+            b = {"geyser_custom": {"rotation": [90, 60, -40], "position": [4, 10, 4], "scale": 1.5}, "geyser_custom_x": x}
+            if rot:
+                b["geyser_custom_y"] = {"rotation": [0, -rot[1], 0]}
+                b["geyser_custom_z"] = {"rotation": [0, 0, rot[2]]}
+            return {"loop": True, "bones": b}
+
+        pre = f"animation.zenith.{iid}"
+        wj(f"{B}/animations/{iid}.animation.json", {"format_version": "1.8.0", "animations": {
+            pre + ".tp_main": hand("thirdperson_righthand", False),
+            pre + ".tp_off": hand("thirdperson_lefthand", True),
+            pre + ".fp_main": first("firstperson_righthand", False),
+            pre + ".fp_off": first("firstperson_lefthand", True),
+            pre + ".hide": {"loop": True, "bones": {"geyser_custom": {"scale": 0}}},
+        }})
+        wj(f"{B}/attachables/{iid}.attachable.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {
+            "identifier": "zenith:" + iid,
+            "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"},
+            "textures": {"default": f"textures/zenith/models/{iid}", "enchanted": "textures/misc/enchanted_item_glint"},
+            "geometry": {"default": geo},
+            "scripts": {"pre_animation": ["v.main_hand = c.item_slot == 'main_hand';", "v.off_hand = c.item_slot == 'off_hand';", "v.head = c.item_slot == 'head';"],
+                        "animate": [{"tp_main": "v.main_hand && !c.is_first_person"}, {"tp_off": "v.off_hand && !c.is_first_person"},
+                                    {"fp_main": "v.main_hand && c.is_first_person"}, {"fp_off": "v.off_hand && c.is_first_person"},
+                                    {"hide": "v.head"}]},
+            "animations": {"tp_main": pre + ".tp_main", "tp_off": pre + ".tp_off", "fp_main": pre + ".fp_main",
+                           "fp_off": pre + ".fp_off", "hide": pre + ".hide"},
+            "render_controllers": ["controller.render.item_default"]}}})
+        n += 1
+    print("Bedrock 3D en main :", n)
 
 
 def legacy_rotations():
