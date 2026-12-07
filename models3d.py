@@ -907,13 +907,19 @@ def f_caisse_bois(f):
 
 
 def f_sac_pieces(f):
-    f.c("sac", (0, 4, 0), (9, 8, 9), {"all": "cuir"}, rot=(0, 15, 0))
-    f.c("col", (0, 8.8, 0), (4, 2, 4), {"all": "cuir"}, rot=(0, 15, 0))
-    f.c("lien", (0, 8.4, 0), (4.6, 0.8, 4.6), {"all": "or"}, rot=(0, 15, 0))
+    # bourse en cuir bombée, col noué d'or, pièces qui débordent et tombent au sol
+    f.cyl("sac", 0, 0, 0, 1.5, 3.6, {"side": "cuir", "ud": "cuir"})
+    f.cyl("sac", 0, 0, 1.5, 4.5, 4.6, {"side": "cuir", "ud": "cuir"})
+    f.cyl("sac", 0, 0, 6.0, 1.8, 3.4, {"side": "cuir", "ud": "cuir"})
+    f.cyl("col", 0, 0, 7.8, 1.6, 1.8, {"side": "cuir", "ud": "cuir"})
+    f.cyl("lien", 0, 0, 7.9, 0.7, 2.05, {"side": "or", "ud": None})
+    for x, z, h in ((-0.6, -0.4, 10.0), (0.8, 0.5, 10.4), (0.1, 0.9, 9.9)):
+        f.c("piece haut", (x, h, z), (2.2, 0.5, 2.2), {"up": "piece", "all": "piece_bord"}, rot=(0, 0, 22.5 if x > 0 else -22.5))
+    f.c("ouverture", (0, 9.5, 0), (2.8, 0.6, 2.8), {"up": "piece", "all": "cuir"})
     rnd = random.Random("sacp")
-    for _ in range(6):
-        f.c("piece", (rnd.uniform(-6, 6), 0.25, rnd.uniform(-7, -4)), (2.4, 0.5, 2.4), {"up": "piece", "all": "piece_bord"},
-            rot=(rnd.uniform(-15, 15), rnd.uniform(0, 90), 0))
+    for i in range(7):
+        f.c("piece", (rnd.uniform(-6, 6), 0.25 + (i % 3) * 0.5, rnd.uniform(-7.5, -4.5)), (2.4, 0.5, 2.4),
+            {"up": "piece", "all": "piece_bord"}, rot=(0, rnd.choice((0, 22.5, 45)), 0))
 
 
 def f_coffre_tresor(f):
@@ -930,11 +936,22 @@ def f_coffre_tresor(f):
 
 
 def f_crane_bougie(f):
-    f.box("crâne", [-3.5, 0, -3.5], [3.5, 6.5, 3.5], {"north": "crane", "all": "lait"})
-    f.box("mâchoire", [-2.5, 0, -4], [2.5, 1.5, -3.5], {"all": "lait"})
-    f.box("bougie", [-1.2, 6.5, -1.2], [1.2, 10, 1.2], {"all": "bougie"})
-    f.box("coulure", [-1.8, 6.5, -1.8], [1.8, 7.2, 1.8], {"all": "bougie"})
-    f.c("flamme", (0, 11, 0), (0.8, 1.6, 0.8), {"all": "flamme"}, rot=(0, 45, 0))
+    # crâne : boîte crânienne arrondie, orbites creuses, pommettes, mâchoire et dents ; bougie qui coule dessus
+    f.box("crâne", [-3.5, 2, -3], [3.5, 7.5, 3.5], {"all": "lait"})
+    f.box("dôme", [-2.8, 7.5, -2.4], [2.8, 8.4, 2.9], {"all": "lait"})
+    f.box("tempes", [-3.8, 3, -2.2], [3.8, 6.8, 2.6], {"all": "lait"})
+    f.box("orbite", [-2.9, 4.0, -3.15], [-0.6, 6.0, -2.9], {"all": "noir"})
+    f.box("orbite", [0.6, 4.0, -3.15], [2.9, 6.0, -2.9], {"all": "noir"})
+    f.box("nez", [-0.5, 2.9, -3.15], [0.5, 3.8, -2.9], {"all": "noir"})
+    f.box("mâchoire", [-2.6, 0, -3.2], [2.6, 2, 1.5], {"all": "lait"})
+    for x in (-1.8, -0.6, 0.6, 1.8):
+        f.box("dent", [x - 0.4, 1.5, -3.35], [x + 0.4, 2.4, -3.05], {"all": "lait"})
+    f.box("fente", [-2.2, 1.9, -3.3], [2.2, 2.05, -3.15], {"all": "noir"})
+    f.box("bougie", [-1.2, 8.4, -1.0], [1.2, 12, 1.4], {"all": "bougie"})
+    f.box("coulure", [-1.8, 8.4, -1.6], [1.8, 9.0, 2.0], {"all": "bougie"})
+    f.box("coulure", [1.2, 6.5, -0.6], [1.9, 8.4, 0.2], {"all": "bougie"})
+    f.box("coulure", [-2.4, 7.2, -2.6], [-1.6, 8.4, -1.9], {"all": "bougie"})
+    f.c("flamme", (0, 12.9, 0.2), (0.8, 1.6, 0.8), {"all": "flamme"}, rot=(0, 45, 0))
 
 
 def f_ratelier_epees(f):
