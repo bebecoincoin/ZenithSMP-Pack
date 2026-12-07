@@ -61,19 +61,41 @@ def build(path):
     mat = bpy.data.materials.new("tex")
     mat.use_nodes = True
     nt = mat.node_tree
-    bsdf = nt.nodes["Principled BSDF"]
+    # éclairage façon Minecraft : pas de lumière réaliste, chaque face garde la couleur de la texture
+    # multipliée par l'ombre fixe du jeu (dessus 1.0, nord/sud 0.8, est/ouest 0.6, dessous 0.5)
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL":
+            nt.nodes.remove(n)
+    out = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"][0]
     tex = nt.nodes.new("ShaderNodeTexImage")
     tex.image = img
     tex.interpolation = "Closest"
-    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
-    bsdf.inputs["Roughness"].default_value = 0.6
+    shade = nt.nodes.new("ShaderNodeAttribute")
+    shade.attribute_name = "shade"
+    mul = nt.nodes.new("ShaderNodeMixRGB")
+    mul.blend_type = "MULTIPLY"
+    mul.inputs[0].default_value = 1.0
+    # Blender flatpak : profil OCIO illisible -> mode de secours qui n'enlève pas le gamma de la texture
+    # mais l'ajoute à la sortie (couleurs pâles). On linéarise nous-mêmes (gamma 2.2).
+    gam = nt.nodes.new("ShaderNodeGamma")
+    gam.inputs["Gamma"].default_value = 2.2
+    nt.links.new(tex.outputs["Color"], gam.inputs["Color"])
+    nt.links.new(gam.outputs["Color"], mul.inputs[1])
+    nt.links.new(shade.outputs["Color"], mul.inputs[2])
+    emi = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(mul.outputs[0], emi.inputs["Color"])
+    transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(tex.outputs["Alpha"], mix.inputs[0])
+    nt.links.new(transp.outputs[0], mix.inputs[1])
+    nt.links.new(emi.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
     try:
         mat.blend_method = "HASHED"
     except Exception:
         pass
 
-    verts, faces, uvs = [], [], []
+    verts, faces, uvs, shades = [], [], [], []
     for el in data["elements"]:
         a, b = el["from"], el["to"]
         o = Vector(el["origin"])
@@ -87,11 +109,18 @@ def build(path):
                 continue
             u0, v0, u1, v1 = fd["uv"]
             base = len(verts)
+            pts = []
             for c in face_corners(f, a, b):
                 p = R @ (Vector(c) - o) + o
                 if PR is not None:
                     p = PR @ (p - PO) + PO
+                pts.append(p)
                 verts.append(bb_to_bl(p))
+            nrm = (pts[3] - pts[0]).cross(pts[1] - pts[0])   # coins vus de l extérieur -> normale sortante
+            if nrm.length > 1e-9:
+                nrm.normalize()
+            ax = max(range(3), key=lambda i: abs(nrm[i]))
+            shades.append({0: 0.6, 2: 0.8}.get(ax, 1.0 if nrm[1] > 0 else 0.5))
             faces.append((base + 3, base + 2, base + 1, base))  # ordre pour une normale sortante
             uvs.append([(u0 / res_w, 1 - v1 / res_h), (u1 / res_w, 1 - v1 / res_h), (u1 / res_w, 1 - v0 / res_h), (u0 / res_w, 1 - v0 / res_h)])
 
@@ -101,6 +130,11 @@ def build(path):
     for i, poly in enumerate(me.polygons):
         for j, li in enumerate(poly.loop_indices):
             uvl.data[li].uv = uvs[i][j]
+    col = me.color_attributes.new("shade", "FLOAT_COLOR", "CORNER")
+    for i, poly in enumerate(me.polygons):
+        for li in poly.loop_indices:
+            v = shades[i] ** 2.2   # ombre du jeu, passée en linéaire
+            col.data[li].color = (v, v, v, 1.0)
     me.materials.append(mat)
     ob = bpy.data.objects.new("model", me)
     bpy.context.scene.collection.objects.link(ob)
