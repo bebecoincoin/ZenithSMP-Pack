@@ -152,7 +152,9 @@ def texture(name):
 # ------------------------------------------------------------------ pièces de construction
 
 def box(m, name, a, b, tiles, group="corps", origin=None, rot=(0, 0, 0)):
-    return m.cube(name, list(a), list(b), tiles, group, origin=origin, rotation=rot)
+    lo = [min(a[i], b[i]) for i in range(3)]
+    hi = [max(a[i], b[i]) for i in range(3)]
+    return m.cube(name, lo, hi, tiles, group, origin=origin, rotation=rot)
 
 
 def frame_box(m, prefix, x0, y0, z0, x1, y1, z1, t, w=1.0, group="corps", origin=None, rot=(0, 0, 0)):
@@ -175,10 +177,8 @@ def horn(m, prefix, x, y, z, side, t, segs=4, size=1.6, up=1.0, group="corps", o
         s = size * (1 - i * 0.18)
         px += side * s * 0.55
         py += s * 0.75 * up
-        if rot is not None:
-            m.center_cube(prefix + "corne", (px, py, z), (s, s, s), t, group, rotation=rot, origin=origin)
-        else:
-            m.center_cube(prefix + "corne", (px, py, z), (s, s, s), t, group, rotation=(0, 0, -side * (15 + i * 12)))
+        ang = [0, 22.5, 22.5, 45, 45, 45][i]
+        m.center_cube(prefix + "corne", (px, py, z), (s, s, s), t, group, rotation=(0, 0, -side * ang))
 
 
 def skull(m, prefix, cx, cy, z_front, s, tiles_face, tiles_bone, group="corps", horns=None, origin=None, rot=(0, 0, 0)):
@@ -237,7 +237,7 @@ def build(name):
         lid(m, W, D, Hb, 3.4, ACC, STONE, GOLD, GEM)
         hinge = (0, Hb, D)
         for side in (-1, 1):
-            horn(m, "couvercle ", side * (W - 1.6), Hb + 4.4, -1.0, side, HORN, 5, 1.8, origin=hinge, rot=(0, 0, 0), group="couvercle")
+            horn(m, "couvercle ", side * (W - 1.8), Hb + 4.2, -1.0, side, HORN, 5, 2.4, origin=hinge, rot=(0, 0, 0), group="couvercle")
         box(m, "couvercle gemme", (-1.2, Hb + 4.8, -1.2), (1.2, Hb + 6.4, 1.2), GEM, "couvercle", hinge)
         # pièces renversées devant (au sol : restent visibles box fermée)
         n0 = len(m.elements)
@@ -286,13 +286,15 @@ def build(name):
         box(m, "plaque", (-1.8, 4.0, -D - 1.2), (1.8, 7.6, -D), {"north": GEM, "all": FRAME_D}, rot=(0, 0, 0))
         lid(m, W, D, Hb, 3.4, ACC, WOOD, FRAME, GEM)
         hinge = (0, Hb, D)
-        # ailes de flammes sur les côtés (marches qui montent vers l'arrière)
+        # ailes de flammes : plumes inclinées qui partent du flanc vers le haut et l'arrière
         for side in (-1, 1):
-            x = side * (W + 0.8)
-            for k in range(5):
-                y0 = 4.0 + k * 1.6
-                box(m, "aile", (x - 0.4, y0, -1.5 + k * 0.9), (x + 0.4 + side * (1.2 + k * 0.9), y0 + 1.6, 1.0 + k * 0.9),
-                    FIRE if k % 2 else ACC)
+            x = side * (W + 0.4)
+            for k, (ln, ang, z, t) in enumerate(((7.5, 45, 2.2, FIRE), (6.5, 22.5, 0.6, ACC), (5.2, 45, -1.0, FIRE), (4.0, 22.5, -2.4, ACC))):
+                cx = x + side * ln * 0.35
+                m.center_cube("aile plume", (cx, 6.0 + ln * 0.35, z), (ln, 1.3, 1.2), t, "corps", rotation=(0, 0, side * ang))
+                m.center_cube("aile pointe", (cx + side * ln * 0.45, 6.0 + ln * 0.75, z), (1.2, 1.2, 0.9), GLOW, "corps",
+                              rotation=(0, 0, side * 45))
+            m.center_cube("aile attache", (x, 6.0, 0), (1.4, 3.0, 5.0), FRAME, "corps")
         box(m, "couvercle bande", (-W - 0.3, Hb + 3.4, -1.0), (W + 0.3, Hb + 4.9, 1.0), ACC, "couvercle", hinge)
 
     elif name == "quete":
