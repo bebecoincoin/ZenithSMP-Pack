@@ -69,5 +69,10 @@
  "f_arrosoir": 67,
  "f_cible_tir": 68,
  "f_bouclier_mural": 69,
- "f_trone_zenith": 70
+ "f_trone_zenith": 70,
+ "f_brouette": 71,
+ "f_nichoir": 72,
+ "f_banc_jardin": 73,
+ "f_etabli": 74,
+ "f_mannequin": 75
 }

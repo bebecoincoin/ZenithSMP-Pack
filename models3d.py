@@ -1112,6 +1112,73 @@ def f_trone_zenith(f):
 
 
 
+def f_brouette(f):
+    f.box("caisse", [-5, 4, -4], [5, 9, 4], {"side": "chene", "up": None, "down": "chene"})
+    f.box("fond", [-4.5, 4.5, -3.5], [4.5, 5, 3.5], {"all": "sombre"})
+    f.box("terre", [-4.5, 7.5, -3.5], [4.5, 8.4, 3.5], {"up": "terre", "all": "sombre"})
+    f.c("roue", (-7, 3, 0), (1.2, 6, 3.6), {"all": "fer_noir"})
+    f.c("roue", (-7, 3, 0), (1.2, 3.6, 6), {"all": "fer_noir"})
+    f.c("moyeu", (-7, 3, 0), (1.6, 1.6, 1.6), {"all": "fer"})
+    for z in (-3.2, 3.2):
+        f.c("brancard", (2.5, 5.2, z), (13, 1, 1), {"all": "sombre"}, rot=(0, 0, 22.5))
+        f.c("pied", (3.5, 2.2, z), (1, 4.4, 1), {"all": "sombre"})
+    for i, (x, z) in enumerate(((-2, -1), (1.5, 1.5), (-0.5, 1.8))):
+        f.c("fleur", (x, 9.6, z), (1.6, 1.6, 1.6), {"all": "fleurs" if i != 1 else "feuilles"}, rot=(0, 45, 0))
+
+
+def f_nichoir(f):
+    f.box("poteau", [-0.8, 0, -0.8], [0.8, 10, 0.8], {"all": "sombre"})
+    f.box("maison", [-3.5, 10, -3], [3.5, 15, 3], {"north": "chene", "all": "chene"})
+    f.c("trou", (0, 13, -3.05), (1.8, 1.8, 0.2), {"all": "noir"})
+    f.c("perchoir", (0, 11.4, -3.8), (0.5, 0.5, 1.6), {"all": "sombre"})
+    for sd in (-1, 1):
+        f.c("toit", (sd * 2.2, 16.2, 0), (5.4, 0.8, 7.4), {"all": "acajou"}, rot=(0, 0, -sd * 22.5))
+    f.c("oiseau", (2.2, 15.4, -3.6), (1.6, 1.4, 2.0), {"all": "papier_rouge"})
+
+
+def f_banc_jardin(f):
+    for x in (-6.5, 5):
+        f.box("pied", [x, 0, -3], [x + 1.5, 7, -1.5], {"all": "fer_noir"})
+        f.box("pied", [x, 0, 2], [x + 1.5, 13, 3.5], {"all": "fer_noir"})
+        f.box("accoudoir", [x, 7, -3], [x + 1.5, 8, 3.5], {"all": "fer_noir"})
+    for z in (-2.6, -0.6, 1.4):
+        f.box("latte", [-6.5, 5.5, z], [6.5, 6.5, z + 1.6], {"all": "chene"})
+    for y in (8, 10.2):
+        f.box("dossier", [-6.5, y, 2.4], [6.5, y + 1.6, 3.2], {"all": "chene"})
+
+
+def f_etabli(f):
+    f.box("plateau", [-7.5, 12, -5], [7.5, 14, 5], {"up": "chene", "all": "sombre"})
+    for x in (-7, 5.5):
+        for z in (-4.5, 3):
+            f.box("pied", [x, 0, z], [x + 1.5, 12, z + 1.5], {"all": "sombre"})
+    f.box("étagère", [-7, 3, -4.5], [7, 4, 4.5], {"all": "chene"})
+    f.box("étau", [5, 14, -5.6], [7.5, 16, -3], {"all": "fer_noir"})
+    f.c("marteau", (-2, 14.4, -1), (5, 0.6, 0.8), {"all": "chene"}, rot=(0, 22.5, 0))
+    f.c("tête", (-4.4, 14.8, -2), (1.2, 1.4, 2.2), {"all": "fer"}, rot=(0, 22.5, 0))
+    f.c("scie", (2.5, 14.2, 2), (6, 0.3, 2.2), {"all": "fer"}, rot=(0, -22.5, 0))
+    f.box("planches", [-6, 4, -3.5], [2, 5.6, 3.5], {"all": "chene"})
+
+
+def f_mannequin(f):
+    # mannequin d'armure en bois avec plastron et casque du Zénith (2 blocs de haut)
+    f.box("socle", [-4, 0, -4], [4, 1.5, 4], {"all": "pierre"})
+    f.box("pied", [-0.8, 1.5, -0.8], [0.8, 12, 0.8], {"all": "sombre"})
+    f.box("hanches", [-4, 11, -2], [4, 13, 2], {"all": "sombre"})
+    f.box("plastron", [-4.5, 13, -2.6], [4.5, 22, 2.6], {"all": "fer"})
+    f.box("ceinture", [-4.7, 13, -2.8], [4.7, 14.2, 2.8], {"all": "cuir"})
+    f.box("col", [-3.5, 21.2, -2.8], [3.5, 22.2, 2.8], {"all": "or"})
+    f.box("épaulière", [-6.5, 20, -2.8], [-4.2, 22.6, 2.8], {"all": "or"})
+    f.box("épaulière", [4.2, 20, -2.8], [6.5, 22.6, 2.8], {"all": "or"})
+    f.box("bras", [-6, 13, -1], [-4.5, 20, 1], {"all": "sombre"})
+    f.box("bras", [4.5, 13, -1], [6, 20, 1], {"all": "sombre"})
+    f.box("cou", [-0.8, 22, -0.8], [0.8, 23.5, 0.8], {"all": "sombre"})
+    f.box("casque", [-3, 23.5, -3], [3, 29, 3], {"north": "fer_noir", "all": "fer"})
+    f.box("visière", [-2.4, 25.5, -3.2], [2.4, 26.3, -3], {"all": "noir"})
+    f.box("crête", [-0.6, 29, -2.5], [0.6, 31, 2.5], {"all": "papier_rouge"})
+    f.box("emblème", [-1.5, 16, -2.8], [1.5, 19, -2.6], {"north": "banniere", "all": "or"})
+
+
 FURNITURE = {
     # id : (nom, catégorie, solide, lumière, assise)
     "bouteille_vin": ("Bouteille de vin", "boissons", False, 0, 0, f_bouteille_vin),
@@ -1174,6 +1241,11 @@ FURNITURE = {
     "cible_tir": ("Cible de tir", "médiéval", True, 0, 0, f_cible_tir),
     "bouclier_mural": ("Bouclier du Zénith", "médiéval", False, 0, 0, f_bouclier_mural),
     "trone_zenith": ("Trône du Zénith", "médiéval", True, 0, 6, f_trone_zenith),
+    "brouette": ("Brouette fleurie", "jardin", True, 0, 0, f_brouette),
+    "nichoir": ("Nichoir", "jardin", False, 0, 0, f_nichoir),
+    "banc_jardin": ("Banc de jardin", "jardin", True, 0, 6, f_banc_jardin),
+    "etabli": ("Établi", "médiéval", True, 0, 0, f_etabli),
+    "mannequin": ("Mannequin d'armure", "médiéval", True, 0, 0, f_mannequin),
 }
 
 
