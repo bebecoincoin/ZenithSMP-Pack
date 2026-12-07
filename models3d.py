@@ -203,6 +203,17 @@ def hexc(h, a=255):
     return g.hexc(h, a)
 
 
+def meat_end(rnd):
+    """Tranche de jambon : rose, couche de gras, os au centre."""
+    img = g.new_tile(hexc("C8605A"))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 31, 31], outline=hexc("8A3424"), width=3)
+    d.rectangle([3, 3, 28, 28], outline=hexc("F0D8C8"), width=2)
+    d.rectangle([13, 13, 18, 18], fill=hexc("F4F0E4"))
+    g.noise(img, rnd, 0.06, 0.5)
+    return img
+
+
 def tile(base, rnd, amount=0.07):
     img = g.new_tile(base)
     g.noise(img, rnd, amount, 0.6)
@@ -436,6 +447,8 @@ MATS = {
     "pain": bread,
     "pomme": apple,
     "lait": lambda r: tile(hexc("F4F4F0"), r, 0.02),
+    "viande": lambda r: tile(hexc("9A3E2C"), r, 0.09),
+    "viande_bout": lambda r: meat_end(r),
     "crane": skull,
     "horloge": clockface,
     "banniere": banner_z,
@@ -558,10 +571,14 @@ def f_chope_biere(f):
     f.cyl("chope", 0, 0, 0, 8, 3, {"side": "chene", "ud": "chene_bout"})
     for y in (1.1, 6.1):
         f.cyl("cerclage", 0, 0, y, 0.8, 3.2, {"side": "fer_noir", "ud": None})
-    f.c("mousse", (0, 8.6, 0), (5.2, 1.4, 5.2), {"all": "mousse"})
-    f.c("anse", (3.9, 4.2, 0), (1.2, 5, 1.2), {"all": "chene"})
-    f.c("anse", (3.2, 6.4, 0), (1.6, 1, 1.2), {"all": "chene"})
-    f.c("anse", (3.2, 2.0, 0), (1.6, 1, 1.2), {"all": "chene"})
+    # mousse : octogone qui déborde un peu, avec une coulure
+    f.cyl("mousse", 0, 0, 8, 1.2, 3.1, {"side": "mousse", "ud": "mousse"})
+    f.cyl("mousse", 0, 0, 9.2, 0.6, 2.2, {"side": "mousse", "ud": "mousse"})
+    f.c("coulure", (-1.2, 7.4, -2.95), (1.0, 1.6, 0.3), {"all": "mousse"})
+    # anse en fer d'un seul tenant (les petits bouts en planches montraient les joints noirs)
+    f.c("anse", (4.2, 4.2, 0), (1.0, 5.2, 1.2), {"all": "fer_noir"})
+    f.c("anse", (3.4, 6.3, 0), (2.4, 1.0, 1.2), {"all": "fer_noir"})
+    f.c("anse", (3.4, 2.1, 0), (2.4, 1.0, 1.2), {"all": "fer_noir"})
 
 
 def f_verre_vin(f):
@@ -777,12 +794,19 @@ def f_fourche(f):
 
 
 def f_sac_ble(f):
-    f.c("sac", (0, 4.5, 0), (9, 9, 7), {"all": "toile"}, rot=(0, 10, 0))
-    f.c("haut", (0, 9.6, 0), (5, 2, 4), {"all": "toile"}, rot=(0, 10, 0))
-    f.c("lien", (0, 9, 0), (5.6, 0.8, 4.6), {"all": "cuir"}, rot=(0, 10, 0))
+    # sac en toile bombé, col noué, épis qui dépassent et grains renversés au sol
+    f.cyl("sac", 0, 0, 0, 2.0, 4.0, {"side": "toile", "ud": "toile"})
+    f.cyl("sac", 0, 0, 2.0, 5.0, 4.7, {"side": "toile", "ud": "toile"})
+    f.cyl("sac", 0, 0, 7.0, 2.0, 3.6, {"side": "toile", "ud": "toile"})
+    f.cyl("col", 0, 0, 9.0, 1.6, 2.0, {"side": "toile", "ud": "toile"})
+    f.cyl("lien", 0, 0, 9.2, 0.7, 2.25, {"side": "cuir", "ud": None})
+    f.c("couture", (0, 4.5, -4.45), (0.4, 6.0, 0.2), {"all": "cuir"})
     rnd = random.Random("ble")
-    for _ in range(5):
-        f.c("épi", (rnd.uniform(-1.5, 1.5), 11.5, rnd.uniform(-1, 1)), (0.5, 3, 0.5), {"all": "foin"}, rot=(rnd.uniform(-20, 20), 0, rnd.uniform(-20, 20)))
+    for _ in range(6):
+        f.c("épi", (rnd.uniform(-1.2, 1.2), 11.8, rnd.uniform(-1, 1)), (0.5, 3, 0.5), {"all": "foin"},
+            rot=(rnd.choice((-22.5, 0, 22.5)), 0, 0))
+    for _ in range(7):
+        f.c("grain", (rnd.uniform(-3, 4), 0.2, rnd.uniform(-7.2, -4.8)), (0.8, 0.4, 0.6), {"all": "foin"}, rot=(0, rnd.choice((0, 22.5, 45)), 0))
 
 
 def f_panier_pommes(f):
@@ -819,9 +843,16 @@ def f_panier_pain(f):
 
 
 def f_jambon(f):
-    f.c("jambon", (0, 7, 0), (5, 9, 5), {"all": "acajou"}, rot=(0, 20, 0))
-    f.c("os", (0, 12.5, 0), (1.4, 3, 1.4), {"all": "lait"})
-    f.c("ficelle", (0, 15, 0), (0.4, 3, 0.4), {"all": "toile"})
+    # jambon fuselé suspendu à un crochet : 3 octogones de plus en plus fins vers l'os
+    f.cyl("jambon", 0, 0, 2.0, 2.0, 2.6, {"side": "viande", "ud": "viande_bout"})
+    f.cyl("jambon", 0, 0, 4.0, 4.5, 3.4, {"side": "viande", "ud": "viande"})
+    f.cyl("jambon", 0, 0, 8.5, 2.5, 2.4, {"side": "viande", "ud": "viande"})
+    f.cyl("ficelle", 0, 0, 6.0, 0.6, 3.55, {"side": "toile", "ud": None})
+    f.cyl("ficelle", 0, 0, 9.4, 0.6, 2.55, {"side": "toile", "ud": None})
+    f.c("os", (0, 12.2, 0), (1.4, 2.6, 1.4), {"all": "lait"})
+    f.c("os bout", (0, 13.6, 0), (2.2, 1.0, 1.4), {"all": "lait"})
+    f.c("corde", (0, 14.9, 0), (0.4, 1.8, 0.4), {"all": "toile"})
+    f.c("crochet", (0, 16.0, 0), (2.4, 0.6, 0.6), {"all": "fer_noir"})
 
 
 def f_pot_plante(f):

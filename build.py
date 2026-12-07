@@ -760,3 +760,11 @@ if __name__ == "__main__":
     build_furniture_blocks()
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
+    # les plugins embarquent le registre des meubles/box : on le recopie à chaque build
+    reg = os.path.join(OUT, "furniture.json")
+    for dst in ("~/projects/ZenithItems/src/main/resources/furniture.json",
+                "~/projects/ZenithCrates/src/main/resources/bedrock_blocks.json"):
+        dst = os.path.expanduser(dst)
+        if os.path.isdir(os.path.dirname(dst)):
+            shutil.copyfile(reg, dst)
+            print("registre copié ->", dst)
