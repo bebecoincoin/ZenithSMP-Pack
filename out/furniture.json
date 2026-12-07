@@ -1,0 +1,561 @@
+{
+ "crates": {
+  "vote": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  },
+  "quete": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  },
+  "rare": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  },
+  "epic": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  },
+  "spawner": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  },
+  "zenith": {
+   "hinge": [
+    0.0,
+    9.0,
+    6.0
+   ]
+  }
+ },
+ "furniture": {
+  "bouteille_vin": {
+   "name": "Bouteille de vin",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_bouteille_vin",
+   "height": 1.094
+  },
+  "bouteille_biere": {
+   "name": "Bouteille de bière",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_bouteille_biere",
+   "height": 0.938
+  },
+  "bouteille_rhum": {
+   "name": "Bouteille de rhum",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_bouteille_rhum",
+   "height": 0.844
+  },
+  "trio_bouteilles": {
+   "name": "Trio de bouteilles",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_trio_bouteilles",
+   "height": 1.094
+  },
+  "potion_bleue": {
+   "name": "Potion bleue",
+   "category": "boissons",
+   "solid": false,
+   "light": 6,
+   "seat": 0,
+   "model": "zenith:f_potion_bleue",
+   "height": 0.637
+  },
+  "potion_rose": {
+   "name": "Fiole rose",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_potion_rose",
+   "height": 0.588
+  },
+  "chope_biere": {
+   "name": "Chope de bière",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_chope_biere",
+   "height": 0.581
+  },
+  "verre_vin": {
+   "name": "Verre de vin",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_verre_vin",
+   "height": 0.5
+  },
+  "tonneau_biere": {
+   "name": "Tonneau de bière",
+   "category": "boissons",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tonneau_biere",
+   "height": 0.738
+  },
+  "tonnelet": {
+   "name": "Tonnelet",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tonnelet",
+   "height": 0.443
+  },
+  "caisse_bouteilles": {
+   "name": "Caisse de bouteilles",
+   "category": "boissons",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_caisse_bouteilles",
+   "height": 0.662
+  },
+  "pile_livres": {
+   "name": "Pile de livres",
+   "category": "livres",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pile_livres",
+   "height": 0.55
+  },
+  "livre_ouvert": {
+   "name": "Livre ouvert",
+   "category": "livres",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_livre_ouvert",
+   "height": 0.119
+  },
+  "etagere_livres": {
+   "name": "Étagère à livres",
+   "category": "livres",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_etagere_livres",
+   "height": 1.0
+  },
+  "parchemins": {
+   "name": "Parchemins",
+   "category": "livres",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_parchemins",
+   "height": 0.287
+  },
+  "lanterne_zenith": {
+   "name": "Lanterne du Zénith",
+   "category": "lumières",
+   "solid": false,
+   "light": 15,
+   "seat": 0,
+   "model": "zenith:f_lanterne_zenith",
+   "height": 0.713
+  },
+  "lanterne_chaude": {
+   "name": "Lanterne",
+   "category": "lumières",
+   "solid": false,
+   "light": 15,
+   "seat": 0,
+   "model": "zenith:f_lanterne_chaude",
+   "height": 0.713
+  },
+  "lanterne_suspendue": {
+   "name": "Lanterne suspendue",
+   "category": "lumières",
+   "solid": false,
+   "light": 15,
+   "seat": 0,
+   "model": "zenith:f_lanterne_suspendue",
+   "height": 1.0
+  },
+  "lanterne_papier": {
+   "name": "Lanterne en papier",
+   "category": "lumières",
+   "solid": false,
+   "light": 13,
+   "seat": 0,
+   "model": "zenith:f_lanterne_papier",
+   "height": 1.0
+  },
+  "lampadaire": {
+   "name": "Lampadaire",
+   "category": "lumières",
+   "solid": true,
+   "light": 15,
+   "seat": 0,
+   "model": "zenith:f_lampadaire",
+   "height": 1.998
+  },
+  "bougies": {
+   "name": "Bougies",
+   "category": "lumières",
+   "solid": false,
+   "light": 10,
+   "seat": 0,
+   "model": "zenith:f_bougies",
+   "height": 0.669
+  },
+  "chandelier": {
+   "name": "Chandelier",
+   "category": "lumières",
+   "solid": false,
+   "light": 12,
+   "seat": 0,
+   "model": "zenith:f_chandelier",
+   "height": 1.012
+  },
+  "crane_bougie": {
+   "name": "Crâne à bougie",
+   "category": "lumières",
+   "solid": false,
+   "light": 9,
+   "seat": 0,
+   "model": "zenith:f_crane_bougie",
+   "height": 0.738
+  },
+  "feu_camp": {
+   "name": "Feu de camp",
+   "category": "lumières",
+   "solid": false,
+   "light": 15,
+   "seat": 0,
+   "model": "zenith:f_feu_camp",
+   "height": 0.506
+  },
+  "comptoir": {
+   "name": "Comptoir de bar",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_comptoir",
+   "height": 1.0
+  },
+  "tabouret": {
+   "name": "Tabouret de bar",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 11,
+   "model": "zenith:f_tabouret",
+   "height": 0.713
+  },
+  "table_taverne": {
+   "name": "Table de taverne",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_table_taverne",
+   "height": 1.0
+  },
+  "chaise": {
+   "name": "Chaise",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 8,
+   "model": "zenith:f_chaise",
+   "height": 1.312
+  },
+  "banc": {
+   "name": "Banc",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 8,
+   "model": "zenith:f_banc",
+   "height": 0.562
+  },
+  "tonneau_debout": {
+   "name": "Tonneau-table",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tonneau_debout",
+   "height": 0.925
+  },
+  "horloge": {
+   "name": "Horloge",
+   "category": "taverne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_horloge",
+   "height": 1.75
+  },
+  "tapis": {
+   "name": "Tapis du Zénith",
+   "category": "taverne",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tapis",
+   "height": 0.029
+  },
+  "tableau_noir": {
+   "name": "Tableau des prix",
+   "category": "taverne",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tableau_noir",
+   "height": 1.031
+  },
+  "botte_foin": {
+   "name": "Botte de foin",
+   "category": "ferme",
+   "solid": true,
+   "light": 0,
+   "seat": 9,
+   "model": "zenith:f_botte_foin",
+   "height": 0.578
+  },
+  "tas_foin": {
+   "name": "Tas de foin",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_tas_foin",
+   "height": 0.719
+  },
+  "fourche": {
+   "name": "Fourche",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_fourche",
+   "height": 1.125
+  },
+  "sac_ble": {
+   "name": "Sac de blé",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_sac_ble",
+   "height": 0.812
+  },
+  "panier_pommes": {
+   "name": "Panier de pommes",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_panier_pommes",
+   "height": 0.562
+  },
+  "seau_lait": {
+   "name": "Seau de lait",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_seau_lait",
+   "height": 0.713
+  },
+  "meule_fromage": {
+   "name": "Meule de fromage",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_meule_fromage",
+   "height": 0.312
+  },
+  "panier_pain": {
+   "name": "Panier de pain",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_panier_pain",
+   "height": 0.369
+  },
+  "jambon": {
+   "name": "Jambon suspendu",
+   "category": "ferme",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_jambon",
+   "height": 1.031
+  },
+  "pot_plante": {
+   "name": "Plante en pot",
+   "category": "déco",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pot_plante",
+   "height": 0.875
+  },
+  "pot_fleurs": {
+   "name": "Pot de fleurs",
+   "category": "déco",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pot_fleurs",
+   "height": 0.75
+  },
+  "caisse_bois": {
+   "name": "Caisse en bois",
+   "category": "déco",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_caisse_bois",
+   "height": 0.751
+  },
+  "sac_pieces": {
+   "name": "Sac de pièces",
+   "category": "déco",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_sac_pieces",
+   "height": 0.613
+  },
+  "coffre_tresor": {
+   "name": "Coffre au trésor",
+   "category": "déco",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_coffre_tresor",
+   "height": 0.734
+  },
+  "ratelier_epees": {
+   "name": "Râtelier d'épées",
+   "category": "déco",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_ratelier_epees",
+   "height": 1.125
+  },
+  "drapeau_zenith": {
+   "name": "Drapeau du Zénith",
+   "category": "déco",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_drapeau_zenith",
+   "height": 1.969
+  },
+  "enclume": {
+   "name": "Petite enclume",
+   "category": "déco",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_enclume",
+   "height": 0.681
+  },
+  "chaudron": {
+   "name": "Chaudron magique",
+   "category": "déco",
+   "solid": true,
+   "light": 8,
+   "seat": 0,
+   "model": "zenith:f_chaudron",
+   "height": 0.625
+  },
+  "pieces_1": {
+   "name": "Poignée de pièces",
+   "category": "trésors",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_1",
+   "height": 0.199
+  },
+  "pieces_2": {
+   "name": "Tas de pièces",
+   "category": "trésors",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_2",
+   "height": 0.283
+  },
+  "pieces_3": {
+   "name": "Tas + coffre-fort",
+   "category": "trésors",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_3",
+   "height": 0.562
+  },
+  "pieces_4": {
+   "name": "Coffre-fort ouvert",
+   "category": "trésors",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_4",
+   "height": 0.703
+  },
+  "pieces_5": {
+   "name": "Coffre qui déborde",
+   "category": "trésors",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_5",
+   "height": 0.822
+  },
+  "pieces_6": {
+   "name": "Trésor du Zénith",
+   "category": "trésors",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_pieces_6",
+   "height": 1.752
+  }
+ }
+}

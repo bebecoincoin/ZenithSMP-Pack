@@ -30,13 +30,18 @@ GLYPHS = {
     "logo_menu": "",
     "logo_chat": "",
 }
-RANKS = [  # id, texte, couleur haut, couleur bas
+RANKS = [  # id du groupe LuckPerms, texte, couleur haut, couleur bas
     ("owner", "OWNER", (232, 72, 64), (150, 30, 30)),
+    ("superstaff", "SUPERSTAFF", (225, 70, 185), (120, 20, 100)),
     ("admin", "ADMIN", (255, 120, 40), (180, 60, 10)),
-    ("mod", "MODO", (70, 140, 255), (30, 70, 180)),
+    ("staff", "STAFF", (160, 100, 240), (80, 40, 150)),
+    ("modo", "MODO", (70, 140, 255), (30, 70, 180)),
     ("helper", "HELPER", (70, 215, 120), (25, 130, 60)),
-    ("builder", "BUILDER", (255, 210, 70), (190, 130, 20)),
-    ("vip", "VIP", (40, 200, 200), (10, 110, 120)),
+    ("empereur", "EMPEREUR", (255, 205, 70), (140, 50, 170)),
+    ("roi", "ROI", (255, 215, 80), (190, 125, 15)),
+    ("noble", "NOBLE", (215, 120, 225), (120, 45, 135)),
+    ("chevalier", "CHEVALIER", (175, 190, 210), (85, 95, 118)),
+    ("paysan", "PAYSAN", (175, 125, 75), (100, 64, 34)),
     ("default", "JOUEUR", (150, 150, 160), (85, 85, 95)),
 ]
 # un badge = plusieurs caractères qui se suivent (morceaux de l'image d'au plus 11 px de large) :
@@ -105,6 +110,58 @@ def recolor(img, target):
     return img
 
 
+MIRROR_X = {"wild_hoe"}   # la lame de la houe était du mauvais côté du manche
+
+
+def mirror_x(m):
+    """Miroir x -> 16 - x : la tête de l'outil passe de l'autre côté du manche."""
+    for e in m["elements"]:
+        f, t = e["from"], e["to"]
+        e["from"], e["to"] = [16 - t[0], f[1], f[2]], [16 - f[0], t[1], t[2]]
+        r = e.get("rotation")
+        if r:
+            r["origin"][0] = 16 - r["origin"][0]
+            if r.get("axis") in ("y", "z"):
+                r["angle"] = -r["angle"]
+        faces = {}
+        for k, v in e["faces"].items():
+            k2 = {"east": "west", "west": "east"}.get(k, k)
+            if k2 in ("north", "south", "up", "down") and "uv" in v:
+                u0, v0, u1, v1 = v["uv"]
+                v["uv"] = [u1, v0, u0, v1]
+            faces[k2] = v
+        e["faces"] = faces
+
+
+def build_models3d(icons):
+    """Box (socle/couvercle/décor), clés et meubles. Écrit aussi out/furniture.json pour ZenithItems."""
+    import models3d as M
+    A = f"{PACK}/assets/zenith"
+    reg = {"crates": {}, "furniture": {}}
+    for name, (tex, parts, c) in M.crates().items():
+        os.makedirs(f"{A}/textures/item/crate", exist_ok=True)
+        tex.save(f"{A}/textures/item/crate/{name}.png")
+        for part, j in parts.items():
+            mid = f"crate_{name}{part}"
+            wj(f"{A}/models/item/crate/{name}{part or '_full'}.json", j)
+            wj(f"{A}/items/{mid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/crate/{name}{part or '_full'}"}})
+        wj(f"{A}/models/item/key/{name}.json", M.key_model(name, c))
+        wj(f"{A}/items/key_{name}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/key/{name}"}})
+        BASE[f"key_{name}"] = ("minecraft:tripwire_hook", f"Cle {name}")
+        BASE[f"crate_{name}"] = ("minecraft:paper", f"Box {name}")
+        reg["crates"][name] = {"hinge": [M.BOX_HINGE[0], M.BOX_HINGE[1], M.BOX_HINGE[2]]}
+    for fid, (tex, j, info, _) in M.furniture().items():
+        os.makedirs(f"{A}/textures/item/furniture", exist_ok=True)
+        tex.save(f"{A}/textures/item/furniture/{fid}.png")
+        wj(f"{A}/models/item/furniture/{fid}.json", j)
+        wj(f"{A}/items/f_{fid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/furniture/{fid}"}})
+        lo, hi = M.bounds(j)
+        info = dict(info, model=f"zenith:f_{fid}", height=round(hi[1] / 16, 3))
+        reg["furniture"][fid] = info
+        BASE[f"f_{fid}"] = ("minecraft:paper", info["name"])
+    wj(os.path.join(OUT, "furniture.json"), reg)
+
+
 def build_items():
     for iid, (model_src, tex, color) in ITEMS.items():
         m = json.load(open(model_src))
@@ -116,6 +173,8 @@ def build_items():
         key = next(k for k in m["textures"] if k != "particle")
         m["textures"] = {key: f"zenith:item/{iid}", "particle": f"zenith:item/{iid}"}
         m.pop("groups", None)
+        if iid in MIRROR_X:
+            mirror_x(m)
         m["credit"] = "Alternate 3D Swords/Tools - keyschain & pikachurro (CC-BY 4.0), recolore pour ZenithSMP"
         wj(f"{PACK}/assets/zenith/models/item/{iid}.json", m)
         wj(f"{PACK}/assets/zenith/items/{iid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/{iid}"}})
@@ -203,9 +262,9 @@ def build_fonts():
         providers.append({"type": "bitmap", "file": f"zenith:font/{name}.png",
                           "height": height, "ascent": ascent, "chars": [GLYPHS[name]]})
 
-    add("logo_tab", fit_h(logo, 256), 64, 7)        # en haut du tab, descend sur 7 lignes
+    add("logo_tab", fit_h(logo, 192), 48, 7)        # en haut du tab, descend sur 5 lignes
     add("logo_sb", fit_h(logo, 160), 40, 38)        # au-dessus du titre du scoreboard
-    add("logo_menu", fit_h(logo, 160), 40, 30)      # titre du menu Echap
+    add("logo_menu", fit_h(logo, 256), 60, 46)      # titre du menu Echap (déborde vers le haut)
     add("logo_chat", fit_h(logo, 64), 9, 8)         # petit logo dans le chat
 
     font = mc_font()
@@ -287,7 +346,11 @@ def build_bedrock(icons):
     tex = {}
     mappings = {}
     for iid, (java_item, display) in BASE.items():
-        icon = Image.open(os.path.join(icons, iid + ".png")).convert("RGBA")
+        ip = os.path.join(icons, iid + ".png")
+        if not os.path.exists(ip):
+            print("pas d'icône Bedrock pour", iid)
+            continue
+        icon = Image.open(ip).convert("RGBA")
         icon = icon.crop(icon.split()[3].getbbox())
         side = max(icon.size)
         sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
@@ -350,6 +413,7 @@ def zip_pack():
 if __name__ == "__main__":
     shutil.rmtree(PACK, ignore_errors=True)
     build_items()
+    build_models3d(os.path.join(SRC, "icons"))
     build_fonts()
     build_lang()
     build_meta()

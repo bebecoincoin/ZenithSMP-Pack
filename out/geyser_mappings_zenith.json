@@ -96,6 +96,838 @@
      "creative_category": "equipment"
     }
    }
+  ],
+  "minecraft:tripwire_hook": [
+   {
+    "type": "definition",
+    "model": "zenith:key_vote",
+    "bedrock_identifier": "zenith:key_vote",
+    "display_name": "Cle vote",
+    "bedrock_options": {
+     "icon": "zenith_key_vote",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_quete",
+    "bedrock_identifier": "zenith:key_quete",
+    "display_name": "Cle quete",
+    "bedrock_options": {
+     "icon": "zenith_key_quete",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_rare",
+    "bedrock_identifier": "zenith:key_rare",
+    "display_name": "Cle rare",
+    "bedrock_options": {
+     "icon": "zenith_key_rare",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_epic",
+    "bedrock_identifier": "zenith:key_epic",
+    "display_name": "Cle epic",
+    "bedrock_options": {
+     "icon": "zenith_key_epic",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_spawner",
+    "bedrock_identifier": "zenith:key_spawner",
+    "display_name": "Cle spawner",
+    "bedrock_options": {
+     "icon": "zenith_key_spawner",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_zenith",
+    "bedrock_identifier": "zenith:key_zenith",
+    "display_name": "Cle zenith",
+    "bedrock_options": {
+     "icon": "zenith_key_zenith",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
+  ],
+  "minecraft:paper": [
+   {
+    "type": "definition",
+    "model": "zenith:crate_vote",
+    "bedrock_identifier": "zenith:crate_vote",
+    "display_name": "Box vote",
+    "bedrock_options": {
+     "icon": "zenith_crate_vote",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_quete",
+    "bedrock_identifier": "zenith:crate_quete",
+    "display_name": "Box quete",
+    "bedrock_options": {
+     "icon": "zenith_crate_quete",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_rare",
+    "bedrock_identifier": "zenith:crate_rare",
+    "display_name": "Box rare",
+    "bedrock_options": {
+     "icon": "zenith_crate_rare",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_epic",
+    "bedrock_identifier": "zenith:crate_epic",
+    "display_name": "Box epic",
+    "bedrock_options": {
+     "icon": "zenith_crate_epic",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_spawner",
+    "bedrock_identifier": "zenith:crate_spawner",
+    "display_name": "Box spawner",
+    "bedrock_options": {
+     "icon": "zenith_crate_spawner",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_zenith",
+    "bedrock_identifier": "zenith:crate_zenith",
+    "display_name": "Box zenith",
+    "bedrock_options": {
+     "icon": "zenith_crate_zenith",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bouteille_vin",
+    "bedrock_identifier": "zenith:f_bouteille_vin",
+    "display_name": "Bouteille de vin",
+    "bedrock_options": {
+     "icon": "zenith_f_bouteille_vin",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bouteille_biere",
+    "bedrock_identifier": "zenith:f_bouteille_biere",
+    "display_name": "Bouteille de bière",
+    "bedrock_options": {
+     "icon": "zenith_f_bouteille_biere",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bouteille_rhum",
+    "bedrock_identifier": "zenith:f_bouteille_rhum",
+    "display_name": "Bouteille de rhum",
+    "bedrock_options": {
+     "icon": "zenith_f_bouteille_rhum",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_trio_bouteilles",
+    "bedrock_identifier": "zenith:f_trio_bouteilles",
+    "display_name": "Trio de bouteilles",
+    "bedrock_options": {
+     "icon": "zenith_f_trio_bouteilles",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_potion_bleue",
+    "bedrock_identifier": "zenith:f_potion_bleue",
+    "display_name": "Potion bleue",
+    "bedrock_options": {
+     "icon": "zenith_f_potion_bleue",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_potion_rose",
+    "bedrock_identifier": "zenith:f_potion_rose",
+    "display_name": "Fiole rose",
+    "bedrock_options": {
+     "icon": "zenith_f_potion_rose",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_chope_biere",
+    "bedrock_identifier": "zenith:f_chope_biere",
+    "display_name": "Chope de bière",
+    "bedrock_options": {
+     "icon": "zenith_f_chope_biere",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_verre_vin",
+    "bedrock_identifier": "zenith:f_verre_vin",
+    "display_name": "Verre de vin",
+    "bedrock_options": {
+     "icon": "zenith_f_verre_vin",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tonneau_biere",
+    "bedrock_identifier": "zenith:f_tonneau_biere",
+    "display_name": "Tonneau de bière",
+    "bedrock_options": {
+     "icon": "zenith_f_tonneau_biere",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tonnelet",
+    "bedrock_identifier": "zenith:f_tonnelet",
+    "display_name": "Tonnelet",
+    "bedrock_options": {
+     "icon": "zenith_f_tonnelet",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_caisse_bouteilles",
+    "bedrock_identifier": "zenith:f_caisse_bouteilles",
+    "display_name": "Caisse de bouteilles",
+    "bedrock_options": {
+     "icon": "zenith_f_caisse_bouteilles",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_livres",
+    "bedrock_identifier": "zenith:f_pile_livres",
+    "display_name": "Pile de livres",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_livres",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_livre_ouvert",
+    "bedrock_identifier": "zenith:f_livre_ouvert",
+    "display_name": "Livre ouvert",
+    "bedrock_options": {
+     "icon": "zenith_f_livre_ouvert",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_etagere_livres",
+    "bedrock_identifier": "zenith:f_etagere_livres",
+    "display_name": "Étagère à livres",
+    "bedrock_options": {
+     "icon": "zenith_f_etagere_livres",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_parchemins",
+    "bedrock_identifier": "zenith:f_parchemins",
+    "display_name": "Parchemins",
+    "bedrock_options": {
+     "icon": "zenith_f_parchemins",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_zenith",
+    "bedrock_identifier": "zenith:f_lanterne_zenith",
+    "display_name": "Lanterne du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_zenith",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_chaude",
+    "bedrock_identifier": "zenith:f_lanterne_chaude",
+    "display_name": "Lanterne",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_chaude",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_suspendue",
+    "bedrock_identifier": "zenith:f_lanterne_suspendue",
+    "display_name": "Lanterne suspendue",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_suspendue",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_papier",
+    "bedrock_identifier": "zenith:f_lanterne_papier",
+    "display_name": "Lanterne en papier",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_papier",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lampadaire",
+    "bedrock_identifier": "zenith:f_lampadaire",
+    "display_name": "Lampadaire",
+    "bedrock_options": {
+     "icon": "zenith_f_lampadaire",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bougies",
+    "bedrock_identifier": "zenith:f_bougies",
+    "display_name": "Bougies",
+    "bedrock_options": {
+     "icon": "zenith_f_bougies",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_chandelier",
+    "bedrock_identifier": "zenith:f_chandelier",
+    "display_name": "Chandelier",
+    "bedrock_options": {
+     "icon": "zenith_f_chandelier",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_crane_bougie",
+    "bedrock_identifier": "zenith:f_crane_bougie",
+    "display_name": "Crâne à bougie",
+    "bedrock_options": {
+     "icon": "zenith_f_crane_bougie",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_feu_camp",
+    "bedrock_identifier": "zenith:f_feu_camp",
+    "display_name": "Feu de camp",
+    "bedrock_options": {
+     "icon": "zenith_f_feu_camp",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_comptoir",
+    "bedrock_identifier": "zenith:f_comptoir",
+    "display_name": "Comptoir de bar",
+    "bedrock_options": {
+     "icon": "zenith_f_comptoir",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tabouret",
+    "bedrock_identifier": "zenith:f_tabouret",
+    "display_name": "Tabouret de bar",
+    "bedrock_options": {
+     "icon": "zenith_f_tabouret",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_table_taverne",
+    "bedrock_identifier": "zenith:f_table_taverne",
+    "display_name": "Table de taverne",
+    "bedrock_options": {
+     "icon": "zenith_f_table_taverne",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_chaise",
+    "bedrock_identifier": "zenith:f_chaise",
+    "display_name": "Chaise",
+    "bedrock_options": {
+     "icon": "zenith_f_chaise",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_banc",
+    "bedrock_identifier": "zenith:f_banc",
+    "display_name": "Banc",
+    "bedrock_options": {
+     "icon": "zenith_f_banc",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tonneau_debout",
+    "bedrock_identifier": "zenith:f_tonneau_debout",
+    "display_name": "Tonneau-table",
+    "bedrock_options": {
+     "icon": "zenith_f_tonneau_debout",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_horloge",
+    "bedrock_identifier": "zenith:f_horloge",
+    "display_name": "Horloge",
+    "bedrock_options": {
+     "icon": "zenith_f_horloge",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tapis",
+    "bedrock_identifier": "zenith:f_tapis",
+    "display_name": "Tapis du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_tapis",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tableau_noir",
+    "bedrock_identifier": "zenith:f_tableau_noir",
+    "display_name": "Tableau des prix",
+    "bedrock_options": {
+     "icon": "zenith_f_tableau_noir",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_botte_foin",
+    "bedrock_identifier": "zenith:f_botte_foin",
+    "display_name": "Botte de foin",
+    "bedrock_options": {
+     "icon": "zenith_f_botte_foin",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tas_foin",
+    "bedrock_identifier": "zenith:f_tas_foin",
+    "display_name": "Tas de foin",
+    "bedrock_options": {
+     "icon": "zenith_f_tas_foin",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_fourche",
+    "bedrock_identifier": "zenith:f_fourche",
+    "display_name": "Fourche",
+    "bedrock_options": {
+     "icon": "zenith_f_fourche",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_sac_ble",
+    "bedrock_identifier": "zenith:f_sac_ble",
+    "display_name": "Sac de blé",
+    "bedrock_options": {
+     "icon": "zenith_f_sac_ble",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_panier_pommes",
+    "bedrock_identifier": "zenith:f_panier_pommes",
+    "display_name": "Panier de pommes",
+    "bedrock_options": {
+     "icon": "zenith_f_panier_pommes",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_seau_lait",
+    "bedrock_identifier": "zenith:f_seau_lait",
+    "display_name": "Seau de lait",
+    "bedrock_options": {
+     "icon": "zenith_f_seau_lait",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_meule_fromage",
+    "bedrock_identifier": "zenith:f_meule_fromage",
+    "display_name": "Meule de fromage",
+    "bedrock_options": {
+     "icon": "zenith_f_meule_fromage",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_panier_pain",
+    "bedrock_identifier": "zenith:f_panier_pain",
+    "display_name": "Panier de pain",
+    "bedrock_options": {
+     "icon": "zenith_f_panier_pain",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_jambon",
+    "bedrock_identifier": "zenith:f_jambon",
+    "display_name": "Jambon suspendu",
+    "bedrock_options": {
+     "icon": "zenith_f_jambon",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pot_plante",
+    "bedrock_identifier": "zenith:f_pot_plante",
+    "display_name": "Plante en pot",
+    "bedrock_options": {
+     "icon": "zenith_f_pot_plante",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pot_fleurs",
+    "bedrock_identifier": "zenith:f_pot_fleurs",
+    "display_name": "Pot de fleurs",
+    "bedrock_options": {
+     "icon": "zenith_f_pot_fleurs",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_caisse_bois",
+    "bedrock_identifier": "zenith:f_caisse_bois",
+    "display_name": "Caisse en bois",
+    "bedrock_options": {
+     "icon": "zenith_f_caisse_bois",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_sac_pieces",
+    "bedrock_identifier": "zenith:f_sac_pieces",
+    "display_name": "Sac de pièces",
+    "bedrock_options": {
+     "icon": "zenith_f_sac_pieces",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_coffre_tresor",
+    "bedrock_identifier": "zenith:f_coffre_tresor",
+    "display_name": "Coffre au trésor",
+    "bedrock_options": {
+     "icon": "zenith_f_coffre_tresor",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_ratelier_epees",
+    "bedrock_identifier": "zenith:f_ratelier_epees",
+    "display_name": "Râtelier d'épées",
+    "bedrock_options": {
+     "icon": "zenith_f_ratelier_epees",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_drapeau_zenith",
+    "bedrock_identifier": "zenith:f_drapeau_zenith",
+    "display_name": "Drapeau du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_drapeau_zenith",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_enclume",
+    "bedrock_identifier": "zenith:f_enclume",
+    "display_name": "Petite enclume",
+    "bedrock_options": {
+     "icon": "zenith_f_enclume",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_chaudron",
+    "bedrock_identifier": "zenith:f_chaudron",
+    "display_name": "Chaudron magique",
+    "bedrock_options": {
+     "icon": "zenith_f_chaudron",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_1",
+    "bedrock_identifier": "zenith:f_pieces_1",
+    "display_name": "Poignée de pièces",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_1",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_2",
+    "bedrock_identifier": "zenith:f_pieces_2",
+    "display_name": "Tas de pièces",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_2",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_3",
+    "bedrock_identifier": "zenith:f_pieces_3",
+    "display_name": "Tas + coffre-fort",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_3",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_4",
+    "bedrock_identifier": "zenith:f_pieces_4",
+    "display_name": "Coffre-fort ouvert",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_4",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_5",
+    "bedrock_identifier": "zenith:f_pieces_5",
+    "display_name": "Coffre qui déborde",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_5",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pieces_6",
+    "bedrock_identifier": "zenith:f_pieces_6",
+    "display_name": "Trésor du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_pieces_6",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   }
   ]
  }
 }

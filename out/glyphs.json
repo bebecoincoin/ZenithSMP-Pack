@@ -4,10 +4,15 @@
  "logo_menu": "",
  "logo_chat": "",
  "rank_owner": "",
- "rank_admin": "",
- "rank_mod": "",
- "rank_helper": "",
- "rank_builder": "",
- "rank_vip": "",
- "rank_default": ""
+ "rank_superstaff": "",
+ "rank_admin": "",
+ "rank_staff": "",
+ "rank_modo": "",
+ "rank_helper": "",
+ "rank_empereur": "",
+ "rank_roi": "",
+ "rank_noble": "",
+ "rank_chevalier": "",
+ "rank_paysan": "",
+ "rank_default": ""
 }
