@@ -372,7 +372,7 @@ def build_bedrock(icons):
     os.makedirs(f"{B}/font")
     # glyph_E3.png : 16x16 cases de 16 px, case = U+E3xy
     # cases de 64 px (4x plus net) : Bedrock affiche toujours une case à la taille du texte
-    CELL, F = 64, 4
+    CELL, F = 16, 1
     sheet = Image.new("RGBA", (CELL * 16, CELL * 16), (0, 0, 0, 0))
 
     def put(ch, img, smooth=False):
@@ -469,6 +469,57 @@ def zip_pack():
     print("zip", zp, os.path.getsize(zp), "sha1", sha)
 
 
+def legacy_rotations():
+    """Rotations au format classique (un seul axe, -45/-22.5/0/22.5/45).
+    Le format x/y/z de 26.x n'est pas lu par tous les clients (ex. clients modifiés) : modèle rose/noir."""
+    STEPS = (-45.0, -22.5, 0.0, 22.5, 45.0)
+    root = os.path.join(PACK, "assets", "zenith", "models")
+    n = 0
+    for dp, _, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith(".json"):
+                continue
+            fp = os.path.join(dp, fn)
+            m = json.load(open(fp))
+            changed = False
+            for e in m.get("elements", []):
+                r = e.get("rotation")
+                if not r or "axis" in r:
+                    continue
+                # axe principal = le plus grand angle (après retrait des quarts de tour)
+                best, full = None, 0.0
+                for ax in "xyz":
+                    a = float(r.get(ax, 0))
+                    red = (a + 45) % 90 - 45
+                    if best is None or abs(red) > abs((full + 45) % 90 - 45) or (abs(red) < 1e-6 and abs(a) > abs(full) and abs((full + 45) % 90 - 45) < 1e-6):
+                        best, full = ax, a
+                k = round(full / 90.0)
+                ang = full - 90 * k
+                if k % 4:
+                    # quart(s) de tour exacts : on tourne le pavé lui-même autour de l'origine
+                    o = r.get("origin", [8, 8, 8])
+                    i1, i2 = {"x": (1, 2), "y": (2, 0), "z": (0, 1)}[best]
+                    fr, to = list(e["from"]), list(e["to"])
+                    c = [(fr[i] + to[i]) / 2 for i in range(3)]
+                    h = [(to[i] - fr[i]) / 2 for i in range(3)]
+                    for _ in range(k % 4):
+                        u, v = c[i1] - o[i1], c[i2] - o[i2]
+                        c[i1], c[i2] = o[i1] - v, o[i2] + u
+                        h[i1], h[i2] = h[i2], h[i1]
+                    e["from"] = [round(c[i] - h[i], 4) for i in range(3)]
+                    e["to"] = [round(c[i] + h[i], 4) for i in range(3)]
+                ang = min(STEPS, key=lambda v: abs(v - ang))
+                if ang == 0:
+                    del e["rotation"]
+                else:
+                    e["rotation"] = {"origin": r.get("origin", [8, 8, 8]), "axis": best, "angle": ang}
+                changed = True
+                n += 1
+            if changed:
+                json.dump(m, open(fp, "w"), separators=(",", ":"))
+    print("rotations converties :", n)
+
+
 if __name__ == "__main__":
     shutil.rmtree(PACK, ignore_errors=True)
     build_items()
@@ -476,5 +527,6 @@ if __name__ == "__main__":
     build_fonts()
     build_lang()
     build_meta()
+    legacy_rotations()
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
