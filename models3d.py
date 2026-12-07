@@ -157,29 +157,44 @@ def crates():
 
 
 def key_model(name, c):
-    """Clé 3D : anneau en losange avec une gemme, tige, dents. Même texture que sa box."""
+    """Clé 3D assortie à sa box v5 (même atlas que crates2). Debout en Y, à plat en X/Y."""
+    import crates2 as C2
     m = g.Model("key_" + name)
-    MET, GEM, ACC, GLO = g.METAL, g.GEM, g.ACCENT, g.GLOW
-    # repère : la clé est debout (Y), à plat dans le plan X/Y, épaisseur en Z
-    # anneau (4 barres en losange)
+    FR, FD, GEM, GLO, ACC, HORN, BONE, SK, GOLD, FIRE = C2.FRAME, C2.FRAME_D, C2.GEM, C2.GLOW, C2.ACC, C2.HORN, C2.BONE, C2.SKULL, C2.GOLD, C2.FIRE
     cy = 12.0
+    # tête : anneau en losange + gemme (toutes les clés)
     for i in range(4):
         a = i * 90 + 45
         r = 2.6
-        cx_, cy_ = math.cos(math.radians(a)) * r, cy + math.sin(math.radians(a)) * r
-        m.center_cube("anneau", (cx_, cy_, 0), (4.6, 1.5, 1.4), MET, "clé", rotation=(0, 0, a + 90))
+        m.center_cube("anneau", (math.cos(math.radians(a)) * r, cy + math.sin(math.radians(a)) * r, 0), (4.6, 1.5, 1.4), FR, "clé",
+                      rotation=(0, 0, a + 90))
     m.center_cube("gemme", (0, cy, 0), (2.2, 2.2, 1.8), GEM, "clé", rotation=(0, 0, 45))
     m.center_cube("lueur gemme", (0, cy, 0), (1.0, 1.0, 2.2), GLO, "clé", rotation=(0, 0, 45))
-    # collier et tige
-    m.center_cube("collier", (0, 8.2, 0), (2.6, 1.0, 1.8), ACC, "clé")
-    m.center_cube("tige", (0, 4.4, 0), (1.2, 7.0, 1.2), MET, "clé")
-    m.center_cube("bout", (0, 0.9, 0), (1.6, 0.8, 1.6), ACC, "clé")
-    # dents
-    m.center_cube("dent", (1.4, 2.0, 0), (1.8, 1.0, 1.0), MET, "clé")
-    m.center_cube("dent", (1.1, 3.8, 0), (1.2, 1.0, 1.0), MET, "clé")
+    # décor de la tête selon le thème
+    if name in ("zenith", "spawner", "vote"):
+        m.center_cube("crâne", (0, cy + 4.4, 0), (3.0, 2.6, 2.0), {"north": SK, "south": SK, "all": BONE}, "clé")
+        if name != "vote":
+            for sd in (-1, 1):
+                m.center_cube("corne", (sd * 2.0, cy + 5.6, 0), (1.0, 1.0, 1.0), HORN, "clé", rotation=(0, 0, -sd * 20))
+                m.center_cube("corne", (sd * 2.6, cy + 6.5, 0), (0.8, 0.8, 0.8), HORN, "clé", rotation=(0, 0, -sd * 35))
+    elif name == "epic":
+        for sd in (-1, 1):
+            m.center_cube("corne", (sd * 3.6, cy + 2.0, 0), (1.0, 1.0, 1.0), HORN, "clé", rotation=(0, 0, -sd * 25))
+            m.center_cube("corne", (sd * 4.0, cy + 3.0, 0), (0.8, 0.8, 0.8), HORN, "clé", rotation=(0, 0, -sd * 40))
+    elif name == "rare":
+        for k, (dx, dy, h) in enumerate(((-2.4, 4.0, 2.4), (0, 4.6, 3.2), (2.4, 4.0, 2.4))):
+            m.center_cube("flamme", (dx, cy + dy, 0), (1.2, h, 1.0), FIRE if k != 1 else ACC, "clé", rotation=(0, 0, -dx * 6))
+    elif name == "quete":
+        for dx in (-1.6, 0, 1.6):
+            m.center_cube("pic", (dx, cy + 4.2 + (0.6 if dx == 0 else 0), 0), (0.8, 2.0 + (1.0 if dx == 0 else 0), 0.8), HORN, "clé")
+    # collier, tige, dents
+    m.center_cube("collier", (0, 8.2, 0), (2.8, 1.0, 1.8), GOLD if name in ("zenith", "epic") else ACC, "clé")
+    m.center_cube("tige", (0, 4.4, 0), (1.2, 7.0, 1.2), FR, "clé")
+    m.center_cube("bout", (0, 0.9, 0), (1.6, 0.8, 1.6), FD, "clé")
+    m.center_cube("dent", (1.4, 2.0, 0), (1.8, 1.0, 1.0), FR, "clé")
+    m.center_cube("dent", (1.1, 3.8, 0), (1.2, 1.0, 1.0), FR, "clé")
     m.center_cube("dent", (1.6, 5.4, 0), (2.2, 0.9, 1.0), ACC, "clé")
-    j = to_java(m, f"zenith:item/crate/{name}", shift=(8.0, 1.5, 8.0), display=KEY_DISPLAY)
-    return j
+    return to_java(m, f"zenith:item/crate/{name}", shift=(8.0, 1.5, 8.0), display=KEY_DISPLAY)
 
 
 # ============================================================ textures des meubles
