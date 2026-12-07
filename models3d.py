@@ -359,6 +359,30 @@ def stone(rnd, c="8A8A8A"):
     return g.bevel(img, 1.15, 0.8, 1)
 
 
+def bricks(rnd, c="A0503A"):
+    img = g.new_tile(hexc("8A8070"))
+    d = ImageDraw.Draw(img)
+    for row in range(4):
+        off = 0 if row % 2 == 0 else 8
+        for col in range(-1, 3):
+            x = col * 16 + off
+            cc = g.shade(hexc(c), 0.85 + 0.25 * rnd.random())
+            d.rectangle([x + 1, row * 8 + 1, x + 15, row * 8 + 6], fill=cc)
+            d.line([x + 1, row * 8 + 1, x + 15, row * 8 + 1], fill=g.shade(cc, 1.2))
+    g.noise(img, rnd, 0.04, 0.4)
+    return img
+
+
+def target_face(rnd):
+    img = g.new_tile(hexc("F2EEE2"))
+    d = ImageDraw.Draw(img)
+    for i, col in enumerate(("C02A2A", "F2EEE2", "C02A2A", "F2EEE2", "E8B020")):
+        m = 2 + i * 3
+        d.ellipse([m, m, 31 - m, 31 - m], fill=hexc(col))
+    g.noise(img, rnd, 0.03, 0.4)
+    return img
+
+
 def clockface(rnd):
     img = tile(hexc("F2E8CE"), rnd, 0.02)
     d = ImageDraw.Draw(img)
@@ -448,6 +472,11 @@ MATS = {
     "pomme": apple,
     "lait": lambda r: tile(hexc("F4F4F0"), r, 0.02),
     "viande": lambda r: tile(hexc("9A3E2C"), r, 0.09),
+    "brique": lambda r: bricks(r),
+    "terre_cuite": lambda r: g.bevel(tile(hexc("B5653A"), r, 0.06), 1.15, 0.8, 1),
+    "cible": lambda r: target_face(r),
+    "braise": lambda r: g.glow(hexc("FF7A2A")),
+    "pierre": lambda r: stone(r, "8A8A8A"),
     "viande_bout": lambda r: meat_end(r),
     "crane": skull,
     "horloge": clockface,
@@ -981,6 +1010,108 @@ def f_tableau_noir(f):
     f.c("craie", (2, 6.6, -1.4), (2, 0.5, 0.5), {"all": "lait"})
 
 
+# ------------------------------------------------------------ v5 : cuisine, jardin, médiéval
+
+def f_four_pain(f):
+    # four à pain en briques : voûte en gradins, bouche lumineuse, cheminée, pelle
+    f.box("socle", [-7, 0, -6], [7, 3, 6], {"all": "pierre"})
+    f.box("four", [-6.5, 3, -5.5], [6.5, 9, 5.5], {"all": "brique"})
+    f.box("voûte", [-5.5, 9, -4.5], [5.5, 11, 4.5], {"all": "brique"})
+    f.box("voûte", [-4, 11, -3.5], [4, 12.5, 3.5], {"all": "brique"})
+    f.box("bouche", [-2.5, 3.5, -5.8], [2.5, 7.5, -5.4], {"north": "braise", "all": "noir"})
+    f.box("linteau", [-3.2, 7.5, -6.0], [3.2, 8.5, -5.3], {"all": "pierre"})
+    f.box("cheminée", [1.5, 12.5, 0.5], [3.5, 16, 2.5], {"all": "brique"})
+    f.box("braises", [-2, 3.1, -5.2], [2, 3.5, -3], {"up": "braise", "all": "noir"})
+    f.c("pelle manche", (5.5, 7, -6.6), (0.6, 12, 0.6), {"all": "chene"}, rot=(0, 0, -22.5))
+    f.c("pelle", (7.6, 1.6, -6.6), (2.6, 2.4, 0.3), {"all": "chene"}, rot=(0, 0, -22.5))
+
+
+def f_planche_decouper(f):
+    f.box("planche", [-6, 0, -4], [6, 1, 4], {"side": "chene", "up": "chene", "down": "chene"})
+    f.box("poignée", [6, 0, -1], [7.5, 1, 1], {"all": "chene"})
+    f.c("pain", (-2, 2.4, 0), (6, 2.8, 3.4), {"all": "pain"}, rot=(0, 22.5, 0))
+    f.c("tranche", (2.2, 1.6, 1.5), (0.8, 2.8, 3), {"all": "pain"}, rot=(0, 22.5, 0))
+    f.c("tranche", (3.4, 1.6, 1.5), (0.8, 2.8, 3), {"all": "pain"}, rot=(0, 22.5, 0))
+    f.c("lame", (2.5, 1.2, -2.6), (5, 0.3, 1.0), {"all": "fer"}, rot=(0, -22.5, 0))
+    f.c("manche", (-1.2, 1.3, -1.1), (2.4, 0.6, 0.9), {"all": "sombre"}, rot=(0, -22.5, 0))
+    f.c("fromage", (-4, 1.9, -2.5), (2.4, 1.8, 2), {"all": "fromage_croute"})
+
+
+def f_etagere_pots(f):
+    f.box("dos", [-7, 0, 2], [7, 16, 3], {"all": "sombre"})
+    for x in (-7, 6):
+        f.box("côté", [x, 0, -3], [x + 1, 16, 3], {"all": "sombre"})
+    for y in (0, 7.5, 15):
+        f.box("tablette", [-7, y, -3], [7, y + 1, 3], {"all": "chene"})
+    mats = ("verre_vert", "verre_ambre", "verre_bleu", "terre_cuite", "verre_brun", "terre_cuite")
+    for i, x in enumerate((-4.5, -1, 2.5, 5)):
+        f.cyl("pot", x - 0.5 if i == 3 else x, -0.4, 1, 4.5 - (i % 2), 1.4, {"side": mats[i], "ud": "liege"})
+        f.c("bouchon", (x - (0.5 if i == 3 else 0), 6.3 - (i % 2), -0.4), (1.4, 1, 1.4), {"all": "liege"})
+    for i, x in enumerate((-4, 0, 4)):
+        f.cyl("bocal", x, -0.4, 8.5, 4 + (i % 2), 1.7, {"side": mats[i + 3], "ud": "toile"})
+
+
+def f_jarre(f):
+    f.cyl("jarre", 0, 0, 0, 2, 3.2, {"side": "terre_cuite", "ud": "terre_cuite"})
+    f.cyl("jarre", 0, 0, 2, 6, 4.6, {"side": "terre_cuite", "ud": "terre_cuite"})
+    f.cyl("jarre", 0, 0, 8, 2, 3.4, {"side": "terre_cuite", "ud": "terre_cuite"})
+    f.cyl("col", 0, 0, 10, 2, 2.2, {"side": "terre_cuite", "ud": "noir"})
+    f.cyl("lèvre", 0, 0, 11.4, 0.8, 2.8, {"side": "terre_cuite", "ud": "noir"})
+    f.cyl("frise", 0, 0, 5.2, 1.0, 4.75, {"side": "noir", "ud": None})
+    for sd in (-1, 1):
+        f.c("anse", (sd * 3.6, 9.4, 0), (1.0, 2.4, 1.0), {"all": "terre_cuite"})
+
+
+def f_arrosoir(f):
+    f.cyl("cuve", 0, 0, 0, 6, 3.2, {"side": "cuivre", "ud": "cuivre"})
+    f.cyl("cerclage", 0, 0, 4.6, 0.6, 3.35, {"side": "fer", "ud": None})
+    # bec en escalier (pavés droits collés les uns aux autres, part du bas de la cuve vers le haut)
+    for i in range(4):
+        f.c("bec", (-3.4 - i * 1.0, 2.2 + i * 1.0, 0), (1.4, 1.4, 1.2), {"all": "cuivre"})
+    f.c("pomme", (-7.6, 6.4, 0), (1.0, 2.4, 2.4), {"west": "fer", "all": "cuivre"})
+    f.c("anse", (0, 8.6, 0), (5.4, 0.8, 0.8), {"all": "cuivre"})
+    for x in (-2.4, 2.4):
+        f.c("anse", (x, 7.2, 0), (0.8, 2.6, 0.8), {"all": "cuivre"})
+    f.c("eau", (0, 5.9, 0), (4.4, 0.2, 4.4), {"up": "potion", "all": None})
+
+
+def f_cible_tir(f):
+    f.cyl_x("cible", 9, 0, -1.2, 2.4, 6.5, {"side": "foin", "east": "cible", "west": "cible"})
+    for sd in (-1, 1):
+        f.c("pied", (0, 5, sd * 4.2), (1.2, 11, 1.2), {"all": "sombre"}, rot=(sd * 22.5, 0, 0), origin=(0, 0, sd * 4.2))
+    f.c("pied arrière", (3, 5, 0), (1.2, 11, 1.2), {"all": "sombre"}, rot=(0, 0, 22.5))
+    for (y, z, a) in ((10.2, 1.0, 22.5), (8.2, -2.0, -22.5)):
+        f.c("flèche", (-3.0, y, z), (5, 0.4, 0.4), {"all": "chene"}, rot=(0, 0, a / 2))
+        f.c("plume", (-5.6, y, z), (1.4, 0.8, 0.2), {"all": "lait"})
+
+
+def f_bouclier_mural(f):
+    # bouclier du Zénith accroché au mur (dos au sud), deux épées croisées derrière
+    for a in (45, -45):
+        f.c("épée", (0, 8, 6.6), (1.0, 16, 0.4), {"all": "fer"}, rot=(0, 0, a))
+        f.c("garde", (0, 8, 6.4), (3.6, 0.8, 0.6), {"all": "or"}, rot=(0, 0, a))
+    f.box("bouclier", [-5, 2, 5], [5, 14, 6], {"north": "banniere", "all": "sombre"})
+    f.box("bord", [-5.5, 13, 4.6], [5.5, 14.5, 6.2], {"all": "or"})
+    f.box("bord", [-5.5, 1.5, 4.6], [-4.5, 14.5, 6.2], {"all": "or"})
+    f.box("bord", [4.5, 1.5, 4.6], [5.5, 14.5, 6.2], {"all": "or"})
+    f.box("pointe", [-3, 0.5, 4.8], [3, 2.5, 6], {"all": "or"})
+    f.box("ombon", [-1.2, 6.8, 4.4], [1.2, 9.2, 5], {"all": "or"})
+
+
+def f_trone_zenith(f):
+    f.box("estrade", [-7, 0, -7], [7, 2, 7], {"up": "tissu_bleu", "all": "pierre"})
+    f.box("assise", [-5.5, 2, -5], [5.5, 6.5, 5], {"up": "tissu_bleu", "all": "sombre"})
+    f.box("dossier", [-5.5, 6.5, 3], [5.5, 22, 5.5], {"north": "tissu_bleu", "all": "sombre"})
+    f.box("dossier or", [-6, 21, 2.6], [6, 23, 6], {"all": "or"})
+    for x in (-6.5, 4.5):
+        f.box("accoudoir", [x, 6.5, -5], [x + 2, 9, 3], {"all": "sombre"})
+        f.box("pommeau", [x - 0.2, 9, -5.4], [x + 2.2, 10.6, -3.4], {"all": "or"})
+    for x in (-5, -1.5, 1.5, 5):
+        f.c("pointe", (x, 24 + (1.2 if abs(x) < 2 else 0), 4.3), (1.2, 2.4 + (1.2 if abs(x) < 2 else 0), 1.2), {"all": "or"})
+    f.box("emblème", [-2, 14, 2.6], [2, 18, 3], {"north": "banniere", "all": "or"})
+
+
+
 FURNITURE = {
     # id : (nom, catégorie, solide, lumière, assise)
     "bouteille_vin": ("Bouteille de vin", "boissons", False, 0, 0, f_bouteille_vin),
@@ -1034,6 +1165,15 @@ FURNITURE = {
     "drapeau_zenith": ("Drapeau du Zénith", "déco", True, 0, 0, f_drapeau_zenith),
     "enclume": ("Petite enclume", "déco", True, 0, 0, f_enclume),
     "chaudron": ("Chaudron magique", "déco", True, 8, 0, f_chaudron),
+    # v5 (numéros de blocs ajoutés à la fin de block_ids.json, aucun ancien meuble ne bouge)
+    "four_pain": ("Four à pain", "cuisine", True, 10, 0, f_four_pain),
+    "planche_decouper": ("Planche à découper", "cuisine", False, 0, 0, f_planche_decouper),
+    "etagere_pots": ("Étagère à bocaux", "cuisine", True, 0, 0, f_etagere_pots),
+    "jarre": ("Jarre en terre cuite", "cuisine", False, 0, 0, f_jarre),
+    "arrosoir": ("Arrosoir", "jardin", False, 0, 0, f_arrosoir),
+    "cible_tir": ("Cible de tir", "médiéval", True, 0, 0, f_cible_tir),
+    "bouclier_mural": ("Bouclier du Zénith", "médiéval", False, 0, 0, f_bouclier_mural),
+    "trone_zenith": ("Trône du Zénith", "médiéval", True, 0, 6, f_trone_zenith),
 }
 
 

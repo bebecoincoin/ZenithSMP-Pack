@@ -598,7 +598,20 @@ def build_furniture_blocks():
     entries = [(f"crate_{n}", f"item/crate/{n}_full", 0) for n in reg["crates"]]
     entries += [(f"f_{fid}", f"item/furniture/{fid}", int(info.get("light", 0))) for fid, info in reg["furniture"].items()]
     variants = {}
-    k = 0
+    # numéros de blocs FIGÉS (block_ids.json, versionné) : un meuble garde toujours ses 4 états,
+    # même si on en ajoute ou en retire d'autres -> les meubles déjà posés ne changent jamais d'apparence
+    ids_path = os.path.join(HERE, "block_ids.json")
+    ids = json.load(open(ids_path)) if os.path.exists(ids_path) else {}
+    if not ids:   # première fois : on reprend l'ordre de la v4 déjà en ligne
+        ids = {bid: i for i, (bid, _, _) in enumerate(entries)}
+    nxt = max(ids.values(), default=-1) + 1
+    for bid, _, _ in entries:
+        if bid not in ids:
+            ids[bid] = nxt
+            nxt += 1
+    if nxt * 4 > len(INSTRUMENTS) * 25:
+        raise SystemExit(f"trop de meubles : {nxt} blocs, max {len(INSTRUMENTS) * 25 // 4}")
+    json.dump(ids, open(ids_path, "w"), indent=1)
     os.makedirs(f"{A}/models/block/meuble", exist_ok=True)
     os.makedirs(f"{A}/textures/block/meuble", exist_ok=True)
     for bid, mpath, light in entries:
@@ -612,8 +625,7 @@ def build_furniture_blocks():
         wj(f"{A}/models/block/meuble/{bid}.json", jb)
         states = []
         for d in range(4):
-            st = note_state(k)
-            k += 1
+            st = note_state(ids[bid] * 4 + d)
             states.append(st)
             v = {"model": f"zenith:block/meuble/{bid}"}
             if d:
@@ -631,7 +643,7 @@ def build_furniture_blocks():
     wj(f"{PACK}/assets/minecraft/blockstates/note_block.json", {"variants": full})
     reg["blocks"] = {bid: b["states"] for bid, b in BLOCKS.items()}
     wj(os.path.join(OUT, "furniture.json"), reg)
-    print("blocs meubles :", len(BLOCKS), "états", k)
+    print("blocs meubles :", len(BLOCKS), "états", 4 * len(BLOCKS))
 
 
 def bedrock_blocks(B):
