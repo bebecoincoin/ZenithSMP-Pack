@@ -78,6 +78,10 @@ def build(path):
         a, b = el["from"], el["to"]
         o = Vector(el["origin"])
         R = rot_matrix(el.get("rotation", [0, 0, 0]))
+        # rotation de groupe facultative appliquée après (ex. couvercle qui pivote sur sa charnière)
+        post = el.get("post")
+        PR = rot_matrix(post["rotation"]) if post else None
+        PO = Vector(post["origin"]) if post else None
         for f, fd in el["faces"].items():
             if fd.get("texture") is None:
                 continue
@@ -85,6 +89,8 @@ def build(path):
             base = len(verts)
             for c in face_corners(f, a, b):
                 p = R @ (Vector(c) - o) + o
+                if PR is not None:
+                    p = PR @ (p - PO) + PO
                 verts.append(bb_to_bl(p))
             faces.append((base + 3, base + 2, base + 1, base))  # ordre pour une normale sortante
             uvs.append([(u0 / res_w, 1 - v1 / res_h), (u1 / res_w, 1 - v1 / res_h), (u1 / res_w, 1 - v0 / res_h), (u0 / res_w, 1 - v0 / res_h)])

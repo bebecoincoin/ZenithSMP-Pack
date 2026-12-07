@@ -339,7 +339,15 @@ def build(name):
 def all_crates():
     """id -> (texture, Model, (hinge y, hinge z))."""
     out = {}
+    # les aides de generate (coin, heap) lisent les cases COIN / COIN_EDGE / HEAP de l'ANCIEN atlas :
+    # on les fait pointer vers les cases de cet atlas le temps de construire (sinon pièces violettes/feu)
+    old = (g.COIN, g.COIN_EDGE, g.HEAP)
+    g.COIN, g.COIN_EDGE, g.HEAP = COIN, COIN_E, GOLD
+    try:
+        built = {name: build(name) for name in THEMES}
+    finally:
+        g.COIN, g.COIN_EDGE, g.HEAP = old
     for name in THEMES:
-        m, Hb, D = build(name)
+        m, Hb, D = built[name]
         out[name] = (texture(name), m, (Hb, D))
     return out
