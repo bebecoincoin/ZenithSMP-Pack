@@ -92,14 +92,14 @@ def is_handle(r, g, b):
     return 0.02 <= h <= 0.14 and s > 0.30 and v < 0.80
 
 
-def recolor(img, target):
+def recolor(img, target, keep_handle=True):
     th, ts, tv = colorsys.rgb_to_hsv(*(c / 255 for c in target))
     img = img.convert("RGBA")
     px = img.load()
     for y in range(img.height):
         for x in range(img.width):
             r, g, b, a = px[x, y]
-            if a == 0 or is_handle(r, g, b):
+            if a == 0 or (keep_handle and is_handle(r, g, b)):
                 continue
             h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
             # garde la lumière d'origine, prend la teinte cible ; les noirs restent noirs
@@ -108,6 +108,53 @@ def recolor(img, target):
             nr, ng, nb = colorsys.hsv_to_rgb(th, ns, nv)
             px[x, y] = (int(nr * 255), int(ng * 255), int(nb * 255), a)
     return img
+
+
+KEY_COLORS = {}
+VANILLA_JAR = os.path.expanduser("~/.gradle/caches/fabric-loom/1.21.11/minecraft-client.jar")
+# Bedrock : objets tenus en main = sprite pixel comme le vanilla (une image de rendu 3D y est floue et de travers)
+SPRITES = {
+    "jackpot_sword": ("golden_sword", (255, 196, 30)),
+    "lifesteal_sword": ("iron_sword", (235, 45, 50)),
+    "dash_sword": ("diamond_sword", (60, 150, 255)),
+    "wild_pickaxe": ("diamond_pickaxe", (30, 200, 190)),
+    "wild_shovel": ("diamond_shovel", (30, 200, 190)),
+    "wild_axe": ("diamond_axe", (30, 200, 190)),
+    "wild_hoe": ("diamond_hoe", (30, 200, 190)),
+}
+
+
+def vanilla_sprite(name):
+    import zipfile, io
+    with zipfile.ZipFile(VANILLA_JAR) as z:
+        return Image.open(io.BytesIO(z.read(f"assets/minecraft/textures/item/{name}.png"))).convert("RGBA")
+
+
+def outline(img, color):
+    """Liseré coloré d'1 px autour du sprite : le distingue de l'objet vanilla."""
+    out = img.copy()
+    a = img.split()[3].load()
+    px = out.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            if a[x, y]:
+                continue
+            if any(0 <= x + dx < img.width and 0 <= y + dy < img.height and a[x + dx, y + dy]
+                   for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                px[x, y] = color + (110,)
+    return out
+
+
+def bedrock_sprite(iid):
+    if iid in SPRITES:
+        name, col = SPRITES[iid]
+        return outline(recolor(vanilla_sprite(name), col), tuple(min(255, int(v * 1.2)) for v in col))
+    if iid.startswith("key_") and iid[4:] in KEY_COLORS:
+        c = KEY_COLORS[iid[4:]]
+        h = c["accent"] if isinstance(c, dict) else c
+        c = tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        return outline(recolor(vanilla_sprite("trial_key"), c, keep_handle=False), c)
+    return None
 
 
 MIRROR_X = {"wild_hoe"}   # la lame de la houe était du mauvais côté du manche
@@ -148,6 +195,7 @@ def build_models3d(icons):
         wj(f"{A}/models/item/key/{name}.json", M.key_model(name, c))
         wj(f"{A}/items/key_{name}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/key/{name}"}})
         BASE[f"key_{name}"] = ("minecraft:tripwire_hook", f"Cle {name}")
+        KEY_COLORS[name] = c
         BASE[f"crate_{name}"] = ("minecraft:paper", f"Box {name}")
         reg["crates"][name] = {"hinge": [M.BOX_HINGE[0], M.BOX_HINGE[1], M.BOX_HINGE[2]]}
     for fid, (tex, j, info, _) in M.furniture().items():
@@ -346,23 +394,28 @@ def build_bedrock(icons):
     tex = {}
     mappings = {}
     for iid, (java_item, display) in BASE.items():
-        ip = os.path.join(icons, iid + ".png")
-        if not os.path.exists(ip):
-            print("pas d'icône Bedrock pour", iid)
-            continue
-        icon = Image.open(ip).convert("RGBA")
-        icon = icon.crop(icon.split()[3].getbbox())
-        side = max(icon.size)
-        sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-        sq.alpha_composite(icon, ((side - icon.width) // 2, (side - icon.height) // 2))
-        sq.resize((64, 64), Image.LANCZOS).save(f"{B}/textures/zenith/{iid}.png")
+        sprite = bedrock_sprite(iid)
+        handheld = sprite is not None
+        if sprite is not None:
+            sprite.resize((64, 64), Image.NEAREST).save(f"{B}/textures/zenith/{iid}.png")
+        else:
+            ip = os.path.join(icons, iid + ".png")
+            if not os.path.exists(ip):
+                print("pas d'icône Bedrock pour", iid)
+                continue
+            icon = Image.open(ip).convert("RGBA")
+            icon = icon.crop(icon.split()[3].getbbox())
+            side = max(icon.size)
+            sq = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            sq.alpha_composite(icon, ((side - icon.width) // 2, (side - icon.height) // 2))
+            sq.resize((64, 64), Image.LANCZOS).save(f"{B}/textures/zenith/{iid}.png")
         tex["zenith_" + iid] = {"textures": f"textures/zenith/{iid}"}
         mappings.setdefault(java_item, []).append({
             "type": "definition",
             "model": "zenith:" + iid,
             "bedrock_identifier": "zenith:" + iid,
             "display_name": display,
-            "bedrock_options": {"icon": "zenith_" + iid, "allow_offhand": True, "display_handheld": True,
+            "bedrock_options": {"icon": "zenith_" + iid, "allow_offhand": True, "display_handheld": handheld,
                                 "creative_category": "equipment"},
         })
     wj(f"{B}/textures/item_texture.json", {"resource_pack_name": "zenith", "texture_name": "atlas.items",
