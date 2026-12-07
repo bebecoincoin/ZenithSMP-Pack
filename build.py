@@ -405,8 +405,8 @@ def build_bedrock(icons):
         else:
             ip = os.path.join(icons, iid + ".png")
             if not os.path.exists(ip):
-                print("pas d'icône Bedrock pour", iid)
-                continue
+                # sans icône, l'objet n'existe pas sur Bedrock : on arrête le build plutôt que d'oublier
+                raise SystemExit(f"pas d'icône Bedrock pour {iid} : rendre src/icons/{iid}.png (render_fast.py)")
             icon = Image.open(ip).convert("RGBA")
             icon = icon.crop(icon.split()[3].getbbox())
             side = max(icon.size)
