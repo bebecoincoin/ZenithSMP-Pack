@@ -130,7 +130,7 @@ BOX_HINGE = (0.0, 9.0, 6.0)   # charnière du couvercle (repère centré), cf. g
 
 
 def is_lid(e):
-    return e["name"] in LID
+    return e["name"] in LID or e["name"].startswith("couvercle")
 
 
 def is_inner(e):
@@ -138,12 +138,10 @@ def is_inner(e):
 
 
 def crates():
-    """id -> (texture PNG, {part: modèle Java}) pour les 6 box, couvercle fermé."""
+    """id -> (texture PNG, {part: modèle Java}, thème) pour les 6 box (modèles crates2), couvercle fermé."""
+    import crates2
     out = {}
-    for name, c in g.BOXES.items():
-        rnd = random.Random("box-" + name)
-        tex = g.box_texture(name, c, rnd)
-        m = g.build_box(name, c, rnd, lid_angle=0)
+    for name, (tex, m, (hy, hz)) in crates2.all_crates().items():
         tid = f"zenith:item/crate/{name}"
         base = to_java(m, tid, lambda e: not is_lid(e) and not is_inner(e))
         lid = to_java(m, tid, is_lid)
@@ -152,6 +150,8 @@ def crates():
         full["display"] = block_display(full, 0.55)
         for p in (base, lid, inner):
             p["display"] = full["display"]
+        c = dict(g.BOXES[name], accent=crates2.THEMES[name]["acc"], gem=crates2.THEMES[name]["gem"])
+        c["hinge"] = (0.0, hy, hz)
         out[name] = (tex, {"": full, "_base": base, "_lid": lid, "_inner": inner}, c)
     return out
 

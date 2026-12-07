@@ -197,7 +197,8 @@ def build_models3d(icons):
         BASE[f"key_{name}"] = ("minecraft:tripwire_hook", f"Cle {name}")
         KEY_COLORS[name] = c
         BASE[f"crate_{name}"] = ("minecraft:paper", f"Box {name}")
-        reg["crates"][name] = {"hinge": [M.BOX_HINGE[0], M.BOX_HINGE[1], M.BOX_HINGE[2]]}
+        h = c.get("hinge", M.BOX_HINGE)
+        reg["crates"][name] = {"hinge": [h[0], h[1], h[2]]}
     for fid, (tex, j, info, _) in M.furniture().items():
         os.makedirs(f"{A}/textures/item/furniture", exist_ok=True)
         tex.save(f"{A}/textures/item/furniture/{fid}.png")
