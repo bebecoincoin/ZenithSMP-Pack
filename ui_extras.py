@@ -278,3 +278,88 @@ def build_capes(pack, wj):
         wj(f"{a}/models/item/cape/{cid}.json", model)
         wj(f"{a}/items/cape_{cid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/cape/{cid}"}})
     print("capes :", len(CAPES))
+
+
+# ---------------------------------------------------------------- boutique en cartes (comme une boutique web)
+
+# onglets : case -> couleur ; cartes par catégorie : (colonne, couleur)
+SHOP_TABS = {0: "#FFB347", 2: "#55FF88", 4: "#55C8FF", 6: "#FF6B6B", 8: "#C77DFF"}
+SHOP_CARDS = {
+    "grades": ("", [(1, "#D8DEE9"), (3, "#7CFC9A"), (5, "#5CC8FF"), (7, "#FFD700")]),
+    "f2w": ("", [(3, "#D8DEE9"), (5, "#7CFC9A")]),
+    "cles": ("", [(2, "#55FFFF"), (4, "#FF55FF"), (6, "#FFD700")]),
+    "packs": ("", [(3, "#FF8800"), (5, "#C77DFF")]),
+}
+BUY = hexc("#7B3FE4")
+
+
+def screen_shop_cards(cards, selected_tab=None):
+    img, d = base(6, "#7AF0FF", "#C77DFF")
+    for s, col in SHOP_TABS.items():
+        frame(d, *slot_xy(s, 6), col)
+    for c, color in cards:
+        col = hexc(color)
+        x0, x1 = 7 + 18 * c - 8, 7 + 18 * c + 18 + 7
+        y0, y1 = 17 + 18, 17 + 18 * 5 - 1
+        d.rounded_rectangle([x0, y0, x1, y1], radius=3, fill=mix(BG, col, 0.10), outline=mix(BG, col, 0.6))
+        d.rectangle([x0 + 1, y0 + 1, x1 - 1, y0 + 3], fill=col)
+        # halo derrière la grande image
+        cx, cy = 7 + 18 * c + 9, 17 + 18 * 2 + 9
+        for r in range(15, 0, -1):
+            t = (15 - r) / 15
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=mix(mix(BG, col, 0.10), col, 0.28 * t))
+        # bouton acheter
+        by = 17 + 18 * 4 + 1
+        d.rounded_rectangle([x0 + 2, by, x1 - 2, by + 15], radius=2, fill=BUY)
+        d.line([(x0 + 4, by + 1), (x1 - 4, by + 1)], fill=mix(BUY, (255, 255, 255), 0.35))
+        d.line([(x0 + 4, by + 15), (x1 - 4, by + 15)], fill=mix(BUY, (0, 0, 0), 0.4))
+    for s, col in ((46, "#C77DFF"), (49, "#55FF88"), (52, "#FF5555")):
+        frame(d, *slot_xy(s, 6), col)
+    return img
+
+
+def build_shop_cards(pack, wj):
+    """fonds des pages de la boutique ; ajoutés à la police zenith:gui"""
+    tdir = f"{pack}/assets/zenith/textures/gui_font"
+    fp = f"{pack}/assets/zenith/font/gui.json"
+    font = json.load(open(fp))
+    for cat, (ch, cards) in SHOP_CARDS.items():
+        img = screen_shop_cards(cards)
+        img.save(f"{tdir}/shop_{cat}.png")
+        font["providers"].append({"type": "bitmap", "file": f"zenith:gui_font/shop_{cat}.png", "height": img.height,
+                                  "ascent": 13, "chars": [ch]})
+    wj(fp, font)
+    # objet invisible (le bouton dessiné dans le fond reste visible, l'infobulle marche)
+    wj(f"{pack}/assets/zenith/items/blank.json", {"model": {"type": "minecraft:empty"}})
+    print("pages boutique :", len(SHOP_CARDS))
+
+
+# grandes images des cartes : modèle parent + affichage en menu agrandi
+BIG = {
+    "iron_helmet": ("minecraft:item/iron_helmet", None),
+    "golden_helmet": ("minecraft:item/golden_helmet", None),
+    "diamond_helmet": ("minecraft:item/diamond_helmet", None),
+    "netherite_helmet": ("minecraft:item/netherite_helmet", None),
+    "spawner": ("minecraft:block/spawner", {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625] * 3}),
+    "key_rare": ("zenith:item/key/rare", "copy"),
+    "key_epic": ("zenith:item/key/epic", "copy"),
+    "key_zenith": ("zenith:item/key/zenith", "copy"),
+    "cape_zenith": ("zenith:item/cape/zenith", "copy"),
+}
+
+
+def build_big_icons(pack, wj, k=1.9):
+    a = f"{pack}/assets/zenith"
+    os.makedirs(f"{a}/models/item/big", exist_ok=True)
+    for name, (parent, gui) in BIG.items():
+        if gui == "copy":
+            ns, path = parent.split(":")
+            src = json.load(open(f"{pack}/assets/{ns}/models/{path}.json"))
+            gui = src.get("display", {}).get("gui", {})
+        gui = dict(gui or {})
+        gui["scale"] = [v * k for v in gui.get("scale", [1, 1, 1])]
+        gui["translation"] = [v * k for v in gui.get("translation", [0, 0, 0])]
+        gui.setdefault("rotation", [0, 0, 0])
+        wj(f"{a}/models/item/big/{name}.json", {"parent": parent, "display": {"gui": gui}})
+        wj(f"{a}/items/big_{name}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/big/{name}"}})
+    print("grandes images :", len(BIG))
