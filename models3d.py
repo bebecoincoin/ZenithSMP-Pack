@@ -859,9 +859,24 @@ def f_botte_foin(f):
 
 
 def f_tas_foin(f):
-    f.c("tas", (0, 3, 0), (14, 6, 14), {"all": "foin_vrac"}, rot=(0, 15, 0))
-    f.c("tas", (0, 7, 0), (10, 4, 10), {"all": "foin_vrac"}, rot=(0, 40, 0))
-    f.c("tas", (0, 10, 0), (5, 3, 5), {"all": "foin_vrac"}, rot=(0, 5, 0))
+    # tas de foin en vrac : base large et basse, mottes décalées de tailles différentes, brins qui dépassent
+    f.cyl("tas", 0, 0, 0, 2.2, 7.4, {"side": "foin_vrac", "ud": "foin_vrac"})
+    for (x, y, z, w, h, d, r) in ((-2.5, 3.2, -1.5, 8, 4.5, 7, 22.5), (2.8, 3.0, 1.8, 7, 4, 7.5, -22.5),
+                                  (1.5, 3.5, -3.0, 6, 3.5, 5, 45), (-2.0, 3.0, 3.0, 6, 3.5, 5.5, 0),
+                                  (0.5, 6.2, 0.2, 7, 4, 6, 67.5), (-1.2, 8.6, -0.6, 4.5, 2.6, 4, 22.5),
+                                  (1.4, 8.2, 1.2, 3.5, 2.2, 3.5, -45), (0, 10.2, 0, 2.6, 1.4, 2.4, 0)):
+        f.c("motte", (x, y, z), (w, h, d), {"all": "foin_vrac"}, rot=(0, r, 0))
+    rnd = random.Random("tasfoin")
+    for i in range(10):
+        a = i * math.tau / 10 + rnd.uniform(-0.2, 0.2)
+        r = rnd.choice((7.0, 5.6, 3.9))
+        y = {7.0: 1.5, 5.6: 4.4, 3.9: 7.0}[r] + rnd.uniform(-0.8, 0.8)
+        f.c("brin", (math.cos(a) * r, y, math.sin(a) * r), (2.4, 0.3, 0.5), {"all": "foin_vrac"},
+            rot=(0, rnd.choice((0, 22.5, 45, -22.5, -45, 67.5)), 0))
+    for x, z in ((-4.5, 4), (5, 3), (-3, -5.5)):
+        f.c("touffe", (x, 0.6, z), (2.6, 1.2, 2.2), {"all": "foin_vrac"}, rot=(0, 22.5, 0))
+    # fourche plantée dans le tas
+    f.c("manche", (2.5, 12.5, 1.5), (0.8, 11, 0.8), {"all": "chene"}, rot=(0, 0, -22.5), origin=(2.5, 7, 1.5))
 
 
 def f_fourche(f):
