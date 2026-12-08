@@ -461,7 +461,6 @@ MATS = {
     "tissu_bleu": lambda r: cloth("2A4A8A", r),
     "toile": lambda r: cloth("CDB98E", r),
     "cuir": lambda r: tile(hexc("6A3E22"), r, 0.08),
-    "pierre": stone,
     "pierre_sombre": lambda r: stone(r, "4E4E52"),
     "terre": soil,
     "feuilles": leaves,
@@ -760,11 +759,29 @@ def f_chandelier(f):
 
 
 def f_comptoir(f):
-    f.box("corps", [-8, 0, -6], [8, 14, 6], {"north": "acajou", "side": "sombre", "up": "sombre"})
-    f.box("plateau", [-8, 14, -7], [8, 16, 7], {"all": "acajou"})
-    for x in (-6, 0, 6):
-        f.box("panneau", [x - 2, 2, -6.4], [x + 2, 12, -6], {"all": "sombre"})
-    f.box("repose-pieds", [-8, 1.5, -7.5], [8, 2.5, -6.5], {"all": "cuivre"})
+    # comptoir de taverne : caisson à panneaux, plateau qui déborde, tiroirs à boutons, chope et bouteille posées
+    f.box("corps", [-7.5, 0, -5.5], [7.5, 13.5, 6], {"north": "sombre", "side": "sombre", "up": "sombre"})
+    f.box("socle", [-8, 0, -6.2], [8, 1.5, 6.5], {"all": "sombre_bout"})
+    f.box("plateau", [-8, 13.5, -7.2], [8, 15.5, 7], {"up": "acajou", "all": "acajou"})
+    f.box("moulure", [-8, 12.6, -6.4], [8, 13.5, -5.5], {"all": "acajou"})
+    for x in (-5, 0, 5):
+        f.box("panneau", [x - 2, 2.5, -5.9], [x + 2, 11.5, -5.5], {"all": "acajou"})
+        f.box("cadre", [x - 2.4, 11.5, -6.0], [x + 2.4, 12.0, -5.5], {"all": "sombre_bout"})
+        f.box("cadre", [x - 2.4, 2.0, -6.0], [x + 2.4, 2.5, -5.5], {"all": "sombre_bout"})
+    for x in (-4, 4):
+        f.box("tiroir", [x - 3, 9.5, 6], [x + 3, 12.5, 6.4], {"all": "acajou"})
+        f.box("bouton", [x - 0.5, 10.6, 6.4], [x + 0.5, 11.4, 6.9], {"all": "cuivre"})
+    f.box("repose-pieds", [-8, 3, -7.4], [8, 4, -6.4], {"all": "cuivre"})
+    for x in (-7, 7):
+        f.box("support", [x - 0.4, 3, -6.6], [x + 0.4, 4, -5.5], {"all": "cuivre"})
+    # chope de bière
+    f.cyl("chope", -3.5, 1, 15.5, 4.0, 1.6, {"side": "chene", "ud": "chene_bout"})
+    f.cyl("bière", -3.5, 1, 19.3, 0.6, 1.4, {"side": "mousse", "ud": "mousse"})
+    f.box("anse", [-1.9, 16.3, 0.6], [-1.1, 18.8, 1.4], {"all": "chene"})
+    # bouteille de vin
+    f.cyl("bouteille", 4, -0.5, 15.5, 5.0, 1.3, {"side": "verre_vert", "ud": "verre_vert"})
+    f.cyl("goulot", 4, -0.5, 20.5, 2.0, 0.5, {"side": "verre_vert", "ud": None})
+    f.box("bouchon", [3.6, 22.5, -0.9], [4.4, 23.2, -0.1], {"all": "liege"})
 
 
 def f_tabouret(f):
@@ -802,11 +819,17 @@ def f_banc(f):
 
 
 def f_botte_foin(f):
+    # botte de foin pressée : deux ficelles qui font le tour, bords un peu ébouriffés, brins qui dépassent
     f.box("botte", [-7, 0, -5], [7, 9, 5], {"side": "foin", "ud": "foin_vrac"})
+    f.box("bord", [-7.3, 0.5, -4.6], [7.3, 8.5, 4.6], {"side": "foin_vrac", "ud": None})
+    for x in (-3.5, 3.5):
+        f.box("ficelle", [x - 0.35, -0.05, -5.15], [x + 0.35, 9.15, 5.15], {"all": "toile"})
     rnd = random.Random("paille")
-    for _ in range(6):
+    for _ in range(7):
         f.c("paille", (rnd.uniform(-6, 6), 9.1, rnd.uniform(-4, 4)), (rnd.uniform(2, 4), 0.3, 0.6), {"all": "foin_vrac"},
-            rot=(0, rnd.uniform(0, 180), 0))
+            rot=(0, rnd.choice((0, 22.5, 45, -22.5, -45)), 0))
+    for z in (-3, 1, 3.5):
+        f.c("brin", (7.6, rnd.uniform(2, 7), z), (1.6, 0.3, 0.4), {"all": "foin_vrac"}, rot=(0, 0, rnd.choice((-22.5, 22.5))))
 
 
 def f_tas_foin(f):
