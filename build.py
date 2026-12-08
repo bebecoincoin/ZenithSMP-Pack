@@ -430,7 +430,13 @@ def build_bedrock(icons):
     for root, _, files in sorted(os.walk(B)):
         for fn in sorted(files):
             h.update(open(os.path.join(root, fn), "rb").read())
-    bedrock_attachables(B)
+    # 3D en main sur Bedrock : désactivé par défaut. Retour joueurs (8 déc.) : outils invisibles et
+    # objet affiché très loin du joueur. Sans attachable, Geyser montre l'icône plate (sûr).
+    # Pour réessayer la 3D : ZENITH_BEDROCK_3D=1 python3 build.py ...
+    if os.environ.get("ZENITH_BEDROCK_3D") == "1":
+        bedrock_attachables(B)
+    else:
+        print("Bedrock 3D en main : désactivé (icônes plates)")
     bedrock_blocks(B)
     # version qui monte toujours (Bedrock garde l'ancien pack en cache sinon)
     import time
