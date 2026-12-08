@@ -220,6 +220,18 @@ def tile(base, rnd, amount=0.07):
     return img
 
 
+def fire(rnd, low="C8341A", high="FFB23A"):
+    """feu opaque (pas de transparence : un item de bloc coupe les pixels à moitié transparents)"""
+    img = g.new_tile(hexc(low))
+    px = img.load()
+    lo, hi = hexc(low), hexc(high)
+    for y in range(g.TILE):
+        for x in range(g.TILE):
+            t = min(1, max(0, (1 - y / (g.TILE - 1)) * 0.7 + rnd.uniform(-0.15, 0.35)))
+            px[x, y] = tuple(int(lo[i] + (hi[i] - lo[i]) * t) for i in range(3)) + (255,)
+    return img
+
+
 def glass(c, rnd, alpha=150):
     img = g.new_tile(hexc(c, alpha))
     d = ImageDraw.Draw(img)
@@ -474,7 +486,8 @@ MATS = {
     "brique": lambda r: bricks(r),
     "terre_cuite": lambda r: g.bevel(tile(hexc("B5653A"), r, 0.06), 1.15, 0.8, 1),
     "cible": lambda r: target_face(r),
-    "braise": lambda r: g.glow(hexc("FF7A2A")),
+    "braise": lambda r: fire(r),
+    "feu_jaune": lambda r: fire(r, "FF8A1E", "FFE76A"),
     "pierre": lambda r: stone(r, "8A8A8A"),
     "viande_bout": lambda r: meat_end(r),
     "crane": skull,
@@ -506,6 +519,11 @@ class Furni:
     def tiles(self, spec):
         if isinstance(spec, str):
             return self.t(spec)
+        spec = dict(spec)
+        # "side" sans "ud"/"all" : le dessus et le dessous tombaient sur la case 0 de l'atlas
+        # (= la première matière du meuble, n'importe laquelle). On prend la matière des côtés.
+        if "side" in spec and "ud" not in spec and "all" not in spec:
+            spec["ud"] = spec["side"]
         return {k: (self.t(v) if isinstance(v, str) else v) for k, v in spec.items()}
 
     def box(self, name, frm, to, spec, rot=(0, 0, 0), origin=None):
@@ -734,9 +752,17 @@ def f_lanterne_papier(f):
 
 
 def f_lampadaire(f):
-    f.box("socle", [-3.5, 0, -3.5], [3.5, 1.5, 3.5], {"all": "fer_noir"})
-    f.box("socle", [-2.5, 1.5, -2.5], [2.5, 3, 2.5], {"all": "fer_noir"})
-    f.box("poteau", [-0.9, 3, -0.9], [0.9, 22, 0.9], {"all": "fer_noir"})
+    # réverbère en fer forgé : socle à gradins, poteau bagué, volutes sous la lanterne
+    f.box("socle", [-3.5, 0, -3.5], [3.5, 1.2, 3.5], {"all": "fer_noir"})
+    f.box("socle", [-2.7, 1.2, -2.7], [2.7, 2.4, 2.7], {"all": "fer_noir"})
+    f.box("socle", [-1.8, 2.4, -1.8], [1.8, 4.5, 1.8], {"all": "fer_noir"})
+    f.box("bague", [-1.3, 4.5, -1.3], [1.3, 5.2, 1.3], {"all": "or"})
+    f.box("poteau", [-0.8, 5.2, -0.8], [0.8, 22, 0.8], {"all": "fer_noir"})
+    f.box("bague", [-1.2, 13, -1.2], [1.2, 13.8, 1.2], {"all": "fer_noir"})
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        f.box("volute", [min(0, dx * 2.6) - 0.35 * (dx == 0), 19.5, min(0, dz * 2.6) - 0.35 * (dz == 0)],
+              [max(0, dx * 2.6) + 0.35 * (dx == 0), 20.2, max(0, dz * 2.6) + 0.35 * (dz == 0)], {"all": "fer_noir"})
+        f.box("volute", [dx * 2.3 - 0.35, 20.2, dz * 2.3 - 0.35], [dx * 2.3 + 0.35, 21.6, dz * 2.3 + 0.35], {"all": "fer_noir"})
     f.box("collier", [-1.5, 21, -1.5], [1.5, 22.5, 1.5], {"all": "or"})
     lantern_body(f, "lueur_chaude", "fer_noir", y=22.5, s=0.9)
 
@@ -921,12 +947,21 @@ def f_fleurs(f):
 
 
 def f_caisse_bois(f):
+    # caisse de transport : planches, cadre sombre sur chaque arête, croix de renfort sur les 4 côtés, poignées en corde
     f.box("caisse", [-7, 0, -7], [7, 12, 7], {"all": "chene"})
     for sx in (-1, 1):
         for sz in (-1, 1):
             f.box("coin", [sx * 7.2 - (sx > 0) * 1.7, -0.01, sz * 7.2 - (sz > 0) * 1.7], [sx * 7.2 + (sx < 0) * 1.7, 12.01, sz * 7.2 + (sz < 0) * 1.7],
                   {"all": "sombre"})
-    f.c("croix", (0, 6, -7.25), (15, 1.6, 0.4), {"all": "sombre"}, rot=(0, 0, 38))
+    for y in (0, 10.6):
+        f.box("cadre", [-7.25, y, -7.25], [7.25, y + 1.4, 7.25], {"side": "sombre", "ud": None})
+    for z in (-7.25, 7.25):
+        f.c("croix", (0, 6, z), (14, 1.5, 0.4), {"all": "sombre"}, rot=(0, 0, 37.5 if z < 0 else -37.5))
+    for x in (-7.25, 7.25):
+        f.c("croix", (x, 6, 0), (0.4, 1.5, 14), {"all": "sombre"}, rot=(37.5 if x < 0 else -37.5, 0, 0))
+    for x in (-7.6, 7.6):
+        f.box("poignée", [x - 0.4, 7.5, -2], [x + 0.4, 8.3, 2], {"all": "toile"})
+    f.box("couvercle", [-6.4, 12, -6.4], [6.4, 12.4, 6.4], {"up": "chene", "all": "sombre"})
 
 
 def f_sac_pieces(f):
@@ -1016,15 +1051,20 @@ def f_enclume(f):
 
 
 def f_feu_camp(f):
-    for i in range(3):
-        f.c("bûche", (0, 1.2, 0), (13, 2.2, 2.2), {"side": "sombre", "east": "chene_bout", "west": "chene_bout"}, rot=(0, i * 60, 0))
-    rnd = random.Random("feu")
-    for i in range(4):
-        f.c("flamme", (rnd.uniform(-1.5, 1.5), 4 + i, rnd.uniform(-1.5, 1.5)), (3.4 - i * 0.6, 3.4 - i * 0.4, 0.01),
-            {"north": "flamme", "south": "flamme", "all": None}, rot=(0, i * 45, 0))
-    for i in range(8):
-        a = i * math.tau / 8
-        f.c("pierre", (math.cos(a) * 7, 1, math.sin(a) * 7), (3, 2, 3), {"all": "pierre"}, rot=(0, i * 20, 0))
+    # feu de camp : lit de braises qui luit, bûches croisées sur deux étages, grandes flammes croisées, cercle de pierres
+    f.cyl("braises", 0, 0, 0, 1.2, 4.2, {"side": "braise", "ud": "braise"})
+    for z in (-3, 3):
+        f.c("bûche", (0, 1.6, z), (12, 2.4, 2.4), {"side": "sombre", "east": "sombre_bout", "west": "sombre_bout"}, rot=(0, 0, 0))
+    for x in (-3, 3):
+        f.c("bûche", (x, 4.0, 0), (2.4, 2.4, 12), {"side": "sombre", "north": "sombre_bout", "south": "sombre_bout"}, rot=(0, 0, 0))
+    # langues de feu en volume : base orange large, pointes jaunes fines, hauteurs variées
+    for x, z, h in ((0, 0, 9), (-1.8, 1.2, 6), (1.7, -1.0, 7), (1.2, 1.8, 5), (-1.4, -1.6, 5.5)):
+        f.c("flamme", (x, 3 + h * 0.3, z), (2.6, h * 0.6, 2.6), {"all": "braise"}, rot=(0, 45, 0))
+        f.c("flamme", (x, 3 + h * 0.6 + h * 0.15, z), (1.6, h * 0.3, 1.6), {"all": "feu_jaune"}, rot=(0, 45, 0))
+        f.c("flamme", (x, 3 + h * 0.9 + h * 0.08, z), (0.8, h * 0.16, 0.8), {"all": "feu_jaune"}, rot=(0, 45, 0))
+    for i in range(10):
+        a = i * math.tau / 10
+        f.c("pierre", (math.cos(a) * 7, 1, math.sin(a) * 7), (2.8, 2, 2.8), {"all": "pierre"}, rot=(0, (i % 4) * 22.5, 0))
 
 
 def f_chaudron(f):
