@@ -564,7 +564,8 @@ def bedrock_attachables(B):
         }})
         wj(f"{B}/attachables/{iid}.attachable.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {
             "identifier": "zenith:" + iid,
-            "materials": {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"},
+            "materials": ({"default": "entity_alphablend", "enchanted": "entity_alphablend"} if semi_alpha(f"{B}/textures/zenith/models/{iid}.png")
+                          else {"default": "entity_alphatest", "enchanted": "entity_alphatest_glint"}),
             "textures": {"default": f"textures/zenith/models/{iid}", "enchanted": "textures/misc/enchanted_item_glint"},
             "geometry": {"default": geo},
             "scripts": {"pre_animation": ["v.main_hand = c.item_slot == 'main_hand';", "v.off_hand = c.item_slot == 'off_hand';", "v.head = c.item_slot == 'head';"],
@@ -646,6 +647,11 @@ def build_furniture_blocks():
     print("blocs meubles :", len(BLOCKS), "états", 4 * len(BLOCKS))
 
 
+def semi_alpha(path):
+    """vrai si l'image a des pixels semi-transparents (Bedrock alpha_test les efface sous 50 %)"""
+    return any(0 < a < 255 for a in Image.open(path).convert("RGBA").getchannel("A").getdata())
+
+
 def bedrock_blocks(B):
     """Côté Bedrock : géométries, textures terrain et correspondances Geyser des blocs de note."""
     A = os.path.join(PACK, "assets", "zenith")
@@ -694,7 +700,11 @@ def bedrock_blocks(B):
             "description": {"identifier": geo, "texture_width": 16, "texture_height": 16,
                             "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]},
             "bones": bones}]})
-        mat = {"*": {"texture": f"zenith_{bid}", "render_method": "alpha_test", "face_dimming": True, "ambient_occlusion": False}}
+        # Bedrock : "alpha_test" efface tout pixel à moins de 50 % (vitres, verres, lueurs invisibles).
+        # Java, lui, met automatiquement ces faces en translucide. On fait pareil : "blend" si la texture
+        # a de la semi-transparence, sinon "alpha_test" (plus rapide, pas de souci d'ordre d'affichage).
+        rm = "blend" if semi_alpha(f"{B}/textures/zenith/blocks/{bid}.png") else "alpha_test"
+        mat = {"*": {"texture": f"zenith_{bid}", "render_method": rm, "face_dimming": True, "ambient_occlusion": False}}
         for d, st in enumerate(b["states"]):
             ov = {"geometry": geo, "material_instances": mat,
                   "transformation": {"rotation": [0, (360 - 90 * d) % 360, 0]}}
