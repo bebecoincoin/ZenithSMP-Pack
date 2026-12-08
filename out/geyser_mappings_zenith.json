@@ -100,47 +100,11 @@
   "minecraft:tripwire_hook": [
    {
     "type": "definition",
-    "model": "zenith:key_vote",
-    "bedrock_identifier": "zenith:key_vote",
-    "display_name": "Cle vote",
+    "model": "zenith:key_zenith",
+    "bedrock_identifier": "zenith:key_zenith",
+    "display_name": "Cle zenith",
     "bedrock_options": {
-     "icon": "zenith_key_vote",
-     "allow_offhand": true,
-     "display_handheld": true,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:key_quete",
-    "bedrock_identifier": "zenith:key_quete",
-    "display_name": "Cle quete",
-    "bedrock_options": {
-     "icon": "zenith_key_quete",
-     "allow_offhand": true,
-     "display_handheld": true,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:key_rare",
-    "bedrock_identifier": "zenith:key_rare",
-    "display_name": "Cle rare",
-    "bedrock_options": {
-     "icon": "zenith_key_rare",
-     "allow_offhand": true,
-     "display_handheld": true,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:key_epic",
-    "bedrock_identifier": "zenith:key_epic",
-    "display_name": "Cle epic",
-    "bedrock_options": {
-     "icon": "zenith_key_epic",
+     "icon": "zenith_key_zenith",
      "allow_offhand": true,
      "display_handheld": true,
      "creative_category": "equipment"
@@ -160,11 +124,47 @@
    },
    {
     "type": "definition",
-    "model": "zenith:key_zenith",
-    "bedrock_identifier": "zenith:key_zenith",
-    "display_name": "Cle zenith",
+    "model": "zenith:key_epic",
+    "bedrock_identifier": "zenith:key_epic",
+    "display_name": "Cle epic",
     "bedrock_options": {
-     "icon": "zenith_key_zenith",
+     "icon": "zenith_key_epic",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_rare",
+    "bedrock_identifier": "zenith:key_rare",
+    "display_name": "Cle rare",
+    "bedrock_options": {
+     "icon": "zenith_key_rare",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_quete",
+    "bedrock_identifier": "zenith:key_quete",
+    "display_name": "Cle quete",
+    "bedrock_options": {
+     "icon": "zenith_key_quete",
+     "allow_offhand": true,
+     "display_handheld": true,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:key_vote",
+    "bedrock_identifier": "zenith:key_vote",
+    "display_name": "Cle vote",
+    "bedrock_options": {
+     "icon": "zenith_key_vote",
      "allow_offhand": true,
      "display_handheld": true,
      "creative_category": "equipment"
@@ -174,47 +174,11 @@
   "minecraft:paper": [
    {
     "type": "definition",
-    "model": "zenith:crate_vote",
-    "bedrock_identifier": "zenith:crate_vote",
-    "display_name": "Box vote",
+    "model": "zenith:crate_zenith",
+    "bedrock_identifier": "zenith:crate_zenith",
+    "display_name": "Box zenith",
     "bedrock_options": {
-     "icon": "zenith_crate_vote",
-     "allow_offhand": true,
-     "display_handheld": false,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:crate_quete",
-    "bedrock_identifier": "zenith:crate_quete",
-    "display_name": "Box quete",
-    "bedrock_options": {
-     "icon": "zenith_crate_quete",
-     "allow_offhand": true,
-     "display_handheld": false,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:crate_rare",
-    "bedrock_identifier": "zenith:crate_rare",
-    "display_name": "Box rare",
-    "bedrock_options": {
-     "icon": "zenith_crate_rare",
-     "allow_offhand": true,
-     "display_handheld": false,
-     "creative_category": "equipment"
-    }
-   },
-   {
-    "type": "definition",
-    "model": "zenith:crate_epic",
-    "bedrock_identifier": "zenith:crate_epic",
-    "display_name": "Box epic",
-    "bedrock_options": {
-     "icon": "zenith_crate_epic",
+     "icon": "zenith_crate_zenith",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -234,11 +198,47 @@
    },
    {
     "type": "definition",
-    "model": "zenith:crate_zenith",
-    "bedrock_identifier": "zenith:crate_zenith",
-    "display_name": "Box zenith",
+    "model": "zenith:crate_epic",
+    "bedrock_identifier": "zenith:crate_epic",
+    "display_name": "Box epic",
     "bedrock_options": {
-     "icon": "zenith_crate_zenith",
+     "icon": "zenith_crate_epic",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_rare",
+    "bedrock_identifier": "zenith:crate_rare",
+    "display_name": "Box rare",
+    "bedrock_options": {
+     "icon": "zenith_crate_rare",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_quete",
+    "bedrock_identifier": "zenith:crate_quete",
+    "display_name": "Box quete",
+    "bedrock_options": {
+     "icon": "zenith_crate_quete",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:crate_vote",
+    "bedrock_identifier": "zenith:crate_vote",
+    "display_name": "Box vote",
+    "bedrock_options": {
+     "icon": "zenith_crate_vote",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -851,6 +851,162 @@
     "display_name": "Chaudron magique",
     "bedrock_options": {
      "icon": "zenith_f_chaudron",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_four_pain",
+    "bedrock_identifier": "zenith:f_four_pain",
+    "display_name": "Four à pain",
+    "bedrock_options": {
+     "icon": "zenith_f_four_pain",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_planche_decouper",
+    "bedrock_identifier": "zenith:f_planche_decouper",
+    "display_name": "Planche à découper",
+    "bedrock_options": {
+     "icon": "zenith_f_planche_decouper",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_etagere_pots",
+    "bedrock_identifier": "zenith:f_etagere_pots",
+    "display_name": "Étagère à bocaux",
+    "bedrock_options": {
+     "icon": "zenith_f_etagere_pots",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_jarre",
+    "bedrock_identifier": "zenith:f_jarre",
+    "display_name": "Jarre en terre cuite",
+    "bedrock_options": {
+     "icon": "zenith_f_jarre",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_arrosoir",
+    "bedrock_identifier": "zenith:f_arrosoir",
+    "display_name": "Arrosoir",
+    "bedrock_options": {
+     "icon": "zenith_f_arrosoir",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_cible_tir",
+    "bedrock_identifier": "zenith:f_cible_tir",
+    "display_name": "Cible de tir",
+    "bedrock_options": {
+     "icon": "zenith_f_cible_tir",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bouclier_mural",
+    "bedrock_identifier": "zenith:f_bouclier_mural",
+    "display_name": "Bouclier du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_bouclier_mural",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_trone_zenith",
+    "bedrock_identifier": "zenith:f_trone_zenith",
+    "display_name": "Trône du Zénith",
+    "bedrock_options": {
+     "icon": "zenith_f_trone_zenith",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_brouette",
+    "bedrock_identifier": "zenith:f_brouette",
+    "display_name": "Brouette fleurie",
+    "bedrock_options": {
+     "icon": "zenith_f_brouette",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_nichoir",
+    "bedrock_identifier": "zenith:f_nichoir",
+    "display_name": "Nichoir",
+    "bedrock_options": {
+     "icon": "zenith_f_nichoir",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_banc_jardin",
+    "bedrock_identifier": "zenith:f_banc_jardin",
+    "display_name": "Banc de jardin",
+    "bedrock_options": {
+     "icon": "zenith_f_banc_jardin",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_etabli",
+    "bedrock_identifier": "zenith:f_etabli",
+    "display_name": "Établi",
+    "bedrock_options": {
+     "icon": "zenith_f_etabli",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_mannequin",
+    "bedrock_identifier": "zenith:f_mannequin",
+    "display_name": "Mannequin d'armure",
+    "bedrock_options": {
+     "icon": "zenith_f_mannequin",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"

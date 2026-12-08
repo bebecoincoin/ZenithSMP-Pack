@@ -786,6 +786,9 @@ if __name__ == "__main__":
     build_meta()
     legacy_rotations()
     build_furniture_blocks()
+    import ui_extras
+    ui_extras.build_gui(PACK, wj)
+    ui_extras.build_capes(PACK, wj)
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
     # les plugins embarquent le registre des meubles/box : on le recopie à chaque build

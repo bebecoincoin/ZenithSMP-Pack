@@ -1,45 +1,45 @@
 {
  "crates": {
-  "vote": {
+  "zenith": {
    "hinge": [
     0.0,
-    9.0,
-    6.0
-   ]
-  },
-  "quete": {
-   "hinge": [
-    0.0,
-    9.0,
-    6.0
-   ]
-  },
-  "rare": {
-   "hinge": [
-    0.0,
-    9.0,
-    6.0
-   ]
-  },
-  "epic": {
-   "hinge": [
-    0.0,
-    9.0,
-    6.0
+    8.0,
+    5.5
    ]
   },
   "spawner": {
    "hinge": [
     0.0,
     9.0,
-    6.0
+    5.5
    ]
   },
-  "zenith": {
+  "epic": {
+   "hinge": [
+    0.0,
+    8.5,
+    5.5
+   ]
+  },
+  "rare": {
+   "hinge": [
+    0.0,
+    8.5,
+    5.5
+   ]
+  },
+  "quete": {
+   "hinge": [
+    0.0,
+    8.5,
+    5.5
+   ]
+  },
+  "vote": {
    "hinge": [
     0.0,
     9.0,
-    6.0
+    5.5
    ]
   }
  },
@@ -105,7 +105,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_chope_biere",
-   "height": 0.581
+   "height": 0.612
   },
   "verre_vin": {
    "name": "Verre de vin",
@@ -123,7 +123,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tonneau_biere",
-   "height": 0.738
+   "height": 0.734
   },
   "tonnelet": {
    "name": "Tonnelet",
@@ -132,7 +132,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tonnelet",
-   "height": 0.443
+   "height": 0.441
   },
   "caisse_bouteilles": {
    "name": "Caisse de bouteilles",
@@ -249,7 +249,7 @@
    "light": 9,
    "seat": 0,
    "model": "zenith:f_crane_bougie",
-   "height": 0.738
+   "height": 0.856
   },
   "feu_camp": {
    "name": "Feu de camp",
@@ -258,7 +258,7 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_feu_camp",
-   "height": 0.506
+   "height": 0.784
   },
   "comptoir": {
    "name": "Comptoir de bar",
@@ -267,7 +267,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_comptoir",
-   "height": 1.0
+   "height": 1.45
   },
   "tabouret": {
    "name": "Tabouret de bar",
@@ -357,7 +357,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tas_foin",
-   "height": 0.719
+   "height": 1.125
   },
   "fourche": {
    "name": "Fourche",
@@ -375,7 +375,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_sac_ble",
-   "height": 0.812
+   "height": 0.831
   },
   "panier_pommes": {
    "name": "Panier de pommes",
@@ -420,7 +420,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_jambon",
-   "height": 1.031
+   "height": 1.019
   },
   "pot_plante": {
    "name": "Plante en pot",
@@ -447,7 +447,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_caisse_bois",
-   "height": 0.751
+   "height": 0.775
   },
   "sac_pieces": {
    "name": "Sac de pièces",
@@ -456,7 +456,7 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_sac_pieces",
-   "height": 0.613
+   "height": 0.666
   },
   "coffre_tresor": {
    "name": "Coffre au trésor",
@@ -502,6 +502,123 @@
    "seat": 0,
    "model": "zenith:f_chaudron",
    "height": 0.625
+  },
+  "four_pain": {
+   "name": "Four à pain",
+   "category": "cuisine",
+   "solid": true,
+   "light": 10,
+   "seat": 0,
+   "model": "zenith:f_four_pain",
+   "height": 1.0
+  },
+  "planche_decouper": {
+   "name": "Planche à découper",
+   "category": "cuisine",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_planche_decouper",
+   "height": 0.237
+  },
+  "etagere_pots": {
+   "name": "Étagère à bocaux",
+   "category": "cuisine",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_etagere_pots",
+   "height": 1.0
+  },
+  "jarre": {
+   "name": "Jarre en terre cuite",
+   "category": "cuisine",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_jarre",
+   "height": 0.762
+  },
+  "arrosoir": {
+   "name": "Arrosoir",
+   "category": "jardin",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_arrosoir",
+   "height": 0.562
+  },
+  "cible_tir": {
+   "name": "Cible de tir",
+   "category": "médiéval",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_cible_tir",
+   "height": 0.948
+  },
+  "bouclier_mural": {
+   "name": "Bouclier du Zénith",
+   "category": "médiéval",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_bouclier_mural",
+   "height": 1.0
+  },
+  "trone_zenith": {
+   "name": "Trône du Zénith",
+   "category": "médiéval",
+   "solid": true,
+   "light": 0,
+   "seat": 6,
+   "model": "zenith:f_trone_zenith",
+   "height": 1.688
+  },
+  "brouette": {
+   "name": "Brouette fleurie",
+   "category": "jardin",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_brouette",
+   "height": 0.65
+  },
+  "nichoir": {
+   "name": "Nichoir",
+   "category": "jardin",
+   "solid": false,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_nichoir",
+   "height": 1.038
+  },
+  "banc_jardin": {
+   "name": "Banc de jardin",
+   "category": "jardin",
+   "solid": true,
+   "light": 0,
+   "seat": 6,
+   "model": "zenith:f_banc_jardin",
+   "height": 0.812
+  },
+  "etabli": {
+   "name": "Établi",
+   "category": "médiéval",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_etabli",
+   "height": 1.0
+  },
+  "mannequin": {
+   "name": "Mannequin d'armure",
+   "category": "médiéval",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "model": "zenith:f_mannequin",
+   "height": 1.938
   },
   "pieces_1": {
    "name": "Poignée de pièces",
@@ -559,29 +676,11 @@
   }
  },
  "blocks": {
-  "crate_vote": [
-   "instrument=basedrum,note=0,powered=true",
-   "instrument=basedrum,note=1,powered=true",
-   "instrument=basedrum,note=2,powered=true",
-   "instrument=basedrum,note=3,powered=true"
-  ],
-  "crate_quete": [
-   "instrument=basedrum,note=4,powered=true",
-   "instrument=basedrum,note=5,powered=true",
-   "instrument=basedrum,note=6,powered=true",
-   "instrument=basedrum,note=7,powered=true"
-  ],
-  "crate_rare": [
-   "instrument=basedrum,note=8,powered=true",
-   "instrument=basedrum,note=9,powered=true",
-   "instrument=basedrum,note=10,powered=true",
-   "instrument=basedrum,note=11,powered=true"
-  ],
-  "crate_epic": [
-   "instrument=basedrum,note=12,powered=true",
-   "instrument=basedrum,note=13,powered=true",
-   "instrument=basedrum,note=14,powered=true",
-   "instrument=basedrum,note=15,powered=true"
+  "crate_zenith": [
+   "instrument=basedrum,note=20,powered=true",
+   "instrument=basedrum,note=21,powered=true",
+   "instrument=basedrum,note=22,powered=true",
+   "instrument=basedrum,note=23,powered=true"
   ],
   "crate_spawner": [
    "instrument=basedrum,note=16,powered=true",
@@ -589,11 +688,29 @@
    "instrument=basedrum,note=18,powered=true",
    "instrument=basedrum,note=19,powered=true"
   ],
-  "crate_zenith": [
-   "instrument=basedrum,note=20,powered=true",
-   "instrument=basedrum,note=21,powered=true",
-   "instrument=basedrum,note=22,powered=true",
-   "instrument=basedrum,note=23,powered=true"
+  "crate_epic": [
+   "instrument=basedrum,note=12,powered=true",
+   "instrument=basedrum,note=13,powered=true",
+   "instrument=basedrum,note=14,powered=true",
+   "instrument=basedrum,note=15,powered=true"
+  ],
+  "crate_rare": [
+   "instrument=basedrum,note=8,powered=true",
+   "instrument=basedrum,note=9,powered=true",
+   "instrument=basedrum,note=10,powered=true",
+   "instrument=basedrum,note=11,powered=true"
+  ],
+  "crate_quete": [
+   "instrument=basedrum,note=4,powered=true",
+   "instrument=basedrum,note=5,powered=true",
+   "instrument=basedrum,note=6,powered=true",
+   "instrument=basedrum,note=7,powered=true"
+  ],
+  "crate_vote": [
+   "instrument=basedrum,note=0,powered=true",
+   "instrument=basedrum,note=1,powered=true",
+   "instrument=basedrum,note=2,powered=true",
+   "instrument=basedrum,note=3,powered=true"
   ],
   "f_bouteille_vin": [
    "instrument=basedrum,note=24,powered=true",
@@ -900,6 +1017,84 @@
    "instrument=iron_xylophone,note=0,powered=true",
    "instrument=iron_xylophone,note=1,powered=true",
    "instrument=iron_xylophone,note=2,powered=true"
+  ],
+  "f_four_pain": [
+   "instrument=cow_bell,note=2,powered=true",
+   "instrument=cow_bell,note=3,powered=true",
+   "instrument=cow_bell,note=4,powered=true",
+   "instrument=cow_bell,note=5,powered=true"
+  ],
+  "f_planche_decouper": [
+   "instrument=cow_bell,note=6,powered=true",
+   "instrument=cow_bell,note=7,powered=true",
+   "instrument=cow_bell,note=8,powered=true",
+   "instrument=cow_bell,note=9,powered=true"
+  ],
+  "f_etagere_pots": [
+   "instrument=cow_bell,note=10,powered=true",
+   "instrument=cow_bell,note=11,powered=true",
+   "instrument=cow_bell,note=12,powered=true",
+   "instrument=cow_bell,note=13,powered=true"
+  ],
+  "f_jarre": [
+   "instrument=cow_bell,note=14,powered=true",
+   "instrument=cow_bell,note=15,powered=true",
+   "instrument=cow_bell,note=16,powered=true",
+   "instrument=cow_bell,note=17,powered=true"
+  ],
+  "f_arrosoir": [
+   "instrument=cow_bell,note=18,powered=true",
+   "instrument=cow_bell,note=19,powered=true",
+   "instrument=cow_bell,note=20,powered=true",
+   "instrument=cow_bell,note=21,powered=true"
+  ],
+  "f_cible_tir": [
+   "instrument=cow_bell,note=22,powered=true",
+   "instrument=cow_bell,note=23,powered=true",
+   "instrument=cow_bell,note=24,powered=true",
+   "instrument=didgeridoo,note=0,powered=true"
+  ],
+  "f_bouclier_mural": [
+   "instrument=didgeridoo,note=1,powered=true",
+   "instrument=didgeridoo,note=2,powered=true",
+   "instrument=didgeridoo,note=3,powered=true",
+   "instrument=didgeridoo,note=4,powered=true"
+  ],
+  "f_trone_zenith": [
+   "instrument=didgeridoo,note=5,powered=true",
+   "instrument=didgeridoo,note=6,powered=true",
+   "instrument=didgeridoo,note=7,powered=true",
+   "instrument=didgeridoo,note=8,powered=true"
+  ],
+  "f_brouette": [
+   "instrument=didgeridoo,note=9,powered=true",
+   "instrument=didgeridoo,note=10,powered=true",
+   "instrument=didgeridoo,note=11,powered=true",
+   "instrument=didgeridoo,note=12,powered=true"
+  ],
+  "f_nichoir": [
+   "instrument=didgeridoo,note=13,powered=true",
+   "instrument=didgeridoo,note=14,powered=true",
+   "instrument=didgeridoo,note=15,powered=true",
+   "instrument=didgeridoo,note=16,powered=true"
+  ],
+  "f_banc_jardin": [
+   "instrument=didgeridoo,note=17,powered=true",
+   "instrument=didgeridoo,note=18,powered=true",
+   "instrument=didgeridoo,note=19,powered=true",
+   "instrument=didgeridoo,note=20,powered=true"
+  ],
+  "f_etabli": [
+   "instrument=didgeridoo,note=21,powered=true",
+   "instrument=didgeridoo,note=22,powered=true",
+   "instrument=didgeridoo,note=23,powered=true",
+   "instrument=didgeridoo,note=24,powered=true"
+  ],
+  "f_mannequin": [
+   "instrument=bit,note=0,powered=true",
+   "instrument=bit,note=1,powered=true",
+   "instrument=bit,note=2,powered=true",
+   "instrument=bit,note=3,powered=true"
   ],
   "f_pieces_1": [
    "instrument=iron_xylophone,note=3,powered=true",
