@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_menu import font, tint, color_of  # noqa: E402
 
-SW, SH = 640, 400   # écran (unités d'interface)
-CW = 560
+SW, SH = 760, 460   # écran (unités d'interface)
+CW = 660
 
 
 def draw_line(canvas, comp, x0, line_y, shadow_default=True):
@@ -71,7 +71,7 @@ def main(src, dst):
     draw_line(layer, {"text": "", "extra": [j["title"]], "font": "zenith:o0"}, (SW - tw) // 2, 12)
     # corps : 32 lignes de 9 px, centrées
     x0 = (SW - CW) // 2
-    y0 = 33 + max(0, (SH - 66 - 288) // 2)
+    y0 = 33 + max(0, (SH - 66 - 9 * len(j["rows"])) // 2)
     for r, row in enumerate(j["rows"]):
         draw_line(layer, row, x0, y0 + 9 * r)
     # bouton Fermer
