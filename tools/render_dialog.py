@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_menu import font, tint, color_of  # noqa: E402
 
 SW, SH = 640, 400   # écran (unités d'interface)
-CW = 440
+CW = 560
 
 
 def draw_line(canvas, comp, x0, line_y, shadow_default=True):
