@@ -319,7 +319,7 @@ def _adv(cell, scale=1.0):
 
 
 ACCENTS = "àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸŒÆ"
-SYMBOLS = "€·•▶◀✔❌…⇄"
+SYMBOLS = "€·•▶◀✔❌…⇄◆★●■»←→"
 
 
 def build_text_fonts(pack, wj):

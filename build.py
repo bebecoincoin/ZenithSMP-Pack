@@ -791,6 +791,8 @@ if __name__ == "__main__":
     ui_extras.build_gui(PACK, wj)
     ui_extras.build_capes(PACK, wj)
     ui_shop.build(PACK, wj)
+    import ui_canvas
+    ui_canvas.build(PACK, wj)
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
     # les plugins embarquent le registre des meubles/box : on le recopie à chaque build
