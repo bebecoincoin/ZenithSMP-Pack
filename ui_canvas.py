@@ -271,6 +271,10 @@ def source_images(pack):
         out[n] = Image.open(f"{HERE}/src/shop/{n}.png").convert("RGBA")
     for n in ("key_rare", "key_epic", "key_zenith", "crate_rare", "crate_epic", "crate_zenith", "crate_spawner", "crate_vote"):
         out[n] = Image.open(f"{HERE}/src/icons/{n}.png").convert("RGBA")
+    # rendus 3D (Blender, render_fast.py) des modèles fournis : pièces d'or 1..6, coffres de rareté
+    for fn in sorted(os.listdir(f"{HERE}/src/shop/3d")):
+        if fn.endswith(".png"):
+            out[fn[:-4]] = Image.open(f"{HERE}/src/shop/3d/{fn}").convert("RGBA")
     cape = Image.open(f"{pack}/assets/zenith/textures/item/cape/zenith.png").convert("RGBA").crop((0, 0, 20, 32))
     sq = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
     sq.paste(cape, (6, 0))

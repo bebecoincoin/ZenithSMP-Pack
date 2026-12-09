@@ -96,7 +96,12 @@ def build(path):
         pass
 
     verts, faces, uvs, shades = [], [], [], []
+    tex0 = data["textures"][0]
+    res_w = tex0.get("uv_width", res_w)
+    res_h = tex0.get("uv_height", res_h)
     for el in data["elements"]:
+        if el.get("visibility") is False:
+            continue   # cube caché dans Blockbench (zone de clic, lueur...)
         a, b = el["from"], el["to"]
         o = Vector(el["origin"])
         R = rot_matrix(el.get("rotation", [0, 0, 0]))
@@ -105,8 +110,8 @@ def build(path):
         PR = rot_matrix(post["rotation"]) if post else None
         PO = Vector(post["origin"]) if post else None
         for f, fd in el["faces"].items():
-            if fd.get("texture") is None:
-                continue
+            if fd.get("texture") is None or fd.get("texture") != 0:
+                continue   # seule la 1re texture (les autres = effets animés)
             u0, v0, u1, v1 = fd["uv"]
             base = len(verts)
             pts = []
