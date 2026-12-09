@@ -14,5 +14,7 @@
  "rank_noble": "",
  "rank_chevalier": "",
  "rank_paysan": "",
- "rank_default": ""
+ "rank_default": "",
+ "rank_partenaire": "",
+ "rank_videaste": ""
 }

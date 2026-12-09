@@ -43,6 +43,9 @@ RANKS = [  # id du groupe LuckPerms, texte, couleur haut, couleur bas
     ("chevalier", "CHEVALIER", (175, 190, 210), (85, 95, 118)),
     ("paysan", "PAYSAN", (175, 125, 75), (100, 64, 34)),
     ("default", "JOUEUR", (150, 150, 160), (85, 85, 95)),
+    # ajoutés après : les caractères des badges déjà posés ne bougent pas
+    ("partenaire", "PARTENAIRE", (63, 224, 208), (30, 90, 200)),
+    ("videaste", "VIDEASTE", (255, 90, 80), (200, 40, 40)),
 ]
 # un badge = plusieurs caractères qui se suivent (morceaux de l'image d'au plus 11 px de large) :
 # sur Bedrock chaque caractère est une case carrée, un badge entier y serait minuscule.
