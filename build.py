@@ -367,6 +367,19 @@ def build_meta():
                 "Logo et badges de grade : ZenithSMP.\n")
 
 
+def bedrock_pet_defs():
+    """animations Bedrock de chaque pet, comme côté Java (config de ZenithCosmetics)"""
+    import yaml
+    p = os.path.join(HERE, "..", "ZenithCosmetics", "src", "main", "resources", "config.yml")
+    out = {}
+    try:
+        for pid, d in (yaml.safe_load(open(p)).get("pets") or {}).items():
+            out[pid] = {"idle": d.get("anim-idle", "idle"), "move": d.get("anim-move", "walk")}
+    except OSError:
+        pass
+    return out
+
+
 def build_bedrock(icons):
     """Pack Bedrock (.mcpack) pour Geyser + correspondances des objets."""
     import uuid
@@ -441,6 +454,8 @@ def build_bedrock(icons):
     else:
         print("Bedrock 3D en main : désactivé (icônes plates)")
     bedrock_blocks(B)
+    import bedrock_pets
+    bedrock_pets.build(B, bedrock_pet_defs())
     # version qui monte toujours (Bedrock garde l'ancien pack en cache sinon)
     import time
     t = time.gmtime()
