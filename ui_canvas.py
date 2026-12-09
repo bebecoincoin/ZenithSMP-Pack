@@ -307,7 +307,7 @@ def fit(img, size):
     w = img.width
     if w <= size and size % w == 0:
         return img.resize((size, size), Image.NEAREST)
-    if w > size and w % size == 0 and w <= 64:
+    if w > size and w % size == 0 and w <= 128:
         return img.resize((size, size), Image.NEAREST)
     bbox = img.getbbox()
     if bbox and w > 64:
@@ -362,7 +362,14 @@ def build(pack, wj):
         add(f"strike_hero_{w}", strike(w), 33)
 
     images = source_images(pack)
-    for n, img in images.items():
+    # grandes images des grades : avec l'étiquette du nom (tools/grade_tags.py) ; les petites icônes restent sans
+    tagged = dict(images)
+    tag_dir = f"{HERE}/src/shop/tag"
+    if os.path.isdir(tag_dir):
+        for fn in os.listdir(tag_dir):
+            if fn.endswith(".png"):
+                tagged[fn[:-4]] = Image.open(f"{tag_dir}/{fn}").convert("RGBA")
+    for n, img in tagged.items():
         add(f"big_{n}", fit(img, BIG), BIG_TOP)
         add(f"huge_{n}", fit(img, HUGE), HUGE_TOP)
         add(f"mid_{n}", fit(img, MID), MID_TOP)
