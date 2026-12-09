@@ -89,7 +89,15 @@ def build(path):
     nt.links.new(tex.outputs["Alpha"], mix.inputs[0])
     nt.links.new(transp.outputs[0], mix.inputs[1])
     nt.links.new(emi.outputs[0], mix.inputs[2])
-    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    # faces vues de dos = invisibles (comme le jeu et Blockbench) : utile pour les cubes retournés
+    # (from > to) des titres Blockbench, qui font le contour noir des lettres
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    cull = nt.nodes.new("ShaderNodeMixShader")
+    transp2 = nt.nodes.new("ShaderNodeBsdfTransparent")
+    nt.links.new(geo.outputs["Backfacing"], cull.inputs[0])
+    nt.links.new(mix.outputs[0], cull.inputs[1])
+    nt.links.new(transp2.outputs[0], cull.inputs[2])
+    nt.links.new(cull.outputs[0], out.inputs["Surface"])
     try:
         mat.blend_method = "HASHED"
     except Exception:
@@ -159,8 +167,17 @@ def render(path):
     cam_data.lens = 50
     cam = bpy.data.objects.new("cam", cam_data)
     scene.collection.objects.link(cam)
-    d = size * (2.05 if "box_" in path else 1.75)
-    cam.location = center + Vector((d * 0.55, d * 0.75, d * 0.55))
+    title = os.environ.get("VIEW") == "title"
+    if title:
+        # titre (mot en 3D) : vu presque de face, un peu d'en haut et de côté, image large
+        w = max(xs) - min(xs)
+        cam_data.type = "ORTHO"
+        cam_data.ortho_scale = w * 1.12
+        d = size * 3
+        cam.location = center + Vector((d * 0.16, d * 1.0, d * 0.22))
+    else:
+        d = size * (2.05 if "box_" in path else 1.75)
+        cam.location = center + Vector((d * 0.55, d * 0.75, d * 0.55))
     direction = center - cam.location
     cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam
@@ -185,8 +202,8 @@ def render(path):
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 12
-    scene.render.resolution_x = 256
-    scene.render.resolution_y = 256
+    scene.render.resolution_x = 512 if title else 256
+    scene.render.resolution_y = 192 if title else 256
     scene.render.film_transparent = True
     scene.view_settings.view_transform = "Standard"
     scene.render.filepath = os.path.join(OUT, os.path.basename(path).replace(".bbmodel", ".png"))

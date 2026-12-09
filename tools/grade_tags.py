@@ -60,6 +60,20 @@ def main():
     for n, (name, stops) in GRADES.items():
         crown = Image.open(f"{HERE}/src/shop/grade_{n}.png").convert("RGBA")
         crown = crown.crop(crown.getbbox())
+        title = f"{HERE}/src/shop/titles/{n}.png"
+        if os.path.exists(title):
+            # mot en 3D (rendu Blender d'un titre Blockbench) en travers du bas de la couronne
+            word = Image.open(title).convert("RGBA")
+            word = word.crop(word.getbbox())
+            img = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+            big = crown.resize((crown.width * 4, crown.height * 4), Image.NEAREST)
+            img.alpha_composite(big, ((256 - big.width) // 2, 18))
+            ww = 250
+            word = word.resize((ww, round(word.height * ww / word.width)), Image.LANCZOS)
+            img.alpha_composite(word, ((256 - ww) // 2, 256 - word.height - 6))
+            img.save(f"{out}/grade_{n}.png")
+            print("écrit", f"{out}/grade_{n}.png (titre 3D)")
+            continue
         t = tag(name, stops, g)
         img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
         img.alpha_composite(t, ((64 - t.width) // 2, 13))   # sous les badges des cartes
