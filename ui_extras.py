@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import shutil
 import random
 
 from PIL import Image, ImageDraw
@@ -182,102 +183,39 @@ def build_gui(pack, wj):
 
 # ---------------------------------------------------------------- capes
 
-def _cape_tex(kind, rnd):
-    """32x32 ; la face extérieure occupe 20x32 (UV 0..10 x 0..16 en coordonnées 16)."""
-    img = Image.new("RGBA", (32, 32), (0, 0, 0, 255))
-    px = img.load()
-    for y in range(32):
-        for x in range(32):
-            t = y / 31
-            if kind == "zenith":
-                c = mix(hexc("#2A0E4A"), hexc("#A020F0"), t)
-                if (x + y) % 7 == 0:
-                    c = mix(c, hexc("#FFD700"), 0.25)
-            elif kind == "flammes":
-                n = math.sin(x * 0.9 + rnd.random()) * 3 + rnd.random() * 4
-                c = mix(hexc("#3A0A00"), hexc("#FF5A00"), min(1, (31 - y + n) / 26))
-                if y > 22 - n:
-                    c = mix(c, hexc("#FFD23A"), 0.5)
-                c = mix(hexc("#1A0500"), c, min(1, (y + 4) / 12)) if y < 6 else c
-            elif kind == "glace":
-                c = mix(hexc("#E6FBFF"), hexc("#2E8BD8"), t)
-                if rnd.random() < 0.08:
-                    c = (255, 255, 255)
-            elif kind == "nature":
-                c = mix(hexc("#5DBB46"), hexc("#1E5A1A"), t)
-                if rnd.random() < 0.18:
-                    c = mix(c, hexc("#A6E35A"), 0.5)
-            elif kind == "nuit":
-                c = mix(hexc("#0A0F2C"), hexc("#26144F"), t)
-                if rnd.random() < 0.035:
-                    c = (255, 255, 230)
-            elif kind == "royale":
-                c = mix(hexc("#9C1020"), hexc("#4A0510"), t)
-            else:   # arc_en_ciel
-                hue = y / 32
-                i = int(hue * 6)
-                f = hue * 6 - i
-                q, tt = int(255 * (1 - f)), int(255 * f)
-                c = [(255, tt, 0), (q, 255, 0), (0, 255, tt), (0, q, 255), (tt, 0, 255), (255, 0, q)][i % 6]
-                c = mix(c, (40, 40, 40), 0.15)
-            px[x, y] = c + (255,)
-    d = ImageDraw.Draw(img)
-    gold = hexc("#FFD23A")
-    if kind == "royale":
-        d.rectangle([0, 0, 19, 31], outline=gold)
-        d.rectangle([1, 1, 18, 30], outline=mix(gold, (0, 0, 0), 0.4))
-        # couronne
-        for x, y in ((7, 10), (10, 8), (13, 10)):
-            d.line([(x, y), (x, 14)], fill=gold)
-        d.rectangle([7, 14, 13, 16], fill=gold)
-    if kind == "zenith":
-        # étoile au centre
-        cx, cy = 10, 13
-        pts = []
-        for k in range(10):
-            r = 6 if k % 2 == 0 else 2.6
-            a = -math.pi / 2 + k * math.pi / 5
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        d.polygon(pts, fill=gold, outline=mix(gold, (0, 0, 0), 0.4))
-        d.rectangle([0, 0, 19, 31], outline=mix(hexc("#FFD700"), (0, 0, 0), 0.3))
-    # face intérieure (x 20..31) plus sombre, bords
-    for y in range(32):
-        for x in range(20, 32):
-            r, g, b, _ = px[x - 20 if x < 40 else 0, y]
-            px[x, y] = (int(r * 0.45), int(g * 0.45), int(b * 0.45), 255)
-    return img
-
-
-CAPES = ["zenith", "flammes", "glace", "nature", "nuit", "royale", "arc_en_ciel"]
+CAPE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", "capes")
 
 
 def build_capes(pack, wj):
+    """capes de src/capes/<id>.png (texture de cape Minecraft, 64x32 ou plus grande, même découpage)"""
     a = f"{pack}/assets/zenith"
     os.makedirs(f"{a}/textures/item/cape", exist_ok=True)
     os.makedirs(f"{a}/models/item/cape", exist_ok=True)
-    rnd = random.Random(7)
-    for cid in CAPES:
-        _cape_tex(cid, rnd).save(f"{a}/textures/item/cape/{cid}.png")
+    capes = sorted(f[:-4] for f in os.listdir(CAPE_SRC) if f.endswith(".png"))
+    for cid in capes:
+        shutil.copy(f"{CAPE_SRC}/{cid}.png", f"{a}/textures/item/cape/{cid}.png")
         t = f"zenith:item/cape/{cid}"
-        # 10 x 16 x 1 px ; la face sud est l'extérieur (dos du joueur), la nord l'intérieur
+        # découpage vanilla (unités 64x32 -> uv 0-16 : u/4, v/2). Boîte 10 x 16 x 1 px ;
+        # l'ItemDisplay tourne de 180° : la face sud est l'extérieur (dos du joueur), la nord l'intérieur
+        uv = lambda x0, y0, x1, y1: [x0 / 4, y0 / 2, x1 / 4, y1 / 2]
         model = {
             "textures": {"0": t, "particle": t},
             "elements": [{
                 "from": [3, 0, 7.5], "to": [13, 16, 8.5],
                 "faces": {
-                    "south": {"uv": [0, 0, 10, 16], "texture": "#0"},
-                    "north": {"uv": [10, 0, 16, 16], "texture": "#0"},
-                    "east": {"uv": [10, 0, 10.5, 16], "texture": "#0"},
-                    "west": {"uv": [10, 0, 10.5, 16], "texture": "#0"},
-                    "up": {"uv": [0, 0, 10, 0.5], "texture": "#0"},
-                    "down": {"uv": [0, 15.5, 10, 16], "texture": "#0"},
+                    "south": {"uv": uv(1, 1, 11, 17), "texture": "#0"},
+                    "north": {"uv": uv(12, 1, 22, 17), "texture": "#0"},
+                    "east": {"uv": uv(0, 1, 1, 17), "texture": "#0"},
+                    "west": {"uv": uv(11, 1, 12, 17), "texture": "#0"},
+                    "up": {"uv": uv(1, 0, 11, 1), "texture": "#0"},
+                    "down": {"uv": uv(11, 0, 21, 1), "texture": "#0"},
                 },
             }],
             "display": {"gui": {"rotation": [0, 180, 0], "scale": [0.8, 0.8, 0.8]}},
         }
         wj(f"{a}/models/item/cape/{cid}.json", model)
         wj(f"{a}/items/cape_{cid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/cape/{cid}"}})
-    print("capes :", len(CAPES))
+    print("capes :", ", ".join(capes))
 
 
 # ---------------------------------------------------------------- boutique en cartes (comme une boutique web)

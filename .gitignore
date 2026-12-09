@@ -5,3 +5,4 @@ server-backup/
 
 # modèles achetés (pack Cubees) : pas sur GitHub, seulement le pack construit
 src/pets/*.bbmodel
+out/pet_rigs.json
