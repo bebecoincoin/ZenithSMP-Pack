@@ -140,7 +140,17 @@ def is_inner(e):
 def crates():
     """id -> (texture PNG, {part: modèle Java}, thème) pour les 6 box (modèles crates2), couvercle fermé."""
     import crates2
+    import crates_mcmobs as MC
     out = {}
+    if MC.available():   # modèles achetés (src/achats) ; sinon les box maison
+        for name in crates2.THEMES:
+            tex, parts, hinge = MC.crate(name)
+            parts[""]["display"] = block_display(parts[""], 0.55)
+            for k in ("_base", "_lid", "_inner"):
+                parts[k]["display"] = parts[""]["display"]
+            c = dict(g.BOXES[name], accent=crates2.THEMES[name]["acc"], gem=crates2.THEMES[name]["gem"], hinge=hinge)
+            out[name] = (tex, parts, c)
+        return out
     for name, (tex, m, (hy, hz)) in crates2.all_crates().items():
         tid = f"zenith:item/crate/{name}"
         base = to_java(m, tid, lambda e: not is_lid(e) and not is_inner(e))

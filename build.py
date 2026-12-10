@@ -195,7 +195,14 @@ def build_models3d(icons):
             mid = f"crate_{name}{part}"
             wj(f"{A}/models/item/crate/{name}{part or '_full'}.json", j)
             wj(f"{A}/items/{mid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/crate/{name}{part or '_full'}"}})
-        wj(f"{A}/models/item/key/{name}.json", M.key_model(name, c))
+        import crates_mcmobs as MC
+        if MC.available():
+            ktex, kj = MC.key(name)
+            os.makedirs(f"{A}/textures/item/key", exist_ok=True)
+            ktex.save(f"{A}/textures/item/key/{name}.png")
+            wj(f"{A}/models/item/key/{name}.json", kj)
+        else:
+            wj(f"{A}/models/item/key/{name}.json", M.key_model(name, c))
         wj(f"{A}/items/key_{name}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/key/{name}"}})
         BASE[f"key_{name}"] = ("minecraft:tripwire_hook", f"Cle {name}")
         KEY_COLORS[name] = c

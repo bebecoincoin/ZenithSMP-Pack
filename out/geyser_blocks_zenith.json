@@ -8,7 +8,7 @@
    "material_instances": {
     "*": {
      "texture": "zenith_crate_zenith",
-     "render_method": "blend",
+     "render_method": "alpha_test",
      "face_dimming": true,
      "ambient_occlusion": false
     }
@@ -21,7 +21,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_zenith",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -39,7 +39,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_zenith",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -57,7 +57,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_zenith",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -75,7 +75,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_zenith",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -93,7 +93,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_spawner",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -111,7 +111,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_spawner",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -129,7 +129,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_spawner",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -147,7 +147,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_spawner",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -165,7 +165,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_epic",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -183,7 +183,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_epic",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -201,7 +201,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_epic",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -219,7 +219,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_epic",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -237,7 +237,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_rare",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -255,7 +255,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_rare",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -273,7 +273,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_rare",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -291,7 +291,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_rare",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -309,7 +309,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_quete",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -327,7 +327,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_quete",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -345,7 +345,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_quete",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -363,7 +363,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_quete",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -381,7 +381,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_vote",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -399,7 +399,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_vote",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -417,7 +417,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_vote",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
@@ -435,7 +435,7 @@
      "material_instances": {
       "*": {
        "texture": "zenith_crate_vote",
-       "render_method": "blend",
+       "render_method": "alpha_test",
        "face_dimming": true,
        "ambient_occlusion": false
       }
