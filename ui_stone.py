@@ -39,6 +39,7 @@ SCREENS = {
     "st_cat_rare": ("RARE", 6),
     # autres plugins : clé st_<nom>_<rangées> (le plugin choisit selon la taille du menu)
     "st_rtp_3": ("TELEPORT", 3),
+    "st_parametres_3": ("REGLAGES", 3),
     "st_cosmetiques_6": ("COSMETIQUE", 6),
     "st_spawner_6": ("SPAWNER", 6),
     "st_stockage_6": ("STOCKAGE", 6),
