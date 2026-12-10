@@ -1,0 +1,150 @@
+"""Petit rendu 3D logiciel des .bbmodel (sans Blender) : projection orthographique, faces texturées,
+tri par profondeur (suffit pour des modèles en cubes). Sert aux images de vitrine quand Blender manque.
+
+    python3 soft3d.py src/pets/wyverne.bbmodel sortie.png [yaw] [pitch]
+"""
+import base64
+import io
+import json
+import math
+import sys
+
+from PIL import Image
+
+# coins de chaque face dans l'ordre des coins d'UV (u0 v0, u1 v0, u1 v1, u0 v1) ; Y en haut, nord = -Z
+FACES = {
+    "north": lambda a, b: [(b[0], b[1], a[2]), (a[0], b[1], a[2]), (a[0], a[1], a[2]), (b[0], a[1], a[2])],
+    "south": lambda a, b: [(a[0], b[1], b[2]), (b[0], b[1], b[2]), (b[0], a[1], b[2]), (a[0], a[1], b[2])],
+    "east": lambda a, b: [(b[0], b[1], b[2]), (b[0], b[1], a[2]), (b[0], a[1], a[2]), (b[0], a[1], b[2])],
+    "west": lambda a, b: [(a[0], b[1], a[2]), (a[0], b[1], b[2]), (a[0], a[1], b[2]), (a[0], a[1], a[2])],
+    "up": lambda a, b: [(a[0], b[1], a[2]), (b[0], b[1], a[2]), (b[0], b[1], b[2]), (a[0], b[1], b[2])],
+    "down": lambda a, b: [(a[0], a[1], b[2]), (b[0], a[1], b[2]), (b[0], a[1], a[2]), (a[0], a[1], a[2])],
+}
+SHADE = {"up": 1.0, "north": 0.8, "south": 0.8, "east": 0.6, "west": 0.6, "down": 0.5}
+
+
+def rot(r):
+    """Blockbench : Euler ZYX en degrés -> matrice 3x3 (x tourné d'abord)"""
+    rx, ry, rz = (math.radians(v) for v in r)
+    cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
+    Rx = [[1, 0, 0], [0, cx, -sx], [0, sx, cx]]
+    Ry = [[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]
+    Rz = [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]
+    return mul(Rz, mul(Ry, Rx))
+
+
+def mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def app(M, v):
+    return tuple(sum(M[i][k] * v[k] for k in range(3)) for i in range(3))
+
+
+def around(p, origin, M):
+    q = app(M, (p[0] - origin[0], p[1] - origin[1], p[2] - origin[2]))
+    return (q[0] + origin[0], q[1] + origin[1], q[2] + origin[2])
+
+
+def load(path):
+    d = json.load(open(path, encoding="utf-8"))
+    texs = []
+    for t in d["textures"]:
+        src = t["source"].split(",", 1)[1]
+        im = Image.open(io.BytesIO(base64.b64decode(src))).convert("RGBA")
+        texs.append((im, 0, 0))
+    els = {e["uuid"]: e for e in d["elements"]}
+    chains = {}
+
+    def walk(node, chain):
+        for c in node.get("children", []):
+            if isinstance(c, str):
+                chains[c] = chain
+            elif isinstance(c, dict):
+                if c.get("visibility") is False:
+                    continue
+                walk(c, chain + [(c.get("origin", [0, 0, 0]), c.get("rotation", [0, 0, 0]))])
+
+    walk({"children": d["outliner"]}, [])
+    return d, texs, els, chains
+
+
+def render(path, out, yaw=-35, pitch=25, size=512):
+    d, texs, els, chains = load(path)
+    # échelle UV : uv exprimées en pixels de la « résolution » du projet
+    rw, rh = d["resolution"]["width"], d["resolution"]["height"]
+    tex_scale = []
+    for t, (im, _, _) in zip(d["textures"], texs):
+        uw = t.get("uv_width", rw)
+        uh = t.get("uv_height", rh if uw == rw else im.height * uw / im.width)
+        tex_scale.append((im, im.width / uw, im.height / uh))
+    cam = mul(rot([pitch, 0, 0]), rot([0, yaw, 0]))
+    polys = []
+    for uid, e in els.items():
+        if e.get("visibility") is False or e.get("type", "cube") != "cube" or uid not in chains:
+            continue
+        inf = e.get("inflate", 0)
+        a = [e["from"][i] - inf for i in range(3)]
+        b = [e["to"][i] + inf for i in range(3)]
+        Me = rot(e.get("rotation", [0, 0, 0]))
+        for face, f in (e.get("faces") or {}).items():
+            if f.get("texture") is None or face not in FACES:
+                continue
+            pts = [around(p, e.get("origin", [0, 0, 0]), Me) for p in FACES[face](a, b)]
+            for origin, r in reversed(chains[uid]):
+                Mg = rot(r)
+                pts = [around(p, origin, Mg) for p in pts]
+            u0, v0, u1, v1 = f["uv"]
+            uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+            k = int(f.get("rotation", 0)) // 90
+            uvs = uvs[k:] + uvs[:k]
+            cp = [app(cam, p) for p in pts]
+            # normale (vers la caméra = z négatif ici) : faces de dos ignorées
+            ax, ay = cp[1][0] - cp[0][0], cp[1][1] - cp[0][1]
+            bx, by = cp[3][0] - cp[0][0], cp[3][1] - cp[0][1]
+            depth = sum(p[2] for p in cp) / 4
+            polys.append((depth, cp, uvs, f["texture"], SHADE[face], ax * by - ay * bx))
+    xs = [p[0] for q in polys for p in q[1]]
+    ys = [p[1] for q in polys for p in q[1]]
+    span = max(max(xs) - min(xs), max(ys) - min(ys)) or 1
+    sc = (size - 8) / span
+    ox, oy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    zbuf = [[-1e9] * size for _ in range(size)]
+    px = img.load()
+    for depth, cp, uvs, ti, shade, area in polys:
+        im, kx, ky = tex_scale[ti]
+        tp = im.load()
+        sp = [((p[0] - ox) * sc + size / 2, -(p[1] - oy) * sc + size / 2, p[2]) for p in cp]
+        for tri in ((0, 1, 2), (0, 2, 3)):
+            (x0, y0, z0), (x1, y1, z1), (x2, y2, z2) = (sp[i] for i in tri)
+            (s0, t0), (s1, t1), (s2, t2) = (uvs[i] for i in tri)
+            den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+            if abs(den) < 1e-9:
+                continue
+            for yy in range(max(0, int(min(y0, y1, y2))), min(size, int(max(y0, y1, y2)) + 1)):
+                for xx in range(max(0, int(min(x0, x1, x2))), min(size, int(max(x0, x1, x2)) + 1)):
+                    cx, cy = xx + .5, yy + .5
+                    w0 = ((y1 - y2) * (cx - x2) + (x2 - x1) * (cy - y2)) / den
+                    w1 = ((y2 - y0) * (cx - x2) + (x0 - x2) * (cy - y2)) / den
+                    w2 = 1 - w0 - w1
+                    if w0 < -1e-6 or w1 < -1e-6 or w2 < -1e-6:
+                        continue
+                    z = w0 * z0 + w1 * z1 + w2 * z2
+                    if z <= zbuf[yy][xx]:
+                        continue
+                    u = (w0 * s0 + w1 * s1 + w2 * s2) * kx
+                    v = (w0 * t0 + w1 * t1 + w2 * t2) * ky
+                    c = tp[min(im.width - 1, max(0, int(u))), min(im.height - 1, max(0, int(v)))]
+                    if c[3] < 10:
+                        continue
+                    zbuf[yy][xx] = z
+                    px[xx, yy] = (int(c[0] * shade), int(c[1] * shade), int(c[2] * shade), 255)
+    img = img.crop(img.getbbox())
+    img.save(out)
+    return img
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    render(a[0], a[1], float(a[2]) if len(a) > 2 else -35, float(a[3]) if len(a) > 3 else 25)

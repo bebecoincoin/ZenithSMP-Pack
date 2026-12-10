@@ -13,5 +13,7 @@ import ui_canvas  # noqa: E402
 
 ui_extras.build_gui(build.PACK, build.wj)
 ui_shop.build(build.PACK, build.wj)
+import ui_vitrine  # noqa: E402
+ui_vitrine.build(build.PACK, build.wj)
 ui_canvas.build(build.PACK, build.wj)
 build.zip_pack()
