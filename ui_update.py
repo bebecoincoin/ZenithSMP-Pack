@@ -16,4 +16,8 @@ ui_shop.build(build.PACK, build.wj)
 import ui_vitrine  # noqa: E402
 ui_vitrine.build(build.PACK, build.wj)
 ui_canvas.build(build.PACK, build.wj)
+import ui_stone  # noqa: E402
+ui_stone.build(build.PACK, build.wj)
+build.build_fonts()     # badges de grade (style Custom Ranks)
+build.build_lang()      # menu Echap
 build.zip_pack()

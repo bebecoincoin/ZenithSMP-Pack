@@ -321,18 +321,23 @@ def build_fonts():
 
     font = mc_font()
     nxt = 0xE310
+    import rank_tags
     for rid, text, top, bottom in RANKS:
         img = rank_badge(font, text, top, bottom)
+        # nombre de caractères fixé par l'ancien badge : les préfixes LuckPerms déjà posés ne bougent pas
         n = img.width // PART_W
         GLYPHS["rank_" + rid] = "".join(chr(nxt + k) for k in range(n))
         nxt += n
+        tag = rank_tags.rank_image(rid)
+        if tag is not None:
+            img = tag
         BADGES[rid] = img
         # Java : le 1er caractère porte le badge entier (sinon 1 px de vide entre les morceaux),
         # les suivants ne prennent pas de place. Bedrock utilise les morceaux (build_bedrock).
         chars = GLYPHS["rank_" + rid]
         img.save(f"{tdir}/rank_{rid}.png")
         providers.append({"type": "bitmap", "file": f"zenith:font/rank_{rid}.png",
-                          "height": 11, "ascent": 9, "chars": [chars[0]]})
+                          "height": img.height, "ascent": img.height - 2, "chars": [chars[0]]})
         if len(chars) > 1:
             providers.append({"type": "space", "advances": {c: 0 for c in chars[1:]}})
 
@@ -380,13 +385,9 @@ def bedrock_pet_defs():
     return out
 
 
-def build_bedrock(icons):
-    """Pack Bedrock (.mcpack) pour Geyser + correspondances des objets."""
-    import uuid
-    B = os.path.join(OUT, "ZenithPack-bedrock")
-    shutil.rmtree(B, ignore_errors=True)
-    os.makedirs(f"{B}/textures/zenith")
-    os.makedirs(f"{B}/font")
+def bedrock_font_sheet(B):
+    """Bedrock : planche font/glyph_E3.png (logo + badges de grade en morceaux)"""
+    os.makedirs(f"{B}/font", exist_ok=True)
     # glyph_E3.png : 16x16 cases de 16 px, case = U+E3xy
     # cases de 64 px (4x plus net) : Bedrock affiche toujours une case à la taille du texte
     CELL, F = 16, 1
@@ -407,9 +408,27 @@ def build_bedrock(icons):
         put(GLYPHS[name], logo, smooth=True)
     for rid, img in BADGES.items():
         chars = GLYPHS["rank_" + rid]
+        # Bedrock : autant de morceaux que de caractères (largeur ajustée si le tag a changé)
+        want = len(chars) * PART_W
+        if img.width > want:
+            img = img.resize((want, img.height), Image.NEAREST)
+        elif img.width < want:
+            pad = Image.new("RGBA", (want, img.height), (0, 0, 0, 0))
+            pad.paste(img, ((want - img.width) // 2, 0))
+            img = pad
         for k, ch in enumerate(chars):
             put(ch, img.crop((k * PART_W, 0, (k + 1) * PART_W, img.height)))
     sheet.save(f"{B}/font/glyph_E3.png")
+
+
+def build_bedrock(icons):
+    """Pack Bedrock (.mcpack) pour Geyser + correspondances des objets."""
+    import uuid
+    B = os.path.join(OUT, "ZenithPack-bedrock")
+    shutil.rmtree(B, ignore_errors=True)
+    os.makedirs(f"{B}/textures/zenith")
+    os.makedirs(f"{B}/font")
+    bedrock_font_sheet(B)
 
     tex = {}
     mappings = {}
@@ -811,6 +830,8 @@ if __name__ == "__main__":
     ui_shop.build(PACK, wj)
     import ui_vitrine
     ui_vitrine.build(PACK, wj)
+    import ui_stone
+    ui_stone.build(PACK, wj)
     import pets3d
     pets3d.build(PACK, wj)
     import ui_canvas

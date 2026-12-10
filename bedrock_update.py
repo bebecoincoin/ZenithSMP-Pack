@@ -16,6 +16,14 @@ import bedrock_pets
 
 B = os.path.join(build.OUT, "ZenithPack-bedrock")
 bedrock_pets.build(B, build.bedrock_pet_defs())
+# badges de grade : build_fonts calcule les images (le pack Java est refait par ui_update.py)
+_pack = build.PACK
+build.PACK = os.path.join(build.OUT, "_tmp_fonts")
+build.build_fonts()
+build.PACK = _pack
+import shutil  # noqa: E402
+shutil.rmtree(os.path.join(build.OUT, "_tmp_fonts"), ignore_errors=True)
+build.bedrock_font_sheet(B)
 t = time.gmtime()
 ver = [2, t.tm_yday, t.tm_hour * 60 + t.tm_min]
 mf = json.load(open(f"{B}/manifest.json"))

@@ -1,0 +1,140 @@
+"""Fonds de menus « GUI Stone pack » (acheté : src/achats/stone, pas sur GitHub), panneau en bois réécrit en français.
+
+Image d'origine 192x255 : la case 0 du coffre est à (15, 50) dans l'image, soit (7, 17) dans le coffre :
+l'image commence 8 px à gauche et 34 px au-dessus du coffre. Dans la police zenith:gui : ascent 13 + 34 = 47.
+Le plugin pose « espace(-8) + fond + espace(-177) » : la chaîne du fond compense donc ses 8 px de gauche
+et sa propre largeur (voir glyph_string).
+
+Lettres du panneau : tirées des 14 panneaux du pack (src/achats/stone_font.json, rangées 30-40 du panneau),
+Q dessiné ici à partir du O.
+
+    build(pack, wj) -> écrit les fonds, ajoute les glyphes à zenith:gui, out/stone_glyphs.json
+"""
+import json
+import os
+
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "src", "achats", "stone")
+FONT = os.path.join(HERE, "src", "achats", "stone_font.json")
+FIRST = 0xE4A0           # E4A0..E4DF : avant les espaces E4E1..
+PLANK = (61, 130)        # bois du panneau (identique sur les 14 fonds)
+BAND = (30, 40)          # rangées du texte (contour noir compris)
+BLACK = (0, 0, 0)
+
+# nom du fond -> (texte du panneau, rangées du coffre 3 / 5 / 6)
+SCREENS = {
+    "st_marche": ("MARCHE", 6),
+    "st_marche3": ("MARCHE", 3),
+    "st_quantite": ("QUANTITE", 6),
+    "st_vendre": ("VENDRE", 6),
+    "st_marchand": ("MARCHAND", 6),
+    # une catégorie du marché = st_cat_<id de la catégorie dans config.yml de ZenithMarket>
+    "st_cat_blocs": ("BLOCS", 6),
+    "st_cat_minerais": ("MINERAIS", 6),
+    "st_cat_farm": ("FARM", 6),
+    "st_cat_mobs": ("MOBS", 6),
+    "st_cat_redstone": ("REDSTONE", 6),
+    "st_cat_rare": ("RARE", 6),
+}
+PLUGIN_OUT = os.path.expanduser("~/projects/ZenithMarket/src/main/resources/stone.json")
+VARIANT = {3: "shop_27", 5: "shop_45", 6: "shop"}
+
+
+def available():
+    return os.path.isdir(SRC) and os.path.exists(FONT)
+
+
+def _letters():
+    f = json.load(open(FONT))["font"]
+    letters = {k: [[tuple(p) for p in col] for col in v] for k, v in f.items()}
+    o = [list(col) for col in letters["O"]]
+    # Q : le O avec une queue blanche en bas à droite
+    o[-2][9] = (255, 255, 255)
+    o[-1][9] = (255, 255, 255)
+    o[-1][8] = (160, 160, 160)
+    letters["Q"] = [tuple(c) for c in o]
+    letters[" "] = [tuple([BLACK] * 11)] * 3
+    return letters
+
+
+def screen(text, rows):
+    img = Image.open(os.path.join(SRC, VARIANT[rows] + ".png")).convert("RGBA")
+    L = _letters()
+    cols = []
+    for i, ch in enumerate(text):
+        if i:
+            cols.append([BLACK] * 11)
+        cols.extend(L[ch])
+    tw = len(cols) + 2
+    if tw > PLANK[1] - PLANK[0] + 3:
+        raise ValueError(f"panneau trop court pour {text!r} ({tw} px)")
+    for x in range(PLANK[0] + 1, PLANK[1]):
+        for y in range(BAND[0], BAND[1] + 1):
+            # bois : on prend la couleur juste au-dessus ou en dessous de la bande (veines horizontales)
+            src_y = BAND[0] - 1 - (y - BAND[0]) % 4 if y < 35 else BAND[1] + 1 + (y - 35) % 4
+            img.putpixel((x, y), img.getpixel((x, src_y)))
+    x0 = (PLANK[0] + PLANK[1] + 1) // 2 - tw // 2
+    for y in range(BAND[0], BAND[1] + 1):
+        img.putpixel((x0, y), BLACK + (255,))
+        img.putpixel((x0 + tw - 1, y), BLACK + (255,))
+    for k, col in enumerate(cols):
+        for j, p in enumerate(col):
+            img.putpixel((x0 + 1 + k, BAND[0] + j), tuple(p) + (255,))
+    return img
+
+
+def advance(img):
+    """avance Minecraft d'un glyphe bitmap (hauteur = hauteur de l'image) : dernière colonne opaque + 2"""
+    a = img.getchannel("A")
+    last = max((x for x in range(img.width) if any(a.getpixel((x, y)) for y in range(img.height))), default=-1)
+    return last + 2
+
+
+def space(px):
+    neg = px < 0
+    v = abs(px)
+    s = ""
+    for bit in range(8, -1, -1):
+        w = 1 << bit
+        while v >= w:
+            s += chr((0xE4F1 if neg else 0xE4E1) + bit)
+            v -= w
+    return s
+
+
+def build(pack, wj):
+    if not available():
+        print("GUI Stone : fichiers achetés absents (src/achats/stone), fonds en pierre ignorés")
+        return {}
+    tdir = f"{pack}/assets/zenith/textures/gui_font"
+    os.makedirs(tdir, exist_ok=True)
+    fp = f"{pack}/assets/zenith/font/gui.json"
+    font = json.load(open(fp))
+    out = {}
+    for k, (name, (text, rows)) in enumerate(SCREENS.items()):
+        img = screen(text, rows)
+        img.save(f"{tdir}/{name}.png")
+        ch = chr(FIRST + k)
+        font["providers"].append({"type": "bitmap", "file": f"zenith:gui_font/{name}.png",
+                                  "height": img.height, "ascent": 47, "chars": [ch]})
+        # chaîne à donner au plugin à la place d'un fond 176 px (avance totale 177)
+        out[name] = space(-8) + ch + space(177 + 8 - advance(img))
+    wj(fp, font)
+    wj(os.path.join(HERE, "out", "stone_glyphs.json"), out)
+    if os.path.isdir(os.path.dirname(PLUGIN_OUT)):
+        with open(PLUGIN_OUT, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=0)
+    print("fonds GUI Stone :", len(out))
+    return out
+
+
+if __name__ == "__main__":
+    import sys
+    d = sys.argv[1] if len(sys.argv) > 1 else "/tmp"
+    for name, (text, rows) in SCREENS.items():
+        im = screen(text, rows)
+        bg = Image.new("RGBA", im.size, (45, 45, 52, 255))
+        bg.alpha_composite(im)
+        bg.resize((im.width * 2, im.height * 2), Image.NEAREST).save(f"{d}/{name}.png")

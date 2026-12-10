@@ -32,6 +32,7 @@ MID, MID_TOP = 40, 4
 BTN_Y, BTN_H = 348, 24
 BADGE_Y = 61
 BADGE_WIDTHS = list(range(14, 124, 2))
+TTL_W, TTL_H = 72, 30          # titre 3D dans un onglet (après l'icône)
 
 # Palette « ardoise des profondeurs » (comme le site) : pierre sombre, un seul turquoise pour agir,
 # l'or seulement pour l'argent. Pas de dégradé arc-en-ciel, pas d'étoiles.
@@ -399,6 +400,18 @@ def build(pack, wj):
         add(f"big_{n}", fit(img, BIG), BIG_TOP)
         add(f"huge_{n}", fit(img, HUGE), HUGE_TOP)
         add(f"mid_{n}", fit(img, MID), MID_TOP)
+    # titres 3D des onglets (rendus du modèle acheté allgrade, src/shop/titles) : ttl_<nom>_<onglet>
+    ttl_dir = f"{HERE}/src/shop/titles"
+    if os.path.isdir(ttl_dir):
+        for fn in sorted(os.listdir(ttl_dir)):
+            if not fn.endswith(".png"):
+                continue
+            im = Image.open(f"{ttl_dir}/{fn}").convert("RGBA")
+            im = im.crop(im.getbbox())
+            k = min(TTL_W / im.width, TTL_H / im.height)
+            im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
+            for i in range(6):
+                add(f"ttl_{fn[:-4]}_{i}", im, TAB_Y + TAB_STEP * i + (TAB_H - im.height) // 2)
     wj(f"{a}/font/cv.json", {"providers": providers})
 
     # petites icônes, posées sur la ligne de leur hauteur (décalage 0..8)

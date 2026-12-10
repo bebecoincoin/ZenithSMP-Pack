@@ -7,3 +7,6 @@ server-backup/
 src/pets/*.bbmodel
 out/pet_rigs.json
 archive/pets/
+
+# packs achetés (GUI Stone, Custom Ranks, Purple ESC, titres 3D) : pas sur GitHub
+src/achats/

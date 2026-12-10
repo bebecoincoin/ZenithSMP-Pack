@@ -46,7 +46,8 @@ def around(p, origin, M):
     return (q[0] + origin[0], q[1] + origin[1], q[2] + origin[2])
 
 
-def load(path):
+def load(path, group=None):
+    """group : nom d'un groupe du haut de l'arbre ; on ne rend que lui, même s'il est masqué"""
     d = json.load(open(path, encoding="utf-8"))
     texs = []
     for t in d["textures"]:
@@ -56,21 +57,36 @@ def load(path):
     els = {e["uuid"]: e for e in d["elements"]}
     chains = {}
 
+    groups = {g["uuid"]: g for g in d.get("groups", [])}    # format 5 : infos des groupes à part
+
+    def info(c):
+        g = dict(groups.get(c.get("uuid"), {}))
+        g.update({k: v for k, v in c.items() if k != "children"})
+        return g
+
     def walk(node, chain):
         for c in node.get("children", []):
             if isinstance(c, str):
                 chains[c] = chain
             elif isinstance(c, dict):
-                if c.get("visibility") is False:
+                g = info(c)
+                if g.get("visibility") is False and group is None:
                     continue
-                walk(c, chain + [(c.get("origin", [0, 0, 0]), c.get("rotation", [0, 0, 0]))])
+                walk(c, chain + [(g.get("origin", [0, 0, 0]), g.get("rotation", [0, 0, 0]))])
 
-    walk({"children": d["outliner"]}, [])
+    roots = d["outliner"]
+    if group is not None:
+        roots = [c for c in roots if isinstance(c, dict) and info(c).get("name") == group]
+        if not roots:
+            raise KeyError(group)
+        for e in els.values():
+            e["visibility"] = True
+    walk({"children": roots}, [])
     return d, texs, els, chains
 
 
-def render(path, out, yaw=-35, pitch=25, size=512):
-    d, texs, els, chains = load(path)
+def render(path, out, yaw=-35, pitch=25, size=512, group=None):
+    d, texs, els, chains = load(path, group)
     # échelle UV : uv exprimées en pixels de la « résolution » du projet
     rw, rh = d["resolution"]["width"], d["resolution"]["height"]
     tex_scale = []
@@ -83,9 +99,11 @@ def render(path, out, yaw=-35, pitch=25, size=512):
     for uid, e in els.items():
         if e.get("visibility") is False or e.get("type", "cube") != "cube" or uid not in chains:
             continue
+        # cube retourné = contour façon Blockbench : toujours derrière les vrais cubes
+        shell = any(e["from"][i] > e["to"][i] for i in range(3))
         inf = e.get("inflate", 0)
-        a = [e["from"][i] - inf for i in range(3)]
-        b = [e["to"][i] + inf for i in range(3)]
+        a = [min(e["from"][i], e["to"][i]) - inf for i in range(3)]
+        b = [max(e["from"][i], e["to"][i]) + inf for i in range(3)]
         Me = rot(e.get("rotation", [0, 0, 0]))
         for face, f in (e.get("faces") or {}).items():
             if f.get("texture") is None or face not in FACES:
@@ -99,6 +117,8 @@ def render(path, out, yaw=-35, pitch=25, size=512):
             k = int(f.get("rotation", 0)) // 90
             uvs = uvs[k:] + uvs[:k]
             cp = [app(cam, p) for p in pts]
+            if shell:
+                cp = [(p[0], p[1], p[2] - 1e5) for p in cp]
             # normale (vers la caméra = z négatif ici) : faces de dos ignorées
             ax, ay = cp[1][0] - cp[0][0], cp[1][1] - cp[0][1]
             bx, by = cp[3][0] - cp[0][0], cp[3][1] - cp[0][1]
@@ -147,4 +167,5 @@ def render(path, out, yaw=-35, pitch=25, size=512):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    render(a[0], a[1], float(a[2]) if len(a) > 2 else -35, float(a[3]) if len(a) > 3 else 25)
+    render(a[0], a[1], float(a[2]) if len(a) > 2 else -35, float(a[3]) if len(a) > 3 else 25,
+           group=a[4] if len(a) > 4 else None)

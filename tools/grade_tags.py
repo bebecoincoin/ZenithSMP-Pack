@@ -68,9 +68,9 @@ def main():
             img = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
             big = crown.resize((crown.width * 4, crown.height * 4), Image.NEAREST)
             img.alpha_composite(big, ((256 - big.width) // 2, 18))
-            ww = 250
-            word = word.resize((ww, round(word.height * ww / word.width)), Image.LANCZOS)
-            img.alpha_composite(word, ((256 - ww) // 2, 256 - word.height - 6))
+            k = min(250 / word.width, 64 / word.height)       # mot court (ROI) : limité en hauteur
+            word = word.resize((round(word.width * k), round(word.height * k)), Image.LANCZOS)
+            img.alpha_composite(word, ((256 - word.width) // 2, 256 - word.height - 6))
             img.save(f"{out}/grade_{n}.png")
             print("écrit", f"{out}/grade_{n}.png (titre 3D)")
             continue
