@@ -21,18 +21,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 JAR = os.path.expanduser("~/.minecraft/versions/26.3/26.3.jar")
 
 W, H = 660, 378
-RAIL_W, TAB_W, TAB_H, TAB_Y, TAB_STEP = 110, 106, 40, 54, 44
-MAIN_X, MAIN_W = 116, 384
-CARD_W, CARD_Y, CARD_STEP = 124, 54, 130
+# haut : onglets en ligne ; centre : 3 cartes ; bas : pages ; droite : solde, bonus, panier
+MAIN_X, MAIN_W = 0, 500
+TAB_W, TAB_H, TAB_Y, TAB_STEP, TAB_N = 80, 38, 2, 84, 6
+CARD_W, CARD_Y, CARD_STEP, CARD_H = 158, 46, 168, 304
+CARD_X0 = MAIN_X + (MAIN_W - (3 * CARD_W + 2 * (CARD_STEP - CARD_W))) // 2
 SIDE_X = 506
 BAR_X, BAR_Y, BAR_W, BAR_STEPS = 513, 76, 140, 28
-BIG, BIG_TOP = 96, 59
-HUGE, HUGE_TOP = 128, 63
-MID, MID_TOP = 40, 4
-BTN_Y, BTN_H = 348, 24
-BADGE_Y = 61
+BIG, BIG_TOP = 96, CARD_Y + 8
+HUGE, HUGE_TOP = 128, CARD_Y + 8
+VIEW_Y, VIEW_H = 293, 22          # bouton « Voir »
+BUY_Y, BUY_H = 320, 26            # bouton « Acheter » (plus gros)
+NAV_Y, NAV_H = 354, 22            # pages en bas
+BTN_Y, BTN_H = 348, 24            # bouton Payer (colonne de droite)
+BADGE_Y = CARD_Y + 4
 BADGE_WIDTHS = list(range(14, 124, 2))
-TTL_W, TTL_H = 72, 30          # titre 3D dans un onglet (après l'icône)
+TTL_W, TTL_H = 66, 28             # titre 3D dans un onglet (avant l'icône)
+GTAG = 2                          # étiquette de grade : pixels x2
 
 # Palette « ardoise des profondeurs » (comme le site) : pierre sombre, un seul turquoise pour agir,
 # l'or seulement pour l'argent. Pas de dégradé arc-en-ciel, pas d'étoiles.
@@ -110,15 +115,8 @@ def overlay(img, glyph, x, y):
 def background():
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    # colonne de gauche : logo + solde
-    box(img, 0, 0, RAIL_W - 1, 47, NAVY, stars=30)
-    box(img, 0, 320, RAIL_W - 1, H - 1, NAVY, stars=12)
-    # colonne de droite : page, bonus, panier
-    box(img, SIDE_X, 0, W - 1, 47, NAVY, stars=16)
-    for x0, left in ((SIDE_X + 5, True), (W - 30, False)):
-        button(img, x0, 22, x0 + 24, 42, GRAY_BTN)
-        cx, cy, s = x0 + 12, 32, -1 if left else 1
-        d.polygon([(cx - 2 * s, cy - 4), (cx + 2 * s, cy), (cx - 2 * s, cy + 4)], fill=(230, 232, 240))
+    # colonne de droite : solde, bonus, panier
+    box(img, SIDE_X, 0, W - 1, 47, NAVY)
     box(img, SIDE_X, 54, W - 1, 146)
     d.rectangle([BAR_X - 1, BAR_Y - 1, BAR_X + BAR_W, BAR_Y + 4], fill=TRACK, outline=EDGE)
     for y in (88, 110):
@@ -130,93 +128,85 @@ def background():
     return img
 
 
-def hero():
-    img = Image.new("RGBA", (MAIN_W, 48), (0, 0, 0, 0))
-    box(img, 0, 0, MAIN_W - 1, 47, NAVY, stars=46)
+def nav():
+    """bas des cartes : ◀  page  ▶ (dessiné seulement s'il y a plusieurs pages)"""
+    img = Image.new("RGBA", (MAIN_W, NAV_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([3, 3, 45, 44], fill=WELL, outline=EDGE)
-    button(img, MAIN_W - 66, 13, MAIN_W - 7, 34)
-    return img
-
-
-def hero_tint():
-    img = Image.new("RGBA", (MAIN_W, 48), (0, 0, 0, 0))
-    px = img.load()
-    for y in range(2, 46):
-        for x in range(2, MAIN_W - 74):
-            t = max(0.0, 1 - x / (MAIN_W - 74))
-            px[x, y] = (255, 255, 255, int(255 * 0.32 * t ** 1.6))
-    d = ImageDraw.Draw(img)
-    d.line([(1, 0), (MAIN_W - 2, 0)], fill=(255, 255, 255, 255))
+    cx = MAIN_W // 2
+    box(img, cx - 60, 0, cx + 59, NAV_H - 1, NAVY)
+    for x0, left in ((cx - 112, True), (cx + 66, False)):
+        button(img, x0, 0, x0 + 45, NAV_H - 1, GRAY_BTN)
+        mx, my, k = x0 + 23, NAV_H // 2 - 1, -1 if left else 1
+        d.polygon([(mx - 3 * k, my - 5), (mx + 3 * k, my), (mx - 3 * k, my + 5)], fill=(235, 237, 242))
     return img
 
 
 def tab():
-    """onglet blanc, teinté à la couleur de la catégorie : bande à gauche + dégradé"""
+    """onglet plein, blanc teinté à la couleur de la catégorie par le jeu"""
     img = Image.new("RGBA", (TAB_W, TAB_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(44, 44, 44, 240), outline=(18, 18, 18, 255))
-    d.line([(1, 1), (TAB_W - 2, 1)], fill=(80, 80, 80, 255))
-    d.rectangle([1, 3, 2, TAB_H - 4], fill=(255, 255, 255, 255))
+    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(205, 205, 205, 255), outline=(25, 25, 25, 255))
+    d.line([(1, 1), (TAB_W - 2, 1)], fill=(255, 255, 255, 255))
+    d.rectangle([1, TAB_H - 4, TAB_W - 2, TAB_H - 2], fill=(140, 140, 140, 255))
     return img
 
 
 def tab_sel():
-    img = Image.new("RGBA", (TAB_W + 6, TAB_H), (0, 0, 0, 0))
+    """onglet choisi : contour blanc + petite pointe vers les cartes"""
+    img = Image.new("RGBA", (TAB_W, TAB_H + 5), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(120, 120, 120, 255), outline=(30, 30, 30, 255))
-    d.line([(1, 1), (TAB_W - 2, 1)], fill=(160, 160, 160, 255))
-    d.rectangle([1, 1, 4, TAB_H - 2], fill=(255, 255, 255, 255))
-    # petite pointe vers les offres (garde aussi la largeur du dessin : les positions en dépendent)
-    cy = TAB_H // 2
-    d.polygon([(TAB_W, cy - 4), (TAB_W + 5, cy), (TAB_W, cy + 4)], fill=(120, 120, 120, 255))
+    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(255, 255, 255, 255))
+    d.rectangle([2, 2, TAB_W - 3, TAB_H - 3], fill=(230, 230, 230, 255))
+    cx = TAB_W // 2
+    d.polygon([(cx - 5, TAB_H), (cx + 5, TAB_H), (cx, TAB_H + 4)], fill=(255, 255, 255, 255))
     return img
 
 
 def tab_dark():
-    """assombrit l'onglet choisi pour que le texte blanc reste lisible"""
+    """onglet pas choisi : un peu plus sombre"""
     img = Image.new("RGBA", (TAB_W, TAB_H), (0, 0, 0, 0))
-    ImageDraw.Draw(img).rectangle([5, 1, TAB_W - 2, TAB_H - 2], fill=(0, 0, 0, 120))
+    ImageDraw.Draw(img).rectangle([1, 2, TAB_W - 2, TAB_H - 2], fill=(0, 0, 0, 70))
     return img
 
 
 def card():
-    h = H - CARD_Y
-    img = Image.new("RGBA", (CARD_W, h), (0, 0, 0, 0))
-    box(img, 0, 0, CARD_W - 1, h - 1)
+    img = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
+    box(img, 0, 0, CARD_W - 1, CARD_H - 1)
     d = ImageDraw.Draw(img)
-    d.rectangle([3, 3, CARD_W - 4, 103], fill=WELL, outline=EDGE)
-    d.line([(9, 188 - CARD_Y), (CARD_W - 10, 188 - CARD_Y)], fill=EDGE)
-    button(img, 4, BTN_Y - CARD_Y, CARD_W - 5, BTN_Y + BTN_H - 1 - CARD_Y)
+    d.rectangle([3, 3, CARD_W - 4, 109], fill=WELL, outline=EDGE)
+    button(img, 4, VIEW_Y - CARD_Y, CARD_W - 5, VIEW_Y + VIEW_H - 1 - CARD_Y, GRAY_BTN)
     return img
 
 
 def card_tint():
-    """lueur colorée derrière l'image + liseré du haut (blanc, teinté par le jeu)"""
-    h = H - CARD_Y
-    img = Image.new("RGBA", (CARD_W, h), (0, 0, 0, 0))
+    """fond coloré de l'image (comme les cartes des grands serveurs) + liseré du haut"""
+    img = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
     px = img.load()
-    cx, cy = CARD_W / 2 - 0.5, 53
-    for y in range(4, 103):
+    cx, cy = CARD_W / 2 - 0.5, 56
+    for y in range(4, 109):
         for x in range(4, CARD_W - 4):
-            dist = ((x - cx) ** 2 + ((y - cy) * 1.1) ** 2) ** 0.5
-            a = 0.06 + 0.45 * max(0.0, 1 - dist / 60) ** 2
-            px[x, y] = (255, 255, 255, int(255 * a * 0.45))
+            dist = ((x - cx) ** 2 + ((y - cy) * 1.2) ** 2) ** 0.5
+            a = 0.30 + 0.30 * max(0.0, 1 - dist / 80) ** 2
+            px[x, y] = (255, 255, 255, int(255 * a * 0.55))
     d = ImageDraw.Draw(img)
     d.line([(1, 0), (CARD_W - 2, 0)], fill=(255, 255, 255, 255))
     d.line([(1, 1), (CARD_W - 2, 1)], fill=(255, 255, 255, 120))
-    d.line([(0, 1), (0, h - 2)], fill=(255, 255, 255, 60))
-    d.line([(CARD_W - 1, 1), (CARD_W - 1, h - 2)], fill=(255, 255, 255, 60))
     return img
 
 
 def card_glow():
     """contour lumineux pour l'offre mise en avant (badge)"""
-    h = H - CARD_Y
-    img = Image.new("RGBA", (CARD_W, h), (0, 0, 0, 0))
+    img = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    soft_rect(d, 0, 0, CARD_W - 1, h - 1, None, (255, 255, 255, 255))
-    d.rectangle([1, 1, CARD_W - 2, h - 2], outline=(255, 255, 255, 110))
+    soft_rect(d, 0, 0, CARD_W - 1, CARD_H - 1, None, (255, 255, 255, 255))
+    d.rectangle([1, 1, CARD_W - 2, CARD_H - 2], outline=(255, 255, 255, 110))
+    return img
+
+
+def buy_btn(w, h):
+    """bouton d'achat blanc : le jeu le teinte (violet, turquoise ou gris)"""
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    button(img, 4, 0, w - 5, h - 1, (200, 200, 200))
     return img
 
 
@@ -246,28 +236,28 @@ def tick():
     return img
 
 
+DETAIL_BUY_Y, DETAIL_BACK_Y = 296, 324
+
+
 def detail_panel():
-    h = H - CARD_Y
-    img = Image.new("RGBA", (MAIN_W, h), (0, 0, 0, 0))
-    box(img, 0, 0, MAIN_W - 1, h - 1)
+    img = Image.new("RGBA", (MAIN_W, CARD_H), (0, 0, 0, 0))
+    box(img, 0, 0, MAIN_W - 1, CARD_H - 1)
     d = ImageDraw.Draw(img)
     d.rectangle([3, 3, 140, 140], fill=WELL, outline=EDGE)
     d.line([(9, 286 - CARD_Y), (MAIN_W - 10, 286 - CARD_Y)], fill=EDGE)
-    button(img, 4, 318 - CARD_Y, MAIN_W - 5, 318 + BTN_H - 1 - CARD_Y)
-    button(img, 4, BTN_Y - CARD_Y, MAIN_W - 5, BTN_Y + BTN_H - 1 - CARD_Y, GRAY_BTN)
+    button(img, 4, DETAIL_BACK_Y - CARD_Y, MAIN_W - 5, DETAIL_BACK_Y + BTN_H - 1 - CARD_Y, GRAY_BTN)
     return img
 
 
 def detail_tint():
-    h = H - CARD_Y
-    img = Image.new("RGBA", (MAIN_W, h), (0, 0, 0, 0))
+    img = Image.new("RGBA", (MAIN_W, CARD_H), (0, 0, 0, 0))
     px = img.load()
     c = 71.5
     for y in range(4, 140):
         for x in range(4, 140):
             dist = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
-            a = 0.06 + 0.45 * max(0.0, 1 - dist / 84) ** 2
-            px[x, y] = (255, 255, 255, int(255 * a * 0.45))
+            a = 0.30 + 0.30 * max(0.0, 1 - dist / 90) ** 2
+            px[x, y] = (255, 255, 255, int(255 * a * 0.55))
     d = ImageDraw.Draw(img)
     d.line([(1, 0), (MAIN_W - 2, 0)], fill=(255, 255, 255, 255))
     d.line([(1, 1), (MAIN_W - 2, 1)], fill=(255, 255, 255, 120))
@@ -364,43 +354,40 @@ def build(pack, wj):
         adv[name] = ui_shop._adv(img)
 
     add("bg", background(), 0)
-    add("hero", hero(), 0)
-    add("hero_tint", hero_tint(), 0)
-    for i in range(6):
-        y = TAB_Y + TAB_STEP * i
-        add(f"tab_{i}", tab(), y)
-        add(f"tab_sel_{i}", tab_sel(), y)
-        add(f"tab_dark_{i}", tab_dark(), y)
+    add("nav", nav(), NAV_Y)
+    add("tab", tab(), TAB_Y)
+    add("tab_sel", tab_sel(), TAB_Y)
+    add("tab_dark", tab_dark(), TAB_Y)
     add("card", card(), CARD_Y)
     add("card_tint", card_tint(), CARD_Y)
     add("card_glow", card_glow(), CARD_Y)
-    add("buy_off", buy_off(CARD_W), BTN_Y)
+    add("buy", buy_btn(CARD_W, BUY_H), BUY_Y)
+    add("detail_buy", buy_btn(MAIN_W, BTN_H), DETAIL_BUY_Y)
     add("pay_off", buy_off(W - SIDE_X), BTN_Y)
     add("detail", detail_panel(), CARD_Y)
     add("detail_tint", detail_tint(), CARD_Y)
     add("tick", tick(), BAR_Y - 2)
     for w in BADGE_WIDTHS:
         add(f"badge_{w}", badge(w), BADGE_Y)
-        add(f"badge_hero_{w}", badge(w), 5)
     for n in range(BAR_STEPS + 1):
         add(f"bar_{n}", bar(round(BAR_W * n / BAR_STEPS)), BAR_Y)
     for w in range(4, 121, 2):
-        add(f"strike_{w}", strike(w), 330)
-        add(f"strike_hero_{w}", strike(w), 40)
+        add(f"strike_{w}", strike(w), 282)
 
     images = source_images(pack)
-    # grandes images des grades : avec l'étiquette du nom (tools/grade_tags.py) ; les petites icônes restent sans
-    tagged = dict(images)
-    tag_dir = f"{HERE}/src/shop/tag"
-    if os.path.isdir(tag_dir):
-        for fn in os.listdir(tag_dir):
-            if fn.endswith(".png"):
-                tagged[fn[:-4]] = Image.open(f"{tag_dir}/{fn}").convert("RGBA")
-    for n, img in tagged.items():
+    for n, img in images.items():
         add(f"big_{n}", fit(img, BIG), BIG_TOP)
         add(f"huge_{n}", fit(img, HUGE), HUGE_TOP)
-        add(f"mid_{n}", fit(img, MID), MID_TOP)
-    # titres 3D des onglets (rendus du modèle acheté allgrade, src/shop/titles) : ttl_<nom>_<onglet>
+    # grades : une étiquette (style Custom Ranks, rank_tags.py) au lieu d'une couronne
+    import rank_tags
+    for rid in ("chevalier", "noble", "roi", "empereur"):
+        t = rank_tags.rank_image(rid)
+        if t is None:
+            continue
+        t = t.resize((t.width * GTAG, t.height * GTAG), Image.NEAREST)
+        add(f"gtag_{rid}", t, BIG_TOP + (BIG - t.height) // 2)
+        add(f"gtagd_{rid}", t, CARD_Y + 72 - t.height // 2)
+    # titres 3D des onglets (rendus du modèle acheté allgrade, src/shop/titles) : ttl_<nom>
     ttl_dir = f"{HERE}/src/shop/titles"
     if os.path.isdir(ttl_dir):
         for fn in sorted(os.listdir(ttl_dir)):
@@ -410,8 +397,7 @@ def build(pack, wj):
             im = im.crop(im.getbbox())
             k = min(TTL_W / im.width, TTL_H / im.height)
             im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-            for i in range(6):
-                add(f"ttl_{fn[:-4]}_{i}", im, TAB_Y + TAB_STEP * i + (TAB_H - im.height) // 2)
+            add(f"ttl_{fn[:-4]}", im, TAB_Y + (TAB_H - 3 - im.height) // 2)
     wj(f"{a}/font/cv.json", {"providers": providers})
 
     # petites icônes, posées sur la ligne de leur hauteur (décalage 0..8)

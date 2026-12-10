@@ -37,8 +37,38 @@ SCREENS = {
     "st_cat_mobs": ("MOBS", 6),
     "st_cat_redstone": ("REDSTONE", 6),
     "st_cat_rare": ("RARE", 6),
+    # autres plugins : clé st_<nom>_<rangées> (le plugin choisit selon la taille du menu)
+    "st_rtp_3": ("TELEPORT", 3),
+    "st_cosmetiques_6": ("COSMETIQUE", 6),
+    "st_spawner_6": ("SPAWNER", 6),
+    "st_stockage_6": ("STOCKAGE", 6),
+    "st_metiers_5": ("METIERS", 5),
+    "st_metier_6": ("METIER", 6),
+    "st_confirmer_3": ("CONFIRMER", 3),
+    "st_kits_3": ("KITS", 3),
+    "st_kits_5": ("KITS", 5),
+    "st_kits_6": ("KITS", 6),
+    "st_equipe_6": ("EQUIPE", 6),
+    "st_couleur_3": ("COULEUR", 3),
+    "st_gerer_3": ("GERER", 3),
+    "st_inviter_6": ("INVITER", 6),
+    "st_ouverture_3": ("OUVERTURE", 3),
+    "st_contenu_3": ("CONTENU", 3),
+    "st_contenu_5": ("CONTENU", 5),
+    "st_contenu_6": ("CONTENU", 6),
+    "st_objets_6": ("OBJETS", 6),
+    "st_outils_3": ("OUTILS", 3),
+    "st_inventaire_6": ("INVENTAIRE", 6),
+    "st_sanctions_3": ("SANCTIONS", 3),
+    "st_joueurs_6": ("JOUEURS", 6),
+    "st_joueur_3": ("JOUEUR", 3),
+    "st_owner_6": ("OWNER", 6),
+    "st_cles_3": ("CLES", 3),
+    "st_ender_3": ("ENDER", 3),
 }
-PLUGIN_OUT = os.path.expanduser("~/projects/ZenithMarket/src/main/resources/stone.json")
+# chaque plugin reçoit la même table (src/main/resources/stone.json)
+PLUGINS = ["ZenithMarket", "ZenithCore", "ZenithCosmetics", "ZenithSpawners", "ZenithJobs", "ZenithKits",
+           "ZenithTeams", "ZenithCrates", "ZenithItems", "ZenithWildTools", "ZenithStaff"]
 VARIANT = {3: "shop_27", 5: "shop_45", 6: "shop"}
 
 
@@ -56,7 +86,32 @@ def _letters():
     o[-1][8] = (160, 160, 160)
     letters["Q"] = [tuple(c) for c in o]
     letters[" "] = [tuple([BLACK] * 11)] * 3
+    for ch, rows in DRAWN.items():
+        letters[ch] = _draw(rows)
     return letters
+
+
+# lettres absentes des panneaux du pack, dessinées dans le même style (traits de 2 px, bas gris, ombre de 2 px)
+DRAWN = {
+    "K": ["##..##", "##.##.", "####..", "###...", "####..", "##.##.", "##..##", "##..##", "##..##"],
+    "X": ["##..##", "##..##", ".####.", "..##..", ".####.", "##..##", "##..##", "##..##", "##..##"],
+    "Y": ["##..##", "##..##", "##..##", ".####.", "..##..", "..##..", "..##..", "..##..", "..##.."],
+    "Z": ["######", "....##", "...##.", "..##..", ".##...", "##....", "######", "######", "######"],
+}
+
+
+def _draw(rows):
+    W_, G_ = (255, 255, 255), (160, 160, 160)
+    cols = []
+    for x in range(len(rows[0])):
+        col = [BLACK]
+        for y in range(9):
+            on = rows[y][x] == "#"
+            above = any(rows[y - k][x] == "#" for k in (1, 2) if y - k >= 0)
+            col.append((G_ if y >= 7 else W_) if on else (G_ if above and y < 7 else BLACK))
+        col.append(BLACK)
+        cols.append(tuple(col))
+    return cols
 
 
 def screen(text, rows):
@@ -123,9 +178,11 @@ def build(pack, wj):
         out[name] = space(-8) + ch + space(177 + 8 - advance(img))
     wj(fp, font)
     wj(os.path.join(HERE, "out", "stone_glyphs.json"), out)
-    if os.path.isdir(os.path.dirname(PLUGIN_OUT)):
-        with open(PLUGIN_OUT, "w", encoding="utf-8") as f:
-            json.dump(out, f, ensure_ascii=False, indent=0)
+    for name in PLUGINS:
+        dst = os.path.expanduser(f"~/projects/{name}/src/main/resources/stone.json")
+        if os.path.isdir(os.path.dirname(dst)):
+            with open(dst, "w", encoding="utf-8") as f:
+                json.dump(out, f, ensure_ascii=False, indent=0)
     print("fonds GUI Stone :", len(out))
     return out
 
