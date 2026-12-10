@@ -1,0 +1,17 @@
+"""Refait seulement les interfaces (menus, boutique) dans le pack Java déjà construit, puis le zip.
+Le build complet demande les packs 3D de keyschain ; ici on n'en a pas besoin.
+
+    python3 ui_update.py
+"""
+import sys
+
+sys.argv[1:] = ["-", "-"]
+import build  # noqa: E402
+import ui_extras  # noqa: E402
+import ui_shop  # noqa: E402
+import ui_canvas  # noqa: E402
+
+ui_extras.build_gui(build.PACK, build.wj)
+ui_shop.build(build.PACK, build.wj)
+ui_canvas.build(build.PACK, build.wj)
+build.zip_pack()

@@ -33,16 +33,20 @@ BTN_Y, BTN_H = 348, 24
 BADGE_Y = 61
 BADGE_WIDTHS = list(range(14, 124, 2))
 
-NAVY = (13, 16, 32)
-PANEL = (23, 28, 52)
-PANEL_HI = (46, 56, 98)
-EDGE = (5, 7, 16)
-WELL = (15, 19, 38)
-GRAY_BTN = (38, 46, 80)
-GOLD = (245, 181, 58)
-GREEN_BTN = (34, 178, 90)
-TRACK = (8, 10, 22)
-CYAN, VIOLET = (40, 196, 232), (139, 61, 255)
+# Palette « ardoise des profondeurs » (comme le site) : pierre sombre, un seul turquoise pour agir,
+# l'or seulement pour l'argent. Pas de dégradé arc-en-ciel, pas d'étoiles.
+NAVY = (27, 29, 33)          # fond des colonnes (ardoise)
+PANEL = (36, 38, 43)         # panneaux
+PANEL_HI = (58, 61, 68)      # arête claire (haut / gauche)
+PANEL_LO = (20, 21, 24)      # arête sombre (bas / droite)
+EDGE = (8, 9, 10)
+WELL = (22, 23, 26)          # creux des images
+GRAY_BTN = (52, 55, 62)
+GOLD = (240, 180, 60)
+GREEN_BTN = (24, 150, 150)   # Payer : turquoise foncé
+TRACK = (14, 15, 17)
+TEAL = (34, 184, 184)
+CYAN, VIOLET = TEAL, TEAL    # anciens noms (bouton principal uni)
 
 
 def lighter(c, t):
@@ -65,30 +69,35 @@ def soft_rect(d, x0, y0, x1, y1, fill, outline):
 
 
 def button(img, x0, y0, x1, y1, c=None):
-    """bouton : couleur unie, ou dégradé cyan -> violet si c est None"""
+    """bouton plein façon bouton Minecraft : relief clair en haut, épaisseur sombre en bas"""
     d = ImageDraw.Draw(img)
-    for x in range(x0, x1 + 1):
-        col = c if c else mix(CYAN, VIOLET, (x - x0) / max(1, x1 - x0))
-        d.line([(x, y0), (x, y1)], fill=col + (255,))
-    base = c if c else VIOLET
-    d.rectangle([x0, y0, x1, y1], outline=darker(base, 0.6) + (255,))
-    d.line([(x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=(255, 255, 255, 70))
-    d.line([(x0 + 1, y1 - 1), (x1 - 1, y1 - 1)], fill=(0, 0, 0, 60))
-    for x, y in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
-        d.point((x, y), fill=(0, 0, 0, 0))
+    base = c if c else TEAL
+    d.rectangle([x0, y0, x1, y1], fill=base + (255,), outline=EDGE + (255,))
+    d.line([(x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=lighter(base, 0.35) + (255,))
+    d.line([(x0 + 1, y0 + 1), (x0 + 1, y1 - 2)], fill=lighter(base, 0.18) + (255,))
+    d.rectangle([x0 + 1, y1 - 2, x1 - 1, y1 - 1], fill=darker(base, 0.45) + (255,))
 
 
 def box(img, x0, y0, x1, y1, fill=PANEL, stars=0):
+    """panneau de pierre : grain 2x2 discret (comme une texture de bloc), arêtes en relief"""
+    import random
     d = ImageDraw.Draw(img)
     soft_rect(d, x0, y0, x1, y1, fill, EDGE)
+    rnd = random.Random(x0 * 1000 + y0)
+    for gy in range(y0 + 2, y1 - 1, 2):
+        for gx in range(x0 + 2, x1 - 1, 2):
+            r = rnd.random()
+            if r < 0.22:
+                c = darker(fill, 0.12)
+            elif r > 0.9:
+                c = lighter(fill, 0.05)
+            else:
+                continue
+            d.rectangle([gx, gy, min(gx + 1, x1 - 2), min(gy + 1, y1 - 2)], fill=c)
     d.line([(x0 + 1, y0 + 1), (x1 - 1, y0 + 1)], fill=PANEL_HI)
-    if stars:
-        import random
-        rnd = random.Random(x0 * 1000 + y0)
-        for _ in range(stars):
-            x, y = rnd.randint(x0 + 3, x1 - 3), rnd.randint(y0 + 3, y1 - 3)
-            v = rnd.choice((70, 95, 130))
-            d.point((x, y), fill=(v, v, min(255, v + 40)))
+    d.line([(x0 + 1, y0 + 1), (x0 + 1, y1 - 1)], fill=mix(fill, PANEL_HI, 0.5))
+    d.line([(x0 + 1, y1 - 1), (x1 - 1, y1 - 1)], fill=PANEL_LO)
+    d.line([(x1 - 1, y0 + 1), (x1 - 1, y1 - 1)], fill=PANEL_LO)
 
 
 def overlay(img, glyph, x, y):
@@ -145,30 +154,28 @@ def tab():
     """onglet blanc, teinté à la couleur de la catégorie : bande à gauche + dégradé"""
     img = Image.new("RGBA", (TAB_W, TAB_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    for x in range(TAB_W):
-        v = int(150 - 85 * x / (TAB_W - 1))
-        d.line([(x, 0), (x, TAB_H - 1)], fill=(v, v, v, 235))
-    d.rectangle([0, 0, 2, TAB_H - 1], fill=(255, 255, 255, 255))
-    soft_rect(d, 0, 0, TAB_W - 1, TAB_H - 1, None, (60, 60, 60, 255))
+    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(44, 44, 44, 240), outline=(18, 18, 18, 255))
+    d.line([(1, 1), (TAB_W - 2, 1)], fill=(80, 80, 80, 255))
+    d.rectangle([1, 3, 2, TAB_H - 4], fill=(255, 255, 255, 255))
     return img
 
 
 def tab_sel():
     img = Image.new("RGBA", (TAB_W + 6, TAB_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    for x in range(TAB_W):
-        v = int(255 - 60 * x / (TAB_W - 1))
-        d.line([(x, 0), (x, TAB_H - 1)], fill=(v, v, v, 255))
-    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], outline=(255, 255, 255, 255))
+    d.rectangle([0, 0, TAB_W - 1, TAB_H - 1], fill=(120, 120, 120, 255), outline=(30, 30, 30, 255))
+    d.line([(1, 1), (TAB_W - 2, 1)], fill=(160, 160, 160, 255))
+    d.rectangle([1, 1, 4, TAB_H - 2], fill=(255, 255, 255, 255))
+    # petite pointe vers les offres (garde aussi la largeur du dessin : les positions en dépendent)
     cy = TAB_H // 2
-    d.polygon([(TAB_W, cy - 6), (TAB_W + 5, cy), (TAB_W, cy + 6)], fill=(255, 255, 255, 255))
+    d.polygon([(TAB_W, cy - 4), (TAB_W + 5, cy), (TAB_W, cy + 4)], fill=(120, 120, 120, 255))
     return img
 
 
 def tab_dark():
     """assombrit l'onglet choisi pour que le texte blanc reste lisible"""
     img = Image.new("RGBA", (TAB_W, TAB_H), (0, 0, 0, 0))
-    ImageDraw.Draw(img).rectangle([3, 1, TAB_W - 2, TAB_H - 2], fill=(0, 0, 0, 70))
+    ImageDraw.Draw(img).rectangle([5, 1, TAB_W - 2, TAB_H - 2], fill=(0, 0, 0, 120))
     return img
 
 
@@ -192,8 +199,8 @@ def card_tint():
     for y in range(4, 103):
         for x in range(4, CARD_W - 4):
             dist = ((x - cx) ** 2 + ((y - cy) * 1.1) ** 2) ** 0.5
-            a = 0.12 + 0.6 * max(0.0, 1 - dist / 66) ** 1.5
-            px[x, y] = (255, 255, 255, int(255 * a * 0.55))
+            a = 0.06 + 0.45 * max(0.0, 1 - dist / 60) ** 2
+            px[x, y] = (255, 255, 255, int(255 * a * 0.45))
     d = ImageDraw.Draw(img)
     d.line([(1, 0), (CARD_W - 2, 0)], fill=(255, 255, 255, 255))
     d.line([(1, 1), (CARD_W - 2, 1)], fill=(255, 255, 255, 120))
@@ -214,7 +221,7 @@ def card_glow():
 
 def buy_off(w):
     img = Image.new("RGBA", (w, BTN_H), (0, 0, 0, 0))
-    button(img, 4, 0, w - 5, BTN_H - 1, (44, 48, 70))
+    button(img, 4, 0, w - 5, BTN_H - 1, GRAY_BTN)
     return img
 
 
@@ -258,8 +265,8 @@ def detail_tint():
     for y in range(4, 140):
         for x in range(4, 140):
             dist = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
-            a = 0.12 + 0.6 * max(0.0, 1 - dist / 92) ** 1.5
-            px[x, y] = (255, 255, 255, int(255 * a * 0.55))
+            a = 0.06 + 0.45 * max(0.0, 1 - dist / 84) ** 2
+            px[x, y] = (255, 255, 255, int(255 * a * 0.45))
     d = ImageDraw.Draw(img)
     d.line([(1, 0), (MAIN_W - 2, 0)], fill=(255, 255, 255, 255))
     d.line([(1, 1), (MAIN_W - 2, 1)], fill=(255, 255, 255, 120))

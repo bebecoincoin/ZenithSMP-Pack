@@ -19,14 +19,15 @@ JAR = os.path.expanduser("~/.minecraft/versions/26.3/26.3.jar")
 WIDTHS_OUT = os.path.expanduser("~/projects/ZenithBoutique/src/main/resources/glyphs.json")
 
 W, H = 176, 222
-BG = (24, 25, 34)
-PANEL = (34, 36, 49)
-PANEL_HI = (48, 51, 68)
-EDGE = (10, 11, 15)
-SLOT = (17, 18, 25)
-SLOT_HI = (44, 47, 63)
+# pierre sombre, comme ui_canvas / ui_extras
+BG = (36, 38, 43)
+PANEL = (44, 46, 52)
+PANEL_HI = (62, 65, 72)
+EDGE = (8, 9, 10)
+SLOT = (22, 23, 26)
+SLOT_HI = (54, 57, 63)
 LABEL = (64, 64, 64)          # couleur du mot « Inventaire » : la bande le rend invisible
-BUY = (123, 63, 228)
+BUY = (34, 184, 184)          # turquoise Zenith (seul accent d'action)
 GREEN = (46, 170, 92)
 RED = (196, 58, 64)
 GOLD = (245, 181, 58)
@@ -73,9 +74,10 @@ def frame(d, x, y, color=None, w=18, h=18):
         d.line([(x + 1, y + h - 1), (x + w - 1, y + h - 1)], fill=SLOT_HI)
         d.line([(x + w - 1, y + 1), (x + w - 1, y + h - 1)], fill=SLOT_HI)
     else:
+        # case spéciale : creux normal, trait de couleur en bas seulement
         c = hexc(color) if isinstance(color, str) else color
-        d.rectangle([x, y, x + w - 1, y + h - 1], fill=mix(SLOT, c, 0.18), outline=mix(c, BG, 0.25))
-        d.line([(x + 1, y + 1), (x + w - 2, y + 1)], fill=mix(c, (255, 255, 255), 0.25))
+        frame(d, x, y, None, w, h)
+        d.line([(x + 1, y + h - 2), (x + w - 2, y + h - 2)], fill=mix(c, SLOT, 0.25))
 
 
 def button(d, x0, y0, x1, y1, c):
@@ -96,13 +98,21 @@ def base(a1, a2):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, W - 1, H - 1], radius=4, fill=BG, outline=EDGE)
+    import random
+    rnd = random.Random(7)
+    for gy in range(3, H - 3, 2):
+        for gx in range(3, W - 3, 2):
+            r = rnd.random()
+            if r < 0.2:
+                d.rectangle([gx, gy, gx + 1, gy + 1], fill=mix(BG, EDGE, 0.18))
+            elif r > 0.92:
+                d.rectangle([gx, gy, gx + 1, gy + 1], fill=mix(BG, PANEL_HI, 0.25))
     d.line([(3, 1), (W - 4, 1)], fill=PANEL_HI)
-    a, b = hexc(a1), hexc(a2)
-    for x in range(3, W - 3):
-        t = (x - 3) / (W - 7)
-        d.line([(x, 2), (x, 15)], fill=mix(mix(a, b, t), BG, 0.45))
-    d.line([(3, 2), (W - 4, 2)], fill=lighter(mix(a, b, .5), .2))
-    d.line([(3, 16), (W - 4, 16)], fill=EDGE)
+    d.line([(1, 3), (1, H - 4)], fill=PANEL_HI)
+    # bande du titre : pierre plus sombre + court liseré turquoise
+    d.rectangle([3, 2, W - 4, 15], fill=mix(BG, EDGE, 0.3))
+    d.rectangle([3, 15, 39, 16], fill=BUY)
+    d.line([(40, 16), (W - 4, 16)], fill=EDGE)
     return img, d
 
 

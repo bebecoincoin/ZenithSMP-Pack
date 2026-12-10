@@ -21,11 +21,13 @@ SCREENS = {
     "cosmetics": ("", 6),
 }
 
-BG = (30, 32, 43)
-EDGE = (12, 13, 18)
-LIGHT = (58, 62, 82)
-SLOT = (20, 21, 29)
-SLOT_HI = (46, 49, 66)
+# même pierre sombre que la boutique (ui_canvas) : un seul accent turquoise
+BG = (36, 38, 43)
+EDGE = (8, 9, 10)
+LIGHT = (62, 65, 72)
+SLOT = (22, 23, 26)
+SLOT_HI = (54, 57, 63)
+TEAL = (34, 184, 184)
 
 
 def hexc(h):
@@ -50,16 +52,19 @@ def frame(d, x, y, color=None, fill=None):
         d.line([(x + 1, y + 17), (x + 17, y + 17)], fill=SLOT_HI)
         d.line([(x + 17, y + 1), (x + 17, y + 17)], fill=SLOT_HI)
         return
+    # case « spéciale » : creux normal + trait de couleur en bas (pas de cadre fluo)
     c = hexc(color) if isinstance(color, str) else color
-    d.rectangle([x, y, x + 17, y + 17], fill=fill or mix(SLOT, c, 0.22))
-    d.rectangle([x, y, x + 17, y + 17], outline=c)
-    d.line([(x + 1, y + 1), (x + 16, y + 1)], fill=mix(c, (255, 255, 255), 0.35))
+    frame(d, x, y)
+    d.line([(x + 1, y + 16), (x + 16, y + 16)], fill=mix(c, SLOT, 0.25))
 
 
 def panel(d, x0, y0, x1, y1, color, alpha_t=0.12):
-    c = hexc(color)
-    d.rectangle([x0, y0, x1, y1], fill=mix(BG, c, alpha_t))
-    d.rectangle([x0, y0, x1, y1], outline=mix(BG, c, 0.55))
+    # zone de contenu : simple renfoncement, sans teinte
+    d.rectangle([x0, y0, x1, y1], fill=mix(BG, SLOT, 0.35))
+    d.line([(x0, y0), (x1, y0)], fill=EDGE)
+    d.line([(x0, y0), (x0, y1)], fill=EDGE)
+    d.line([(x0 + 1, y1), (x1, y1)], fill=LIGHT)
+    d.line([(x1, y0 + 1), (x1, y1)], fill=LIGHT)
 
 
 def base(rows, accent1, accent2):
@@ -68,18 +73,28 @@ def base(rows, accent1, accent2):
     img = Image.new("RGBA", (W, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([0, 0, W - 1, h - 1], radius=4, fill=BG, outline=EDGE)
+    # grain de pierre discret
+    import random
+    rnd = random.Random(rows)
+    for gy in range(3, h - 3, 2):
+        for gx in range(3, W - 3, 2):
+            r = rnd.random()
+            if r < 0.2:
+                d.rectangle([gx, gy, gx + 1, gy + 1], fill=mix(BG, EDGE, 0.18))
+            elif r > 0.92:
+                d.rectangle([gx, gy, gx + 1, gy + 1], fill=mix(BG, LIGHT, 0.25))
     d.line([(2, 1), (W - 3, 1)], fill=LIGHT)
     d.line([(1, 2), (1, h - 3)], fill=LIGHT)
-    # bandeau du titre en dégradé
-    a, b = hexc(accent1), hexc(accent2)
-    for x in range(4, W - 4):
-        t = (x - 4) / (W - 9)
-        col = mix(mix(a, b, t), BG, 0.35)
-        d.line([(x, 3), (x, 15)], fill=col)
-    d.line([(4, 16), (W - 5, 16)], fill=EDGE)
+    d.line([(2, h - 2), (W - 3, h - 2)], fill=EDGE)
+    d.line([(W - 2, 2), (W - 2, h - 3)], fill=EDGE)
+    # bande du titre : pierre plus sombre, liseré turquoise court à gauche (le seul accent)
+    d.rectangle([4, 3, W - 5, 15], fill=mix(BG, EDGE, 0.3))
+    d.rectangle([4, 15, 40, 16], fill=TEAL)
+    d.line([(41, 16), (W - 5, 16)], fill=EDGE)
     # inventaire du joueur
     inv_y = h - 83
-    d.line([(4, inv_y - 13), (W - 5, inv_y - 13)], fill=mix(BG, a, 0.35))
+    d.line([(4, inv_y - 13), (W - 5, inv_y - 13)], fill=EDGE)
+    d.line([(4, inv_y - 12), (W - 5, inv_y - 12)], fill=LIGHT)
     for r in range(3):
         for c in range(9):
             frame(d, 7 + 18 * c, inv_y + 18 * r)

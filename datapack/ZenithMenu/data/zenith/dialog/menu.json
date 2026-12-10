@@ -4,29 +4,20 @@
   "text": "",
   "extra": [
    {
-    "text": " ",
-    "color": "white"
+    "text": "Zenith",
+    "color": "#3FE0D0",
+    "bold": true
    },
    {
-    "text": "ZenithSMP",
-    "color": "#3FE0D0",
+    "text": "SMP",
+    "color": "white",
     "bold": true
    }
   ]
  },
  "external_title": {
-  "text": "",
-  "extra": [
-   {
-    "text": " ",
-    "color": "white"
-   },
-   {
-    "text": "ZenithSMP",
-    "color": "#3FE0D0",
-    "bold": true
-   }
-  ]
+  "text": "ZenithSMP",
+  "color": "white"
  },
  "body": [
   {
@@ -34,100 +25,18 @@
    "width": 300,
    "contents": [
     {
-     "text": "Bienvenue sur ",
+     "text": "Raccourcis du serveur. ",
      "color": "gray"
     },
     {
-     "text": "ZenithSMP",
-     "color": "#3FE0D0",
-     "bold": true
+     "text": "/menu",
+     "color": "white"
     },
     {
-     "text": " !\nTout le serveur en un clic.",
+     "text": " ouvre les mêmes en jeu.",
      "color": "gray"
     }
    ]
-  },
-  {
-   "type": "minecraft:item",
-   "item": {
-    "id": "minecraft:paper",
-    "components": {
-     "minecraft:item_model": "zenith:crate_zenith"
-    }
-   },
-   "description": {
-    "contents": [
-     {
-      "text": "Box\n",
-      "color": "white",
-      "bold": true
-     },
-     {
-      "text": "Les box sont au spawn : clés en votant et en jouant.",
-      "color": "gray"
-     }
-    ],
-    "width": 200
-   },
-   "show_decorations": false,
-   "show_tooltip": false,
-   "width": 16,
-   "height": 16
-  },
-  {
-   "type": "minecraft:item",
-   "item": {
-    "id": "minecraft:paper",
-    "components": {
-     "minecraft:item_model": "zenith:jackpot_sword"
-    }
-   },
-   "description": {
-    "contents": [
-     {
-      "text": "Objets du Zénith\n",
-      "color": "white",
-      "bold": true
-     },
-     {
-      "text": "Épées et outils spéciaux à gagner.",
-      "color": "gray"
-     }
-    ],
-    "width": 200
-   },
-   "show_decorations": false,
-   "show_tooltip": false,
-   "width": 16,
-   "height": 16
-  },
-  {
-   "type": "minecraft:item",
-   "item": {
-    "id": "minecraft:paper",
-    "components": {
-     "minecraft:item_model": "zenith:f_lanterne_zenith"
-    }
-   },
-   "description": {
-    "contents": [
-     {
-      "text": "Meubles\n",
-      "color": "white",
-      "bold": true
-     },
-     {
-      "text": "Bouteilles, lanternes, taverne... pour tes builds.",
-      "color": "gray"
-     }
-    ],
-    "width": 200
-   },
-   "show_decorations": false,
-   "show_tooltip": false,
-   "width": 16,
-   "height": 16
   }
  ],
  "can_close_with_escape": true,
@@ -137,47 +46,14 @@
  "actions": [
   {
    "label": {
-    "text": "Mon profil",
-    "color": "#FFC83A",
-    "bold": true
-   },
-   "tooltip": {
-    "text": "Grade, argent, temps de jeu, team",
-    "color": "gray"
-   },
-   "width": 148,
-   "action": {
-    "type": "minecraft:run_command",
-    "command": "menu profil"
-   }
-  },
-  {
-   "label": {
-    "text": "Se téléporter",
-    "color": "#3FE0D0",
-    "bold": true
-   },
-   "tooltip": {
-    "text": "Spawn, RTP, warzone, home",
-    "color": "gray"
-   },
-   "width": 148,
-   "action": {
-    "type": "minecraft:run_command",
-    "command": "menu tp"
-   }
-  },
-  {
-   "label": {
     "text": "Spawn",
-    "color": "white",
-    "bold": true
+    "color": "white"
    },
    "tooltip": {
     "text": "Retour au spawn",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "spawn"
@@ -186,14 +62,13 @@
   {
    "label": {
     "text": "RTP",
-    "color": "#5CC8FF",
-    "bold": true
+    "color": "white"
    },
    "tooltip": {
-    "text": "Téléportation aléatoire",
+    "text": "Téléportation au hasard dans le monde",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "rtp"
@@ -201,15 +76,74 @@
   },
   {
    "label": {
-    "text": "Économie",
-    "color": "#55FF55",
-    "bold": true
+    "text": "Téléportations",
+    "color": "white"
    },
    "tooltip": {
-    "text": "Hôtel des ventes, métiers",
+    "text": "Warzone, home",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "menu tp"
+   }
+  },
+  {
+   "label": {
+    "text": "Mon profil",
+    "color": "white"
+   },
+   "tooltip": {
+    "text": "Grade, argent, temps de jeu, team",
+    "color": "gray"
+   },
+   "width": 150,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "menu profil"
+   }
+  },
+  {
+   "label": {
+    "text": "Boutique",
+    "color": "white"
+   },
+   "tooltip": {
+    "text": "Points boutique, grades, clés",
+    "color": "gray"
+   },
+   "width": 150,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "boutique"
+   }
+  },
+  {
+   "label": {
+    "text": "Cosmétiques",
+    "color": "white"
+   },
+   "tooltip": {
+    "text": "Effets, capes et pets",
+    "color": "gray"
+   },
+   "width": 150,
+   "action": {
+    "type": "minecraft:run_command",
+    "command": "cosmetiques"
+   }
+  },
+  {
+   "label": {
+    "text": "Économie",
+    "color": "white"
+   },
+   "tooltip": {
+    "text": "Hôtel des ventes et métiers",
+    "color": "gray"
+   },
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "menu eco"
@@ -218,14 +152,13 @@
   {
    "label": {
     "text": "Social",
-    "color": "#B37BFF",
-    "bold": true
+    "color": "white"
    },
    "tooltip": {
-    "text": "Team, classements, Discord",
+    "text": "Team, classements",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "menu social"
@@ -234,14 +167,13 @@
   {
    "label": {
     "text": "Règles",
-    "color": "#FF6B6B",
-    "bold": true
+    "color": "white"
    },
    "tooltip": {
-    "text": "À lire une fois !",
+    "text": "Le règlement du serveur",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "menu regles"
@@ -250,14 +182,13 @@
   {
    "label": {
     "text": "Discord",
-    "color": "#7289DA",
-    "bold": true
+    "color": "white"
    },
    "tooltip": {
-    "text": "Liens et annonces",
+    "text": "Lien du Discord et annonces",
     "color": "gray"
    },
-   "width": 148,
+   "width": 150,
    "action": {
     "type": "minecraft:run_command",
     "command": "menu social"
@@ -269,6 +200,6 @@
    "text": "Retour au jeu",
    "color": "gray"
   },
-  "width": 200
+  "width": 150
  }
 }
