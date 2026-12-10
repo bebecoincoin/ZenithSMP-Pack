@@ -196,14 +196,10 @@ def build_models3d(icons):
             wj(f"{A}/models/item/crate/{name}{part or '_full'}.json", j)
             wj(f"{A}/items/{mid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/crate/{name}{part or '_full'}"}})
         import crates_mcmobs as MC
-        if MC.available():
-            # clés maison (celles du pack acheté ne plaisaient pas) avec leur atlas d'origine
-            import crates2
+        if MC.available():   # clés du pack acheté (choix du joueur)
+            ktex, kj = MC.key(name)
             os.makedirs(f"{A}/textures/item/key", exist_ok=True)
-            if "_C2" not in globals():
-                globals()["_C2"] = crates2.all_crates()
-            _C2[name][0].save(f"{A}/textures/item/key/{name}.png")
-            kj = json.loads(json.dumps(M.key_model(name, c)).replace(f"zenith:item/crate/{name}", f"zenith:item/key/{name}"))
+            ktex.save(f"{A}/textures/item/key/{name}.png")
             wj(f"{A}/models/item/key/{name}.json", kj)
         else:
             wj(f"{A}/models/item/key/{name}.json", M.key_model(name, c))
