@@ -1,25 +1,27 @@
 {
  "type": "minecraft:multi_action",
  "title": {
-  "text": "",
-  "extra": [
-   {
-    "text": "Zenith",
-    "color": "#3FE0D0",
-    "bold": true
-   },
-   {
-    "text": "SMP",
-    "color": "white",
-    "bold": true
-   }
-  ]
+  "text": "Menu",
+  "color": "gray"
  },
  "external_title": {
   "text": "ZenithSMP",
   "color": "white"
  },
  "body": [
+  {
+   "type": "minecraft:plain_message",
+   "width": 300,
+   "contents": [
+    {
+     "text": "",
+     "color": "white"
+    },
+    {
+     "text": "\n\n\n\n\n"
+    }
+   ]
+  },
   {
    "type": "minecraft:plain_message",
    "width": 300,
