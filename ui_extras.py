@@ -19,6 +19,9 @@ SCREENS = {
     "spawner": ("", 6),
     "storage": ("", 6),
     "cosmetics": ("", 6),
+    "market": ("", 6),
+    "noir": ("", 6),
+    "mtrade": ("", 6),
 }
 
 # même pierre sombre que la boutique (ui_canvas) : un seul accent turquoise
@@ -186,7 +189,8 @@ def build_gui(pack, wj):
     os.makedirs(tdir, exist_ok=True)
     providers = [{"type": "space", "advances": {**SPACE_POS, **SPACE_NEG}}]
     makers = {"shop": screen_shop, "confirm": screen_confirm, "trade": screen_trade, "spawner": screen_spawner,
-              "storage": screen_storage, "cosmetics": screen_cosmetics}
+              "storage": screen_storage, "cosmetics": screen_cosmetics,
+              "market": screen_market, "noir": screen_noir, "mtrade": screen_mtrade}
     for name, (ch, rows) in SCREENS.items():
         img = makers[name]()
         img.save(f"{tdir}/{name}.png")
@@ -194,6 +198,53 @@ def build_gui(pack, wj):
                           "ascent": 13, "chars": [ch]})
     wj(f"{pack}/assets/zenith/font/gui.json", {"providers": providers})
     print("fonds de menus :", len(SCREENS))
+
+
+GOLD = "#FFD23A"
+SELLC = "#FFB454"
+
+
+def screen_market():
+    """ZenithMarket /shop : onglets 1-7, grille 4 x 7, bas : pages / vendre / solde / aide"""
+    img, d = base(6, None, None)
+    for i in range(1, 8):
+        frame(d, *slot_xy(i, 6))
+    for r in range(1, 5):
+        for c in range(1, 8):
+            frame(d, *slot_xy(r * 9 + c, 6))
+    frame(d, *slot_xy(45, 6))
+    frame(d, *slot_xy(53, 6))
+    frame(d, *slot_xy(48, 6), SELLC)
+    frame(d, *slot_xy(49, 6), GOLD)
+    frame(d, *slot_xy(50, 6))
+    return img
+
+
+def screen_mtrade():
+    """échange : objet (13), achats (20-24, trait turquoise), ventes (29-33, trait ambre)"""
+    img, d = base(6, None, None)
+    panel(d, 40, 51, 135, 90, None)
+    frame(d, *slot_xy(13, 6), GOLD)
+    for i in range(20, 25):
+        frame(d, *slot_xy(i, 6), TEAL)
+    for i in range(29, 34):
+        frame(d, *slot_xy(i, 6), SELLC)
+    frame(d, *slot_xy(45, 6))
+    frame(d, *slot_xy(49, 6), GOLD)
+    return img
+
+
+def screen_noir():
+    """marchand louche : même pierre, bande du titre laiton, lots au centre (19-25)"""
+    img, d = base(6, None, None)
+    brass = (184, 162, 122)
+    d.rectangle([4, 15, 40, 16], fill=brass)
+    frame(d, *slot_xy(4, 6), brass)
+    panel(d, 22, 50, 153, 72, None)
+    for i in range(19, 26):
+        frame(d, *slot_xy(i, 6), brass)
+    frame(d, *slot_xy(49, 6), GOLD)
+    return img
 
 
 # ---------------------------------------------------------------- capes
