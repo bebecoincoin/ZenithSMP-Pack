@@ -607,7 +607,7 @@ if __name__ == "__main__":
 
 
 # --------------------------------------------------------------- menu Echap (boutons + panneau d'infos)
-ESC_INFO = ["ZenithSMP", "discord.gg/zenithsmp", "zenithsmp.space", "Version 26.3"]
+ESC_INFO = ["ZenithSMP", "zenithsmp.mcserveur.fr", "discord.gg/zenithsmp", "zenithsmp.space"]
 ESC_PANEL_CHAR = ""
 ESC_SPACE_POS = {chr(0xE630 + b): 1 << b for b in range(9)}
 ESC_SPACE_NEG = {chr(0xE640 + b): -(1 << b) for b in range(9)}
