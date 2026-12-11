@@ -336,6 +336,8 @@ def fit(img, size):
 
 # ---------------------------------------------------------------- polices
 
+TILE = 255   # côté max d'un caractère de police (page de 256 px du jeu, 1 px de marge)
+
 def build(pack, wj):
     a = f"{pack}/assets/zenith"
     tdir = f"{a}/textures/canvas"
@@ -344,14 +346,50 @@ def build(pack, wj):
     providers = []
     code = [0xE700]
 
+    tile_code = [0xF200]
+    spaces = {}   # avance -> caractère (police cv)
+
+    def space(n):
+        if n not in spaces:
+            spaces[n] = chr(0xF600 + len(spaces))
+        return spaces[n]
+
     def add(name, img, top, font_providers=None):
         ch = chr(code[0])
         code[0] += 1
-        img.save(f"{tdir}/{name}.png")
-        (font_providers if font_providers is not None else providers).append(
-            {"type": "bitmap", "file": f"zenith:canvas/{name}.png", "height": img.height, "ascent": 7 - top, "chars": [ch]})
-        glyphs[name] = ch
+        dest = font_providers if font_providers is not None else providers
         adv[name] = ui_shop._adv(img)
+        if img.width <= TILE and img.height <= TILE:
+            img.save(f"{tdir}/{name}.png")
+            dest.append({"type": "bitmap", "file": f"zenith:canvas/{name}.png", "height": img.height,
+                         "ascent": 7 - top, "chars": [ch]})
+            glyphs[name] = ch
+            return
+        # Trop grand pour une page de police du jeu (256x256) : le jeu afficherait un carré vide.
+        # On découpe en morceaux posés côte à côte (et en lignes), reliés par des espaces exacts.
+        out, cur = [], 0
+        cols = -(-img.width // TILE)
+        rows = -(-img.height // TILE)
+        tw, th = -(-img.width // cols), -(-img.height // rows)
+        for r in range(rows):
+            y0, y1 = r * th, min(img.height, (r + 1) * th)
+            for c in range(cols):
+                x0, x1 = c * tw, min(img.width, (c + 1) * tw)
+                piece = img.crop((x0, y0, x1, y1))
+                if piece.getbbox() is None:
+                    continue
+                tc = chr(tile_code[0])
+                tile_code[0] += 1
+                piece.save(f"{tdir}/{name}_{r}_{c}.png")
+                dest.append({"type": "bitmap", "file": f"zenith:canvas/{name}_{r}_{c}.png",
+                             "height": piece.height, "ascent": 7 - top - y0, "chars": [tc]})
+                if x0 != cur:
+                    out.append(space(x0 - cur))
+                out.append(tc)
+                cur = x0 + ui_shop._adv(piece)
+        if adv[name] != cur:
+            out.append(space(adv[name] - cur))
+        glyphs[name] = "".join(out)
 
     add("bg", background(), 0)
     add("nav", nav(), NAV_Y)
@@ -398,6 +436,8 @@ def build(pack, wj):
             k = min(TTL_W / im.width, TTL_H / im.height)
             im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
             add(f"ttl_{fn[:-4]}", im, TAB_Y + (TAB_H - 3 - im.height) // 2)
+    if spaces:
+        providers.append({"type": "space", "advances": {c: n for n, c in spaces.items()}})
     wj(f"{a}/font/cv.json", {"providers": providers})
 
     # petites icônes, posées sur la ligne de leur hauteur (décalage 0..8)

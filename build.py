@@ -247,7 +247,16 @@ def logo_cropped():
 
 def fit_h(im, h):
     w = round(im.width * h / im.height)
-    return im.resize((w, h), Image.LANCZOS)
+    im = im.resize((w, h), Image.LANCZOS)
+    # le jeu (Java) range chaque caractère de police dans une page de 256x256 (1 px de marge) :
+    # au-delà, il affiche un carré vide. On réduit l'image : la taille à l'écran vient de "height".
+    if max(im.size) > MAX_GLYPH:
+        k = MAX_GLYPH / max(im.size)
+        im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    return im
+
+
+MAX_GLYPH = 255
 
 
 def mc_font():
