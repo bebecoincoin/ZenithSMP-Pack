@@ -525,6 +525,16 @@ def build(pack, wj):
     dj["providers"] = lprov + dj["providers"]
     wj(dp, dj)
 
+    # menu Echap : le titre (menu.game) est déjà le logo, posé par build_lang
+    lang = f"{pack}/assets/minecraft/lang/fr_fr.json"
+    logo_png = f"{pack}/assets/zenith/textures/font/logo_menu.png"
+    if os.path.isfile(lang) and os.path.isfile(logo_png):
+        logo_char = json.load(open(lang))["menu.game"][0]
+        li = Image.open(logo_png)
+        bbox = li.getbbox()
+        logo_adv = round((bbox[2] if bbox else li.width) * 60 / li.height) + 1
+        build_esc(pack, wj, logo_char, logo_adv)
+
     meta = {
         "glyphs": glyphs, "spaces": {"pos": 0xE0E0, "neg": 0xE0F0},
         "widths": widths, "logos": logos,
@@ -536,7 +546,7 @@ def build(pack, wj):
     out = os.path.join(HERE, "out", "hud.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)
-    for dst in ("ZenithDialogues", "ZenithF5"):
+    for dst in ("ZenithDialogues", "ZenithLogos"):
         d = os.path.join(HERE, "..", dst, "src", "main", "resources")
         if os.path.isdir(d):
             with open(os.path.join(d, "hud.json"), "w", encoding="utf-8") as f:
@@ -594,3 +604,122 @@ if __name__ == "__main__":
         import build as B
         B.build_fonts()
         globals()["build"](B.PACK, B.wj)
+
+
+# --------------------------------------------------------------- menu Echap (boutons + panneau d'infos)
+ESC_INFO = ["ZenithSMP", "discord.gg/zenithsmp", "zenithsmp.space", "Version 26.3"]
+ESC_PANEL_CHAR = ""
+ESC_SPACE_POS = {chr(0xE630 + b): 1 << b for b in range(9)}
+ESC_SPACE_NEG = {chr(0xE640 + b): -(1 << b) for b in range(9)}
+
+
+def _mc_text(img, x, y, text, color):
+    """écrit du texte avec la police bitmap du jeu (ascii + accents), sans ombre lissée"""
+    z = zipfile.ZipFile(ui_shop.JAR)
+    default = json.loads(z.read("assets/minecraft/font/include/default.json"))
+    prov = {p["file"].split("/")[-1]: p for p in default["providers"] if p["type"] == "bitmap"}
+    atlas = Image.open(BytesIO(z.read("assets/minecraft/textures/font/ascii.png"))).convert("RGBA")
+    cells = ui_shop._cells(atlas, 8, 8, prov["ascii.png"]["chars"])
+    for shadow, col in (((1, 1), tuple(int(c * 0.25) for c in color[:3]) + (255,)), ((0, 0), color)):
+        cx = x
+        for ch in text:
+            if ch == " ":
+                cx += 4
+                continue
+            cell = cells.get(ch)
+            if cell is None:
+                cx += 6
+                continue
+            mask = cell.split()[-1]
+            solid = Image.new("RGBA", cell.size, col)
+            img.paste(solid, (cx + shadow[0], y + shadow[1]), mask)
+            cx += ui_shop._adv(cell)
+    return img
+
+
+def _text_w(text):
+    z = zipfile.ZipFile(ui_shop.JAR)
+    default = json.loads(z.read("assets/minecraft/font/include/default.json"))
+    prov = {p["file"].split("/")[-1]: p for p in default["providers"] if p["type"] == "bitmap"}
+    atlas = Image.open(BytesIO(z.read("assets/minecraft/textures/font/ascii.png"))).convert("RGBA")
+    cells = ui_shop._cells(atlas, 8, 8, prov["ascii.png"]["chars"])
+    return sum(4 if c == " " else ui_shop._adv(cells[c]) if c in cells else 6 for c in text)
+
+
+def esc_button(kind):
+    w, h = 200, 20
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    fill = {"normal": (44, 47, 53, 255), "hover": (30, 74, 72, 255), "off": (30, 31, 34, 255)}[kind]
+    top = {"normal": (70, 74, 82, 255), "hover": TEAL, "off": (44, 46, 50, 255)}[kind]
+    d.rectangle([0, 0, w - 1, h - 1], fill=EDGE)
+    d.rectangle([1, 1, w - 2, h - 2], fill=fill)
+    d.line([(1, 1), (w - 2, 1)], fill=top)
+    d.line([(1, 1), (1, h - 3)], fill=top)
+    d.line([(1, h - 2), (w - 2, h - 2)], fill=tuple(int(c * 0.6) for c in fill[:3]) + (255,))
+    if kind != "off":
+        # coins turquoise
+        for x in (2, w - 3):
+            d.point((x, 2), fill=TEAL_D if kind == "normal" else TEAL_L)
+            d.point((x, h - 3), fill=TEAL_D if kind == "normal" else TEAL_L)
+    return img
+
+
+def esc_panel():
+    pad = 6
+    widths = [_text_w(t) for t in ESC_INFO]
+    w = max(widths) + 2 * pad + 4
+    h = 14 + 11 * (len(ESC_INFO) - 1) + 10
+    img = corner_studs(bevel_box(w, h))
+    d = ImageDraw.Draw(img)
+    d.line([(6, 3), (w - 7, 3)], fill=TEAL_D)
+    y = 6
+    for i, t in enumerate(ESC_INFO):
+        col = TEAL_L if i == 0 else (232, 236, 239, 255)
+        _mc_text(img, (w - widths[i]) // 2, y, t, col)
+        if i == 0:
+            d.line([(8, y + 11), (w - 9, y + 11)], fill=(70, 74, 82, 255))
+            y += 14
+        else:
+            y += 11
+    return img
+
+
+def build_esc(pack, wj, logo_char, logo_adv):
+    sdir = f"{pack}/assets/minecraft/textures/gui/sprites/widget"
+    os.makedirs(sdir, exist_ok=True)
+    meta = {"gui": {"scaling": {"type": "nine_slice", "width": 200, "height": 20, "border": 3}}}
+    for name, kind in (("button", "normal"), ("button_highlighted", "hover"), ("button_disabled", "off")):
+        esc_button(kind).save(f"{sdir}/{name}.png")
+        wj(f"{sdir}/{name}.png.mcmeta", meta)
+    # panneau à droite du logo : le titre est sur la ligne Y=40, les boutons commencent plus bas
+    panel = esc_panel()
+    ldir = f"{pack}/assets/zenith/textures/font"
+    panel.save(f"{ldir}/esc_panel.png")
+    top = 4                        # px GUI depuis le haut de l'écran : à côté du logo, au-dessus des boutons
+    dp = f"{pack}/assets/minecraft/font/default.json"
+    dj = json.load(open(dp))
+    dj["providers"] = [p for p in dj["providers"] if p.get("file") != "zenith:font/esc_panel.png"
+                       and not (p.get("type") == "space" and ESC_PANEL_CHAR in str(p.get("advances", {})))]
+    dj["providers"].insert(0, {"type": "bitmap", "file": "zenith:font/esc_panel.png", "height": panel.height,
+                               "ascent": 7 - (top - 40), "chars": [ESC_PANEL_CHAR]})
+    dj["providers"].insert(0, {"type": "space", "advances": {**ESC_SPACE_POS, **ESC_SPACE_NEG}})
+    wj(dp, dj)
+
+    def sp(n):
+        s, neg, n = "", n < 0, abs(n)
+        for b in range(8, -1, -1):
+            while n >= (1 << b):
+                s += chr((0xE640 if neg else 0xE630) + b)
+                n -= 1 << b
+        return s
+    # titre = logo (centré) ; on va à droite du centre + 110, on pose le panneau, puis on revient à la fin du logo
+    panel_x = logo_adv + 10
+    title = logo_char + sp(panel_x - logo_adv) + ESC_PANEL_CHAR + sp(logo_adv - (panel_x + panel.width + 1))
+    for lang in ("fr_fr", "en_us", "fr_ca"):
+        lp = f"{pack}/assets/minecraft/lang/{lang}.json"
+        t = json.load(open(lp)) if os.path.isfile(lp) else {}
+        t["menu.game"] = title
+        t["menu.paused"] = title
+        wj(lp, t)
+    return panel
