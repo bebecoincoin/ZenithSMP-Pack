@@ -20,4 +20,6 @@ import ui_stone  # noqa: E402
 ui_stone.build(build.PACK, build.wj)
 build.build_fonts()     # badges de grade (style Custom Ranks)
 build.build_lang()      # menu Echap
+import hud  # noqa: E402
+hud.build(build.PACK, build.wj)   # dialogues, logos, sons (après build_fonts : il réécrit default.json)
 build.zip_pack()

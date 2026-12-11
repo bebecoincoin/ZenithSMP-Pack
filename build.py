@@ -843,6 +843,8 @@ if __name__ == "__main__":
     pets3d.build(PACK, wj)
     import ui_canvas
     ui_canvas.build(PACK, wj)
+    import hud
+    hud.build(PACK, wj)
     zip_pack()
     build_bedrock(os.path.join(SRC, "icons"))
     # les plugins embarquent le registre des meubles/box : on le recopie à chaque build
