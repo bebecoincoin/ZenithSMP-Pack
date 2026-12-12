@@ -923,6 +923,8 @@ if __name__ == "__main__":
     pets3d.build(PACK, wj)
     import ui_canvas
     ui_canvas.build(PACK, wj)
+    import ui_ecran
+    ui_ecran.build(PACK, wj)
     import hud
     hud.build(PACK, wj)
     zip_pack()
