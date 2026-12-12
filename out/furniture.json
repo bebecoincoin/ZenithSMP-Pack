@@ -2025,5 +2025,613 @@
    "instrument=trumpet_exposed,note=2,powered=true",
    "instrument=trumpet_exposed,note=3,powered=true"
   ]
+ },
+ "bedrock": {
+  "crate_zenith": [
+   "instrument=skeleton,note=4,powered=true",
+   "instrument=skeleton,note=5,powered=true",
+   "instrument=skeleton,note=6,powered=true",
+   "instrument=skeleton,note=7,powered=true"
+  ],
+  "crate_spawner": [
+   "instrument=skeleton,note=0,powered=true",
+   "instrument=skeleton,note=1,powered=true",
+   "instrument=skeleton,note=2,powered=true",
+   "instrument=skeleton,note=3,powered=true"
+  ],
+  "crate_epic": [
+   "instrument=zombie,note=12,powered=true",
+   "instrument=zombie,note=13,powered=true",
+   "instrument=zombie,note=14,powered=true",
+   "instrument=zombie,note=15,powered=true"
+  ],
+  "crate_rare": [
+   "instrument=zombie,note=8,powered=true",
+   "instrument=zombie,note=9,powered=true",
+   "instrument=zombie,note=10,powered=true",
+   "instrument=zombie,note=11,powered=true"
+  ],
+  "crate_quete": [
+   "instrument=zombie,note=4,powered=true",
+   "instrument=zombie,note=5,powered=true",
+   "instrument=zombie,note=6,powered=true",
+   "instrument=zombie,note=7,powered=true"
+  ],
+  "crate_vote": [
+   "instrument=zombie,note=0,powered=true",
+   "instrument=zombie,note=1,powered=true",
+   "instrument=zombie,note=2,powered=true",
+   "instrument=zombie,note=3,powered=true"
+  ],
+  "f_bouteille_vin": [
+   "instrument=skeleton,note=8,powered=true",
+   "instrument=skeleton,note=9,powered=true",
+   "instrument=skeleton,note=10,powered=true",
+   "instrument=skeleton,note=11,powered=true"
+  ],
+  "f_bouteille_biere": [
+   "instrument=skeleton,note=12,powered=true",
+   "instrument=skeleton,note=13,powered=true",
+   "instrument=skeleton,note=14,powered=true",
+   "instrument=skeleton,note=15,powered=true"
+  ],
+  "f_bouteille_rhum": [
+   "instrument=creeper,note=0,powered=true",
+   "instrument=creeper,note=1,powered=true",
+   "instrument=creeper,note=2,powered=true",
+   "instrument=creeper,note=3,powered=true"
+  ],
+  "f_trio_bouteilles": [
+   "instrument=creeper,note=4,powered=true",
+   "instrument=creeper,note=5,powered=true",
+   "instrument=creeper,note=6,powered=true",
+   "instrument=creeper,note=7,powered=true"
+  ],
+  "f_potion_bleue": [
+   "instrument=creeper,note=8,powered=true",
+   "instrument=creeper,note=9,powered=true",
+   "instrument=creeper,note=10,powered=true",
+   "instrument=creeper,note=11,powered=true"
+  ],
+  "f_potion_rose": [
+   "instrument=creeper,note=12,powered=true",
+   "instrument=creeper,note=13,powered=true",
+   "instrument=creeper,note=14,powered=true",
+   "instrument=creeper,note=15,powered=true"
+  ],
+  "f_chope_biere": [
+   "instrument=dragon,note=0,powered=true",
+   "instrument=dragon,note=1,powered=true",
+   "instrument=dragon,note=2,powered=true",
+   "instrument=dragon,note=3,powered=true"
+  ],
+  "f_verre_vin": [
+   "instrument=dragon,note=4,powered=true",
+   "instrument=dragon,note=5,powered=true",
+   "instrument=dragon,note=6,powered=true",
+   "instrument=dragon,note=7,powered=true"
+  ],
+  "f_tonneau_biere": [
+   "instrument=dragon,note=8,powered=true",
+   "instrument=dragon,note=9,powered=true",
+   "instrument=dragon,note=10,powered=true",
+   "instrument=dragon,note=11,powered=true"
+  ],
+  "f_tonnelet": [
+   "instrument=dragon,note=12,powered=true",
+   "instrument=dragon,note=13,powered=true",
+   "instrument=dragon,note=14,powered=true",
+   "instrument=dragon,note=15,powered=true"
+  ],
+  "f_caisse_bouteilles": [
+   "instrument=wither_skeleton,note=0,powered=true",
+   "instrument=wither_skeleton,note=1,powered=true",
+   "instrument=wither_skeleton,note=2,powered=true",
+   "instrument=wither_skeleton,note=3,powered=true"
+  ],
+  "f_pile_livres": [
+   "instrument=wither_skeleton,note=4,powered=true",
+   "instrument=wither_skeleton,note=5,powered=true",
+   "instrument=wither_skeleton,note=6,powered=true",
+   "instrument=wither_skeleton,note=7,powered=true"
+  ],
+  "f_livre_ouvert": [
+   "instrument=wither_skeleton,note=8,powered=true",
+   "instrument=wither_skeleton,note=9,powered=true",
+   "instrument=wither_skeleton,note=10,powered=true",
+   "instrument=wither_skeleton,note=11,powered=true"
+  ],
+  "f_etagere_livres": [
+   "instrument=wither_skeleton,note=12,powered=true",
+   "instrument=wither_skeleton,note=13,powered=true",
+   "instrument=wither_skeleton,note=14,powered=true",
+   "instrument=wither_skeleton,note=15,powered=true"
+  ],
+  "f_parchemins": [
+   "instrument=piglin,note=0,powered=true",
+   "instrument=piglin,note=1,powered=true",
+   "instrument=piglin,note=2,powered=true",
+   "instrument=piglin,note=3,powered=true"
+  ],
+  "f_lanterne_zenith": [
+   "instrument=piglin,note=4,powered=true",
+   "instrument=piglin,note=5,powered=true",
+   "instrument=piglin,note=6,powered=true",
+   "instrument=piglin,note=7,powered=true"
+  ],
+  "f_lanterne_chaude": [
+   "instrument=piglin,note=8,powered=true",
+   "instrument=piglin,note=9,powered=true",
+   "instrument=piglin,note=10,powered=true",
+   "instrument=piglin,note=11,powered=true"
+  ],
+  "f_lanterne_suspendue": [
+   "instrument=piglin,note=12,powered=true",
+   "instrument=piglin,note=13,powered=true",
+   "instrument=piglin,note=14,powered=true",
+   "instrument=piglin,note=15,powered=true"
+  ],
+  "f_lanterne_papier": [
+   "instrument=custom_head,note=0,powered=true",
+   "instrument=custom_head,note=1,powered=true",
+   "instrument=custom_head,note=2,powered=true",
+   "instrument=custom_head,note=3,powered=true"
+  ],
+  "f_lampadaire": [
+   "instrument=custom_head,note=4,powered=true",
+   "instrument=custom_head,note=5,powered=true",
+   "instrument=custom_head,note=6,powered=true",
+   "instrument=custom_head,note=7,powered=true"
+  ],
+  "f_bougies": [
+   "instrument=custom_head,note=8,powered=true",
+   "instrument=custom_head,note=9,powered=true",
+   "instrument=custom_head,note=10,powered=true",
+   "instrument=custom_head,note=11,powered=true"
+  ],
+  "f_chandelier": [
+   "instrument=custom_head,note=12,powered=true",
+   "instrument=custom_head,note=13,powered=true",
+   "instrument=custom_head,note=14,powered=true",
+   "instrument=custom_head,note=15,powered=true"
+  ],
+  "f_crane_bougie": [
+   "instrument=trumpet,note=0,powered=true",
+   "instrument=trumpet,note=1,powered=true",
+   "instrument=trumpet,note=2,powered=true",
+   "instrument=trumpet,note=3,powered=true"
+  ],
+  "f_feu_camp": [
+   "instrument=trumpet,note=4,powered=true",
+   "instrument=trumpet,note=5,powered=true",
+   "instrument=trumpet,note=6,powered=true",
+   "instrument=trumpet,note=7,powered=true"
+  ],
+  "f_comptoir": [
+   "instrument=trumpet,note=8,powered=true",
+   "instrument=trumpet,note=9,powered=true",
+   "instrument=trumpet,note=10,powered=true",
+   "instrument=trumpet,note=11,powered=true"
+  ],
+  "f_tabouret": [
+   "instrument=trumpet,note=12,powered=true",
+   "instrument=trumpet,note=13,powered=true",
+   "instrument=trumpet,note=14,powered=true",
+   "instrument=trumpet,note=15,powered=true"
+  ],
+  "f_table_taverne": [
+   "instrument=trumpet_exposed,note=0,powered=true",
+   "instrument=trumpet_exposed,note=1,powered=true",
+   "instrument=trumpet_exposed,note=2,powered=true",
+   "instrument=trumpet_exposed,note=3,powered=true"
+  ],
+  "f_chaise": [
+   "instrument=trumpet_exposed,note=4,powered=true",
+   "instrument=trumpet_exposed,note=5,powered=true",
+   "instrument=trumpet_exposed,note=6,powered=true",
+   "instrument=trumpet_exposed,note=7,powered=true"
+  ],
+  "f_banc": [
+   "instrument=trumpet_exposed,note=8,powered=true",
+   "instrument=trumpet_exposed,note=9,powered=true",
+   "instrument=trumpet_exposed,note=10,powered=true",
+   "instrument=trumpet_exposed,note=11,powered=true"
+  ],
+  "f_tonneau_debout": [
+   "instrument=trumpet_exposed,note=12,powered=true",
+   "instrument=trumpet_exposed,note=13,powered=true",
+   "instrument=trumpet_exposed,note=14,powered=true",
+   "instrument=trumpet_exposed,note=15,powered=true"
+  ],
+  "f_horloge": [
+   "instrument=trumpet_oxidized,note=0,powered=true",
+   "instrument=trumpet_oxidized,note=1,powered=true",
+   "instrument=trumpet_oxidized,note=2,powered=true",
+   "instrument=trumpet_oxidized,note=3,powered=true"
+  ],
+  "f_tapis": [
+   "instrument=trumpet_oxidized,note=4,powered=true",
+   "instrument=trumpet_oxidized,note=5,powered=true",
+   "instrument=trumpet_oxidized,note=6,powered=true",
+   "instrument=trumpet_oxidized,note=7,powered=true"
+  ],
+  "f_tableau_noir": [
+   "instrument=trumpet_oxidized,note=8,powered=true",
+   "instrument=trumpet_oxidized,note=9,powered=true",
+   "instrument=trumpet_oxidized,note=10,powered=true",
+   "instrument=trumpet_oxidized,note=11,powered=true"
+  ],
+  "f_botte_foin": [
+   "instrument=trumpet_oxidized,note=12,powered=true",
+   "instrument=trumpet_oxidized,note=13,powered=true",
+   "instrument=trumpet_oxidized,note=14,powered=true",
+   "instrument=trumpet_oxidized,note=15,powered=true"
+  ],
+  "f_tas_foin": [
+   "instrument=trumpet_weathered,note=0,powered=true",
+   "instrument=trumpet_weathered,note=1,powered=true",
+   "instrument=trumpet_weathered,note=2,powered=true",
+   "instrument=trumpet_weathered,note=3,powered=true"
+  ],
+  "f_fourche": [
+   "instrument=trumpet_weathered,note=4,powered=true",
+   "instrument=trumpet_weathered,note=5,powered=true",
+   "instrument=trumpet_weathered,note=6,powered=true",
+   "instrument=trumpet_weathered,note=7,powered=true"
+  ],
+  "f_sac_ble": [
+   "instrument=trumpet_weathered,note=8,powered=true",
+   "instrument=trumpet_weathered,note=9,powered=true",
+   "instrument=trumpet_weathered,note=10,powered=true",
+   "instrument=trumpet_weathered,note=11,powered=true"
+  ],
+  "f_panier_pommes": [
+   "instrument=trumpet_weathered,note=12,powered=true",
+   "instrument=trumpet_weathered,note=13,powered=true",
+   "instrument=trumpet_weathered,note=14,powered=true",
+   "instrument=trumpet_weathered,note=15,powered=true"
+  ],
+  "f_seau_lait": [
+   "instrument=cow_bell,note=0,powered=true",
+   "instrument=cow_bell,note=1,powered=true",
+   "instrument=cow_bell,note=2,powered=true",
+   "instrument=cow_bell,note=3,powered=true"
+  ],
+  "f_meule_fromage": [
+   "instrument=cow_bell,note=4,powered=true",
+   "instrument=cow_bell,note=5,powered=true",
+   "instrument=cow_bell,note=6,powered=true",
+   "instrument=cow_bell,note=7,powered=true"
+  ],
+  "f_panier_pain": [
+   "instrument=cow_bell,note=8,powered=true",
+   "instrument=cow_bell,note=9,powered=true",
+   "instrument=cow_bell,note=10,powered=true",
+   "instrument=cow_bell,note=11,powered=true"
+  ],
+  "f_jambon": [
+   "instrument=cow_bell,note=12,powered=true",
+   "instrument=cow_bell,note=13,powered=true",
+   "instrument=cow_bell,note=14,powered=true",
+   "instrument=cow_bell,note=15,powered=true"
+  ],
+  "f_pot_plante": [
+   "instrument=didgeridoo,note=0,powered=true",
+   "instrument=didgeridoo,note=1,powered=true",
+   "instrument=didgeridoo,note=2,powered=true",
+   "instrument=didgeridoo,note=3,powered=true"
+  ],
+  "f_pot_fleurs": [
+   "instrument=didgeridoo,note=4,powered=true",
+   "instrument=didgeridoo,note=5,powered=true",
+   "instrument=didgeridoo,note=6,powered=true",
+   "instrument=didgeridoo,note=7,powered=true"
+  ],
+  "f_caisse_bois": [
+   "instrument=didgeridoo,note=8,powered=true",
+   "instrument=didgeridoo,note=9,powered=true",
+   "instrument=didgeridoo,note=10,powered=true",
+   "instrument=didgeridoo,note=11,powered=true"
+  ],
+  "f_sac_pieces": [
+   "instrument=didgeridoo,note=12,powered=true",
+   "instrument=didgeridoo,note=13,powered=true",
+   "instrument=didgeridoo,note=14,powered=true",
+   "instrument=didgeridoo,note=15,powered=true"
+  ],
+  "f_coffre_tresor": [
+   "instrument=bit,note=0,powered=true",
+   "instrument=bit,note=1,powered=true",
+   "instrument=bit,note=2,powered=true",
+   "instrument=bit,note=3,powered=true"
+  ],
+  "f_ratelier_epees": [
+   "instrument=bit,note=4,powered=true",
+   "instrument=bit,note=5,powered=true",
+   "instrument=bit,note=6,powered=true",
+   "instrument=bit,note=7,powered=true"
+  ],
+  "f_drapeau_zenith": [
+   "instrument=bit,note=8,powered=true",
+   "instrument=bit,note=9,powered=true",
+   "instrument=bit,note=10,powered=true",
+   "instrument=bit,note=11,powered=true"
+  ],
+  "f_enclume": [
+   "instrument=bit,note=12,powered=true",
+   "instrument=bit,note=13,powered=true",
+   "instrument=bit,note=14,powered=true",
+   "instrument=bit,note=15,powered=true"
+  ],
+  "f_chaudron": [
+   "instrument=banjo,note=0,powered=true",
+   "instrument=banjo,note=1,powered=true",
+   "instrument=banjo,note=2,powered=true",
+   "instrument=banjo,note=3,powered=true"
+  ],
+  "f_four_pain": [
+   "instrument=pling,note=12,powered=true",
+   "instrument=pling,note=13,powered=true",
+   "instrument=pling,note=14,powered=true",
+   "instrument=pling,note=15,powered=true"
+  ],
+  "f_planche_decouper": [
+   "instrument=zombie,note=0,powered=false",
+   "instrument=zombie,note=1,powered=false",
+   "instrument=zombie,note=2,powered=false",
+   "instrument=zombie,note=3,powered=false"
+  ],
+  "f_etagere_pots": [
+   "instrument=zombie,note=4,powered=false",
+   "instrument=zombie,note=5,powered=false",
+   "instrument=zombie,note=6,powered=false",
+   "instrument=zombie,note=7,powered=false"
+  ],
+  "f_jarre": [
+   "instrument=zombie,note=8,powered=false",
+   "instrument=zombie,note=9,powered=false",
+   "instrument=zombie,note=10,powered=false",
+   "instrument=zombie,note=11,powered=false"
+  ],
+  "f_arrosoir": [
+   "instrument=zombie,note=12,powered=false",
+   "instrument=zombie,note=13,powered=false",
+   "instrument=zombie,note=14,powered=false",
+   "instrument=zombie,note=15,powered=false"
+  ],
+  "f_cible_tir": [
+   "instrument=skeleton,note=0,powered=false",
+   "instrument=skeleton,note=1,powered=false",
+   "instrument=skeleton,note=2,powered=false",
+   "instrument=skeleton,note=3,powered=false"
+  ],
+  "f_bouclier_mural": [
+   "instrument=skeleton,note=4,powered=false",
+   "instrument=skeleton,note=5,powered=false",
+   "instrument=skeleton,note=6,powered=false",
+   "instrument=skeleton,note=7,powered=false"
+  ],
+  "f_trone_zenith": [
+   "instrument=skeleton,note=8,powered=false",
+   "instrument=skeleton,note=9,powered=false",
+   "instrument=skeleton,note=10,powered=false",
+   "instrument=skeleton,note=11,powered=false"
+  ],
+  "f_brouette": [
+   "instrument=skeleton,note=12,powered=false",
+   "instrument=skeleton,note=13,powered=false",
+   "instrument=skeleton,note=14,powered=false",
+   "instrument=skeleton,note=15,powered=false"
+  ],
+  "f_nichoir": [
+   "instrument=creeper,note=0,powered=false",
+   "instrument=creeper,note=1,powered=false",
+   "instrument=creeper,note=2,powered=false",
+   "instrument=creeper,note=3,powered=false"
+  ],
+  "f_banc_jardin": [
+   "instrument=creeper,note=4,powered=false",
+   "instrument=creeper,note=5,powered=false",
+   "instrument=creeper,note=6,powered=false",
+   "instrument=creeper,note=7,powered=false"
+  ],
+  "f_etabli": [
+   "instrument=creeper,note=8,powered=false",
+   "instrument=creeper,note=9,powered=false",
+   "instrument=creeper,note=10,powered=false",
+   "instrument=creeper,note=11,powered=false"
+  ],
+  "f_mannequin": [
+   "instrument=creeper,note=12,powered=false",
+   "instrument=creeper,note=13,powered=false",
+   "instrument=creeper,note=14,powered=false",
+   "instrument=creeper,note=15,powered=false"
+  ],
+  "f_pieces_1": [
+   "instrument=banjo,note=4,powered=true",
+   "instrument=banjo,note=5,powered=true",
+   "instrument=banjo,note=6,powered=true",
+   "instrument=banjo,note=7,powered=true"
+  ],
+  "f_pieces_2": [
+   "instrument=banjo,note=8,powered=true",
+   "instrument=banjo,note=9,powered=true",
+   "instrument=banjo,note=10,powered=true",
+   "instrument=banjo,note=11,powered=true"
+  ],
+  "f_pieces_3": [
+   "instrument=banjo,note=12,powered=true",
+   "instrument=banjo,note=13,powered=true",
+   "instrument=banjo,note=14,powered=true",
+   "instrument=banjo,note=15,powered=true"
+  ],
+  "f_pieces_4": [
+   "instrument=pling,note=0,powered=true",
+   "instrument=pling,note=1,powered=true",
+   "instrument=pling,note=2,powered=true",
+   "instrument=pling,note=3,powered=true"
+  ],
+  "f_pieces_5": [
+   "instrument=pling,note=4,powered=true",
+   "instrument=pling,note=5,powered=true",
+   "instrument=pling,note=6,powered=true",
+   "instrument=pling,note=7,powered=true"
+  ],
+  "f_pieces_6": [
+   "instrument=pling,note=8,powered=true",
+   "instrument=pling,note=9,powered=true",
+   "instrument=pling,note=10,powered=true",
+   "instrument=pling,note=11,powered=true"
+  ],
+  "f_moulin_automne": [
+   "instrument=dragon,note=0,powered=false",
+   "instrument=dragon,note=1,powered=false",
+   "instrument=dragon,note=2,powered=false",
+   "instrument=dragon,note=3,powered=false"
+  ],
+  "f_moulin_arrete": [
+   "instrument=dragon,note=4,powered=false",
+   "instrument=dragon,note=5,powered=false",
+   "instrument=dragon,note=6,powered=false",
+   "instrument=dragon,note=7,powered=false"
+  ],
+  "f_epouvantail_automne": [
+   "instrument=dragon,note=8,powered=false",
+   "instrument=dragon,note=9,powered=false",
+   "instrument=dragon,note=10,powered=false",
+   "instrument=dragon,note=11,powered=false"
+  ],
+  "f_chaise_automne": [
+   "instrument=dragon,note=12,powered=false",
+   "instrument=dragon,note=13,powered=false",
+   "instrument=dragon,note=14,powered=false",
+   "instrument=dragon,note=15,powered=false"
+  ],
+  "f_table_automne": [
+   "instrument=wither_skeleton,note=0,powered=false",
+   "instrument=wither_skeleton,note=1,powered=false",
+   "instrument=wither_skeleton,note=2,powered=false",
+   "instrument=wither_skeleton,note=3,powered=false"
+  ],
+  "f_lanterne_automne": [
+   "instrument=wither_skeleton,note=4,powered=false",
+   "instrument=wither_skeleton,note=5,powered=false",
+   "instrument=wither_skeleton,note=6,powered=false",
+   "instrument=wither_skeleton,note=7,powered=false"
+  ],
+  "f_lanterne_plafond": [
+   "instrument=wither_skeleton,note=8,powered=false",
+   "instrument=wither_skeleton,note=9,powered=false",
+   "instrument=wither_skeleton,note=10,powered=false",
+   "instrument=wither_skeleton,note=11,powered=false"
+  ],
+  "f_panier_automne": [
+   "instrument=wither_skeleton,note=12,powered=false",
+   "instrument=wither_skeleton,note=13,powered=false",
+   "instrument=wither_skeleton,note=14,powered=false",
+   "instrument=wither_skeleton,note=15,powered=false"
+  ],
+  "f_nichoir_automne": [
+   "instrument=piglin,note=0,powered=false",
+   "instrument=piglin,note=1,powered=false",
+   "instrument=piglin,note=2,powered=false",
+   "instrument=piglin,note=3,powered=false"
+  ],
+  "f_panneau_fleche": [
+   "instrument=piglin,note=4,powered=false",
+   "instrument=piglin,note=5,powered=false",
+   "instrument=piglin,note=6,powered=false",
+   "instrument=piglin,note=7,powered=false"
+  ],
+  "f_foin_automne": [
+   "instrument=piglin,note=8,powered=false",
+   "instrument=piglin,note=9,powered=false",
+   "instrument=piglin,note=10,powered=false",
+   "instrument=piglin,note=11,powered=false"
+  ],
+  "f_grande_guirlande": [
+   "instrument=piglin,note=12,powered=false",
+   "instrument=piglin,note=13,powered=false",
+   "instrument=piglin,note=14,powered=false",
+   "instrument=piglin,note=15,powered=false"
+  ],
+  "f_petite_guirlande": [
+   "instrument=custom_head,note=0,powered=false",
+   "instrument=custom_head,note=1,powered=false",
+   "instrument=custom_head,note=2,powered=false",
+   "instrument=custom_head,note=3,powered=false"
+  ],
+  "f_banc_bois": [
+   "instrument=custom_head,note=4,powered=false",
+   "instrument=custom_head,note=5,powered=false",
+   "instrument=custom_head,note=6,powered=false",
+   "instrument=custom_head,note=7,powered=false"
+  ],
+  "f_banc_fer": [
+   "instrument=custom_head,note=8,powered=false",
+   "instrument=custom_head,note=9,powered=false",
+   "instrument=custom_head,note=10,powered=false",
+   "instrument=custom_head,note=11,powered=false"
+  ],
+  "f_banc_fer_bois": [
+   "instrument=custom_head,note=12,powered=false",
+   "instrument=custom_head,note=13,powered=false",
+   "instrument=custom_head,note=14,powered=false",
+   "instrument=custom_head,note=15,powered=false"
+  ],
+  "f_tonneau": [
+   "instrument=trumpet,note=0,powered=false",
+   "instrument=trumpet,note=1,powered=false",
+   "instrument=trumpet,note=2,powered=false",
+   "instrument=trumpet,note=3,powered=false"
+  ],
+  "f_pile_tonneaux": [
+   "instrument=trumpet,note=4,powered=false",
+   "instrument=trumpet,note=5,powered=false",
+   "instrument=trumpet,note=6,powered=false",
+   "instrument=trumpet,note=7,powered=false"
+  ],
+  "f_caisse": [
+   "instrument=trumpet,note=8,powered=false",
+   "instrument=trumpet,note=9,powered=false",
+   "instrument=trumpet,note=10,powered=false",
+   "instrument=trumpet,note=11,powered=false"
+  ],
+  "f_pile_caisses": [
+   "instrument=trumpet,note=12,powered=false",
+   "instrument=trumpet,note=13,powered=false",
+   "instrument=trumpet,note=14,powered=false",
+   "instrument=trumpet,note=15,powered=false"
+  ],
+  "f_grande_caisse": [
+   "instrument=trumpet_exposed,note=0,powered=false",
+   "instrument=trumpet_exposed,note=1,powered=false",
+   "instrument=trumpet_exposed,note=2,powered=false",
+   "instrument=trumpet_exposed,note=3,powered=false"
+  ],
+  "f_pile_grandes_caisses": [
+   "instrument=trumpet_exposed,note=4,powered=false",
+   "instrument=trumpet_exposed,note=5,powered=false",
+   "instrument=trumpet_exposed,note=6,powered=false",
+   "instrument=trumpet_exposed,note=7,powered=false"
+  ],
+  "f_pile_melangee_1": [
+   "instrument=trumpet_exposed,note=8,powered=false",
+   "instrument=trumpet_exposed,note=9,powered=false",
+   "instrument=trumpet_exposed,note=10,powered=false",
+   "instrument=trumpet_exposed,note=11,powered=false"
+  ],
+  "f_pile_melangee_2": [
+   "instrument=trumpet_exposed,note=12,powered=false",
+   "instrument=trumpet_exposed,note=13,powered=false",
+   "instrument=trumpet_exposed,note=14,powered=false",
+   "instrument=trumpet_exposed,note=15,powered=false"
+  ],
+  "f_pile_melangee_3": [
+   "instrument=trumpet_oxidized,note=0,powered=false",
+   "instrument=trumpet_oxidized,note=1,powered=false",
+   "instrument=trumpet_oxidized,note=2,powered=false",
+   "instrument=trumpet_oxidized,note=3,powered=false"
+  ]
  }
 }

@@ -673,6 +673,38 @@ def note_state(k):
     return f"instrument={INSTRUMENTS[k // 25]},note={k % 25},powered=true"
 
 
+# Bedrock refuse un bloc dont une propriété a plus de 16 valeurs (il devient de la terre) : 16 instruments x 16 notes.
+# Ces états ne servent qu'à l'affichage Bedrock (sendBlockChange) ; les états Java ci-dessus ne bougent pas.
+# Les 11 premiers instruments (têtes, trompettes) n'existent pas sur la map : on peut aussi prendre powered=false.
+BEDROCK_INSTRUMENTS = ["zombie", "skeleton", "creeper", "dragon", "wither_skeleton", "piglin", "custom_head",
+                       "trumpet", "trumpet_exposed", "trumpet_oxidized", "trumpet_weathered",
+                       "cow_bell", "didgeridoo", "bit", "banjo", "pling"]
+
+
+def bedrock_state(k):
+    if k < 256:
+        return f"instrument={BEDROCK_INSTRUMENTS[k // 16]},note={k % 16},powered=true"
+    k -= 256
+    if k >= 11 * 16:
+        raise SystemExit("trop de meubles pour Bedrock : 108 blocs au maximum")
+    return f"instrument={BEDROCK_INSTRUMENTS[k // 16]},note={k % 16},powered=false"
+
+
+def turned_corners(e):
+    """les 8 coins d'un élément Java, rotation comprise"""
+    import itertools
+    import math
+    r = e.get("rotation") or {}
+    o, a = r.get("origin", [8, 8, 8]), math.radians(r.get("angle", 0))
+    i, k = {"x": (1, 2), "y": (2, 0), "z": (0, 1)}[r.get("axis", "y")]
+    for c in itertools.product(*zip(e["from"], e["to"])):
+        q = list(c)
+        u, v = c[i] - o[i], c[k] - o[k]
+        q[i] = o[i] + u * math.cos(a) - v * math.sin(a)
+        q[k] = o[k] + u * math.sin(a) + v * math.cos(a)
+        yield q
+
+
 def build_furniture_blocks():
     """Meubles et box en blocs de note (méthode Nexo) : Java via blockstate, Bedrock via Geyser (custom blocks).
     Direction d (0..3) = rotation y de 90*d ; le devant du modèle regarde le nord à d=0."""
@@ -715,7 +747,8 @@ def build_furniture_blocks():
                 v["y"] = 90 * d
             variants[st] = v
         fi = reg["furniture"].get(bid[2:], {}) if bid.startswith("f_") else {}
-        BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states, "light": light, "scale": fi.get("scale", 1),
+        BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states,
+                       "bedrock": [bedrock_state(ids[bid] * 4 + d) for d in range(4)], "light": light, "scale": fi.get("scale", 1),
                        "offset": fi.get("offset"), "mount": fi.get("mount", "floor")}
     # blockstate complet : tous les autres états restent le bloc de note vanilla
     full = {}
@@ -727,6 +760,7 @@ def build_furniture_blocks():
     os.makedirs(f"{PACK}/assets/minecraft/blockstates", exist_ok=True)
     wj(f"{PACK}/assets/minecraft/blockstates/note_block.json", {"variants": full})
     reg["blocks"] = {bid: b["states"] for bid, b in BLOCKS.items()}
+    reg["bedrock"] = {bid: b["bedrock"] for bid, b in BLOCKS.items()}
     wj(os.path.join(OUT, "furniture.json"), reg)
     print("blocs meubles :", len(BLOCKS), "états", 4 * len(BLOCKS))
 
@@ -752,9 +786,9 @@ def bedrock_blocks(B):
         # Bedrock : géométrie dans 30x30x30 px (x,z dans -15..15, y dans 0..30) -> on réduit si besoin
         xs, ys, zs = [], [], []
         for e in j["elements"]:
-            for p in (e["from"], e["to"]):
+            for p in turned_corners(e):   # Bedrock compte la taille après rotation
                 xs.append(p[0] - 8); ys.append(p[1]); zs.append(p[2] - 8)
-        sc = min(1.0, 14.9 / max(1e-6, max(abs(v) for v in xs + zs)), 29.9 / max(1e-6, max(ys)))
+        sc = min(1.0, 14.9 / max(1e-6, max(abs(v) for v in xs + zs)), 29.9 / max(1e-6, max(ys) - min(0.0, min(ys))))
         dy = -min(0.0, min(ys))
         dz = 0
         if b["offset"] is not None:   # meubles achetés : vraie taille, réduite seulement si Bedrock ne peut pas
@@ -799,7 +833,7 @@ def bedrock_blocks(B):
         # a de la semi-transparence, sinon "alpha_test" (plus rapide, pas de souci d'ordre d'affichage).
         rm = "blend" if semi_alpha(f"{B}/textures/zenith/blocks/{bid}.png") else "alpha_test"
         mat = {"*": {"texture": f"zenith_{bid}", "render_method": rm, "face_dimming": True, "ambient_occlusion": False}}
-        for d, st in enumerate(b["states"]):
+        for d, st in enumerate(b["bedrock"]):
             ov = {"geometry": geo, "material_instances": mat,
                   "transformation": {"rotation": [0, (360 - 90 * d) % 360, 0]}}
             if b["light"]:
