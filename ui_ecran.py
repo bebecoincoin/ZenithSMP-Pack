@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 JAR = os.path.expanduser("~/.minecraft/versions/26.3/26.3.jar")
-PLUGINS = ["ZenithSaison", "ZenithPvp", "ZenithBanque", "ZenithCasino"]
+PLUGINS = ["ZenithSaison", "ZenithPvp", "ZenithBanque", "ZenithCasino", "ZenithCapes"]
 W, H = 460, 252
 INK = (10, 12, 18)
 TEAL, GOLD, RED = (63, 224, 208), (255, 200, 61), (232, 70, 78)
@@ -888,7 +888,73 @@ def sprites_fin():
         out.append((f"pde_{n}", die(n, 18), True))
     out.append(("jeu6", tile(70, 132), True))
     out.append(("gros_120_bord", outline(120, 28), True))
+    out.append(("fond_capes", bg_capes(), False))
+    for c in CAPES:
+        t = Image.open(f"{HERE}/src/capes/{c}.png").convert("RGBA").crop((8, 8, 88, 136))
+        out.append(("cv_" + c, porteur(t), True))
+        m = Image.new("RGBA", (36, 56), (0, 0, 0, 0))
+        m.alpha_composite(t.resize((35, 56), Image.LANCZOS), (0, 0))
+        out.append(("cm_" + c, m, True))
+    out.append(("cape_case", tile(40, 80), True))
+    out.append(("cape_bord", outline(40, 80), True))
+    out.append(("cape_voile", dark(36, 56, 150, 1), True))
+    out.append(("btn_130", button(130), True))
+    out.append(("rien", Image.new("RGBA", (9, 9), (255, 255, 255, 1)), False))     # invisible, mais la souris la voit (Ecran.lines)
     return out
+
+
+# ordre figé : une nouvelle cape se met à la fin
+CAPES = ["zenith", "saison1", "flammes", "galaxie", "cerisier", "dragon", "givre", "royale", "foudre", "crane", "casino", "vague", "neon", "prestige"]
+
+
+def bg_capes():
+    """vitrine de velours : le porteur à gauche, les capes à droite"""
+    def deco(im):
+        glow(im, 76, 120, 130, (190, 120, 255), .5)
+        glow(im, 330, 250, 260, (60, 40, 150), .5)
+    img = window((46, 26, 78), (20, 14, 44), (190, 130, 255), (72, 34, 120), 4, deco)
+    inset(img, 10, 40, 134, 168, (10, 4, 24), 90, 3)
+    inset(img, 150, 40, 300, 182, (10, 4, 24), 90, 3)
+    with over(img) as d:                                  # projecteur et socle
+        d.polygon([(62, 41), (92, 41), (132, 194), (22, 194)], fill=(255, 236, 255, 16))
+        d.polygon([(68, 41), (86, 41), (114, 194), (40, 194)], fill=(255, 236, 255, 18))
+        d.ellipse([26, 184, 128, 206], fill=(0, 0, 0, 120))
+        d.ellipse([30, 180, 124, 200], fill=(96, 62, 150, 255))
+        d.ellipse([34, 181, 120, 197], fill=(136, 92, 204, 255))
+    return img
+
+
+def porteur(cape):
+    """joueur vu de dos, avec la cape : 80 x 152"""
+    z = jar()
+    sk = tex(z, "entity/player/wide/steve")
+    k = 9
+    o = Image.new("RGBA", (16 * k, 32 * k), (0, 0, 0, 0))
+
+    def part(x, y, w, h, px, py, f=1.0):
+        p = sk.crop((x, y, x + w, y + h)).resize((w * k, h * k), Image.NEAREST)
+        a = np.array(p).astype(float)
+        a[..., :3] *= f * np.linspace(1.04, .86, h * k)[:, None, None]
+        o.alpha_composite(Image.fromarray(np.clip(a, 0, 255).astype("uint8")), (px * k, py * k))
+    part(12, 20, 4, 12, 8, 20, .92)
+    part(28, 52, 4, 12, 4, 20, .96)
+    part(32, 20, 8, 12, 4, 8)
+    part(52, 20, 4, 12, 12, 8, .9)
+    part(44, 52, 4, 12, 0, 8, .96)
+    part(24, 8, 8, 8, 4, 0)
+    part(56, 8, 8, 8, 4, 0)
+    w, h = 10 * k, 16 * k
+    c = cape.resize((w, h), Image.LANCZOS)
+    a = np.array(c).astype(float)                         # plis légers
+    a[..., :3] *= (1 + .07 * np.sin(np.linspace(0, 12.5, w)))[None, :, None] * np.linspace(1, 1.08, h)[:, None, None]
+    c = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
+    sh = Image.new("RGBA", o.size, (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 130), (3 * k - 3, 8 * k + 3, 13 * k + 5, 24 * k + 8))
+    sh = sh.filter(ImageFilter.GaussianBlur(4))
+    sh.putalpha(Image.fromarray(np.minimum(np.array(sh.getchannel("A")), np.array(o.getchannel("A")))))
+    o.alpha_composite(sh)
+    o.alpha_composite(c, (3 * k, 8 * k + 2))
+    return o.resize((76, 152), Image.LANCZOS)
 
 
 # ---------------------------------------------------------------- polices
@@ -923,7 +989,8 @@ def build(pack, wj):
                 if not p.getbbox():
                     continue
                 p = pad8(p)
-                f = name if x == y == 0 else f"{name}_{x}_{y}"
+                # minuscules : une seule majuscule dans un nom de fichier et le jeu refuse TOUTE la police
+                f = (name if x == y == 0 else f"{name}_{x}_{y}").lower()
                 p.save(f"{tdir}/{f}.png")
                 ch = chr(code[0])
                 code[0] += 1

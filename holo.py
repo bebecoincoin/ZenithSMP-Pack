@@ -138,6 +138,180 @@ ICONS = {
         "..cggGggG..",
         ".cggG.GggG.",
         ".gGG...GGG."],
+    "roue": [
+        "...OyyyO...",
+        ".OykrrkgyO.",
+        ".yrrkkgggy.",
+        "OkrrkykkkkO",
+        "ykkkyYykkry",
+        "yrrkkykkrry",
+        "OkkkkkkrrkO",
+        ".yggkrrkky.",
+        ".OygkrrkyO.",
+        "...OyyyO..."],
+    "cartes": [
+        "..wwwwww...",
+        "..wrwwww.ww",
+        "..wwwwww.we",
+        "..wwrwww.we",
+        "..wrrrww.we",
+        "..wrrrww.we",
+        "..wwrwww.we",
+        "..wwwwrw.we",
+        "..wwwwww.ee",
+        "....eeeeee."],
+    "jeton": [
+        "...rwwwr...",
+        "..rrwwwrr..",
+        ".rrReeeRrr.",
+        "wwRrrrrrRww",
+        "wwerywyrewR",
+        "wweryyyrewR",
+        "wwRrrrrrRwR",
+        ".rrReeeRrR.",
+        "..rrwwwrR..",
+        "...rwwwR..."],
+    "de": [
+        ".rrrrrrrrr.",
+        "rrrrrrrrrrR",
+        "rrwwrrrwwrR",
+        "rrwwrrrwwrR",
+        "rrrrrwrrrrR",
+        "rrrrwwwrrrR",
+        "rrwwrwrwwrR",
+        "rrwwrrrwwrR",
+        "rrrrrrrrrrR",
+        ".RRRRRRRRR."],
+    "machine": [
+        ".yyyyyyyyy..",
+        "yrrrrrrrrry.",
+        "yrYrYrYrrry.",
+        "yyyyyyyyyyyr",
+        "ywwywwywwyeR",
+        "ywrywrywrye.",
+        "ywwywwywwye.",
+        "yyyyyyyyyyy.",
+        "yrrrkkkrrry.",
+        "yyyyyyyyyyy."],
+    "boussole": [
+        "...eeeee...",
+        "..ewwwwwe..",
+        ".ewwwwwrwe.",
+        "ewwwwwrrwwe",
+        "ewwwwRrwwws",
+        "ewwwkRwwwws",
+        "ewwkkwwwwws",
+        ".ewkwwwwws.",
+        "..ewwwwws..",
+        "...sssss..."],
+    "sac": [
+        "....NnN....",
+        "...n...n...",
+        "..nn...nn..",
+        ".tttttttttn",
+        ".tTTTTTTTTn",
+        ".tTTyyyTTTn",
+        ".tTTyyyTTTn",
+        ".tTTTTTTTTn",
+        ".tTTTTTTTTn",
+        ".nnnnnnnnnn"],
+    "bulle": [
+        ".BBBBBBBBB.",
+        "BbbbbbbbbbB",
+        "BbbbbbbbbbB",
+        "BbwwbbbwwbB",
+        "BbwwbbbwwbB",
+        "BbbbbbbbbbB",
+        "BbbwwwwwbbB",
+        ".BBBbbbBBB.",
+        "...BbbB....",
+        "...BBB....."],
+    "question": [
+        "...yyyyy...",
+        "..yyYYyyo..",
+        "..yyo.oyyo.",
+        "..ooo..yyo.",
+        ".....oyyo..",
+        "....oyyo...",
+        "....oyyo...",
+        "....oooo...",
+        "....oyyo...",
+        "....oyyo..."],
+    "parchemin": [
+        ".lllllllll.",
+        "ltllllllltl",
+        "lttllllllll",
+        "..lnnnnnl..",
+        "..lllllll..",
+        "..lnnnnnl..",
+        "..lllllll..",
+        "..lnnnnlll.",
+        ".lllllllttl",
+        ".llllllllll"],
+    "gemme": [
+        "..ppppppp..",
+        ".pwwppmmMm.",
+        "pwwppppmmMM",
+        "wwwppppmmMM",
+        ".pppwppmMM.",
+        "..ppwpmMM..",
+        "...pwpMM...",
+        "....pmM....",
+        ".....M....."],
+    "coffre": [
+        "..nnnnnnn..",
+        ".nttttttTn.",
+        "ntttttttTTn",
+        "ntttttttTTn",
+        "yyyyyyyyyyy",
+        "nTTTyOyTTTn",
+        "ntttyyytTTn",
+        "ntttttttTTn",
+        "ntttttttTTn",
+        "nnnnnnnnnnn"],
+    "verre": [
+        "ccccccccccc",
+        ".c.......b.",
+        ".cggggggbb.",
+        "..cgggrgb..",
+        "...cgrRb...",
+        "....cbb....",
+        ".....c.....",
+        ".....b.....",
+        ".....b.....",
+        "...ccbbb..."],
+    "lingots": [
+        "....YYYy...",
+        "...YyyyyO..",
+        "...yyyyoO..",
+        "..OOOOOOOO.",
+        ".YYYy.YYYy.",
+        "YyyyyOyyyyO",
+        "yyyyoOyyyoO",
+        "yyyooOyyooO",
+        "OOOOOOOOOOO"],
+    "cape": [
+        "..yy...yy..",
+        "..mmyyymm..",
+        "..mmmmmmM..",
+        ".mmpmmmmMM.",
+        ".mmpmmwmMM.",
+        ".mpmmwwwMM.",
+        "mmpmmmwmmMM",
+        "mmpmmmmmmMM",
+        "mpmmmmmmMMM",
+        ".MMMMMMMMM."],
+    "trophee": [
+        "..yyyyyyy..",
+        "yyyYyyyooyy",
+        "y.yYyyyoo.y",
+        "y.yYyyyoo.y",
+        ".yyYyyyooy.",
+        "...yyyoo...",
+        "....yoo....",
+        ".....o.....",
+        "....yoo....",
+        "..nnnnnnn.."],
 }
 MEDAL = [           # r R = ruban, 1 2 3 = métal clair, moyen, foncé
     "rr...rr",
@@ -173,6 +347,26 @@ TITLES = {
     "topheure": ("Top Temps de jeu", "montre", (134, 246, 255), (46, 182, 240), (8, 62, 112), (4, 28, 56)),
     "topmort": ("Top Morts", "crane", (255, 255, 255), (178, 184, 200), (58, 62, 76), (26, 28, 36)),
     "topjump": ("Top Jump", "fleches", (150, 255, 146), (48, 196, 104), (8, 78, 44), (4, 38, 20)),
+    # au-dessus des PNJ (ZenithNPC)
+    "pnj_casino": ("Casino", "jeton", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
+    "pnj_roulette": ("Roulette", "roue", (255, 126, 104), (232, 48, 48), (98, 12, 18), (48, 4, 8)),
+    "pnj_blackjack": ("Blackjack", "cartes", (150, 255, 146), (48, 196, 104), (8, 78, 44), (4, 38, 20)),
+    "pnj_poker": ("Poker", "jeton", (140, 255, 240), (40, 196, 184), (6, 82, 84), (2, 40, 44)),
+    "pnj_des": ("Dés", "de", (255, 206, 62), (255, 122, 24), (116, 36, 6), (58, 16, 2)),
+    "pnj_machine": ("Machine à sous", "machine", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
+    "pnj_piece": ("Pile ou face", "piece", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
+    "pnj_barman": ("Barman", "verre", (134, 246, 255), (46, 182, 240), (8, 62, 112), (4, 28, 56)),
+    "pnj_rtp": ("RTP", "boussole", (150, 255, 146), (48, 196, 104), (8, 78, 44), (4, 38, 20)),
+    "pnj_shop": ("Shop", "sac", (255, 206, 62), (255, 122, 24), (116, 36, 6), (58, 16, 2)),
+    "pnj_discord": ("Discord", "bulle", (172, 182, 255), (96, 110, 246), (26, 30, 110), (12, 14, 56)),
+    "pnj_tuto": ("Tuto", "question", (134, 246, 255), (46, 182, 240), (8, 62, 112), (4, 28, 56)),
+    "pnj_regles": ("Règles", "parchemin", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
+    "pnj_boutique": ("Boutique", "gemme", (250, 138, 255), (186, 62, 244), (70, 14, 116), (34, 4, 60)),
+    "pnj_crates": ("Crates", "coffre", (255, 206, 62), (255, 122, 24), (116, 36, 6), (58, 16, 2)),
+    "pnj_banque": ("Banque", "lingots", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
+    "pnj_capes": ("Capes", "cape", (250, 138, 255), (186, 62, 244), (70, 14, 116), (34, 4, 60)),
+    "pnj_primes": ("Primes", "epee", (255, 126, 104), (232, 48, 48), (98, 12, 18), (48, 4, 8)),
+    "pnj_passe": ("Passe", "etoile", (250, 138, 255), (186, 62, 244), (70, 14, 116), (34, 4, 60)),
 }
 # grosses lettres : traits de 2 px, 9 lignes (7 de capitale, 2 pour les accents au-dessus ou la jambe en dessous)
 BIG = {
@@ -207,8 +401,16 @@ BIG = {
     "u": ["......", "......", "##..##", "##..##", "##..##", "##..##", ".#####"],
     "w": ["........", "........", "##.##.##", "##.##.##", "##.##.##", "########", ".##..##."],
     "x": ["......", "......", "##..##", ".####.", "..##..", ".####.", "##..##"],
+    "C": [".####.", "##..##", "##....", "##....", "##....", "##..##", ".####."],
+    "D": ["#####.", "##..##", "##..##", "##..##", "##..##", "##..##", "#####."],
+    "P": ["#####.", "##..##", "##..##", "#####.", "##....", "##....", "##...."],
+    "b": ["##....", "##....", "#####.", "##..##", "##..##", "##..##", "#####."],
+    "c": [".....", ".....", ".####", "##...", "##...", "##...", ".####"],
+    "k": ["##....", "##....", "##..##", "##.##.", "####..", "##.##.", "##..##"],
+    "f": ["..###", ".##..", "#####", ".##..", ".##..", ".##..", ".##.."],
 }
-ACCENTS = {"É": ("E", ["...##.", "..##.."], -3), "ê": ("e", ["..##..", ".#..#."], -1)}
+ACCENTS = {"É": ("E", ["...##.", "..##.."], -3), "ê": ("e", ["..##..", ".#..#."], -1),
+           "é": ("e", ["...##.", "..##.."], -1), "è": ("e", [".##...", "..##.."], -1), "à": ("a", [".##...", "..##.."], -1)}
 # petites capitales fines
 SMALL = {
     "A": ".###.#...########...##...#", "B": "####.#...#####.#...#####.", "C": ".#####....#....#.....####",
@@ -293,7 +495,7 @@ def title(key):
 
 def glyphs():
     """nom -> (image, ascent)"""
-    out = {k: (title(k), 13) for k in TITLES}      # dépasse au-dessus de sa ligne : ne touche pas celle du dessous
+    out = {k: (title(k), 13) for k in TITLES if not k.startswith("pnj_")}      # dépasse au-dessus de sa ligne : ne touche pas celle du dessous
     grey, gold = (236, 240, 248), (255, 196, 40)
     for n, l, r in (("souris_droite", grey, gold), ("souris_gauche", gold, grey)):
         out[n] = (outline(bitmap(MOUSE, {"g": l, "D": r, "w": PAL["e"], "e": PAL["s"]}), (58, 64, 80, 255)), 8)
@@ -305,6 +507,7 @@ def glyphs():
         line.putpixel((x, 0), (236, 240, 248, a))
         line.putpixel((x + 1, 1), (40, 44, 56, a))
     out["trait"] = (line, 5)
+    out.update({k: (title(k), 13) for k in TITLES if k.startswith("pnj_")})      # à la fin : les anciens caractères ne bougent pas
     return out
 
 
@@ -354,7 +557,7 @@ def build(pack, wj):
         {"type": "space", "advances": {" ": 4}},
         {"type": "bitmap", "file": "zenith:holo/petit.png", "height": 8, "ascent": 7, "chars": rows},
         {"type": "reference", "id": "minecraft:default"}]})
-    for d in (f"{HERE}/out", f"{HERE}/../ZenithCrates/src/main/resources", f"{HERE}/../ZenithCore/src/main/resources"):
+    for d in (f"{HERE}/out", f"{HERE}/../ZenithCrates/src/main/resources", f"{HERE}/../ZenithCore/src/main/resources", f"{HERE}/../ZenithNPC/src/main/resources"):
         with open(f"{d}/holo.json", "w", encoding="utf-8") as f:
             json.dump(meta, f, ensure_ascii=True)
     return meta

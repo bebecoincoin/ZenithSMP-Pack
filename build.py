@@ -10,6 +10,7 @@ import colorsys
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -543,6 +544,15 @@ def zip_pack():
     zp = os.path.join(OUT, "ZenithPack.zip")
     if os.path.exists(zp):
         os.remove(zp)
+    # le jeu refuse un fichier (ou toute une police) dont un nom sort de [a-z0-9/._-]
+    mauvais = [os.path.relpath(os.path.join(r, f), PACK) for r, _, fs in os.walk(f"{PACK}/assets") for f in fs
+               if not re.fullmatch(r"[a-z0-9/._-]+", os.path.relpath(os.path.join(r, f), PACK))]
+    for r, _, fs in os.walk(f"{PACK}/assets"):
+        for f in fs:
+            if "/font" in r and f.endswith(".json"):
+                mauvais += [p["file"] for p in json.load(open(os.path.join(r, f))).get("providers", []) if not re.fullmatch(r"[a-z0-9/._:-]+", p.get("file", "a"))]
+    if mauvais:
+        raise SystemExit(f"noms refusés par le jeu : {sorted(set(mauvais))[:10]}")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for root, _, files in os.walk(PACK):
             for fn in sorted(files):

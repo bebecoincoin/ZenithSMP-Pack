@@ -21,6 +21,10 @@ ui_extras.build_capes(build.PACK, build.wj)
 ui_ecran.build(build.PACK, build.wj)
 import croupiers  # noqa: E402
 croupiers.build(build.PACK)
+import capes  # noqa: E402
+capes.build(build.PACK)
+import holo  # noqa: E402
+holo.build(build.PACK, build.wj)      # textes flottants des box, des tops et des PNJ
 import ui_stone  # noqa: E402
 ui_stone.build(build.PACK, build.wj)
 build.build_fonts()     # badges de grade (style Custom Ranks)

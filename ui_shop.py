@@ -450,15 +450,9 @@ def _ui_sprites():
     d.polygon([(5, 5), (10, 5), (8, 8), (7, 8)], fill=(245, 181, 58))
     d.polygon([(7, 8), (8, 8), (10, 10), (5, 10)], fill=(245, 181, 58))
     out["ready_off"] = img
-    img, d = new()
-    d.ellipse([2, 2, 13, 13], fill=(245, 196, 58), outline=(150, 100, 20))
-    d.ellipse([4, 4, 11, 11], outline=(255, 230, 140))
-    d.line([(7, 5), (7, 10)], fill=(150, 100, 20))
-    out["coin"] = img
-    img, d = new()
-    d.polygon([(8, 1), (13, 5), (8, 15), (3, 5)], fill=(155, 92, 255), outline=(70, 30, 140))
-    d.polygon([(8, 1), (10, 5), (8, 15)], fill=(200, 160, 255))
-    out["pb"] = img
+    import logos
+    out["coin"] = logos.coin(64)
+    out["pb"] = logos.gem(64)
     return out
 
 
