@@ -69,7 +69,7 @@ def motd():
     l1 = fade(" " * 14, [night, light], "§l§m") + "§r  " + fade(name, [light, teal], "§l") + " " + fade("SMP", [(255, 150, 140), red], "§l") + "§r  " + fade(" " * 14, [red, (70, 24, 34)], "§l§m")
     parts = [((154, 240, 230), "Survie"), ((255, 206, 90), "Boss samedi 17h"), ((240, 140, 250), "Box"), ((130, 230, 130), "Java + Bedrock")]
     l2 = " §8| ".join(hexa(c) + t for c, t in parts)
-    return center(l1, w) + "§r\n" + center(l2, _text_w(" | ".join(t for _, t in parts)))
+    return "§r" + center(l1, w) + "§r\n" + center(l2, _text_w(" | ".join(t for _, t in parts)))
 
 
 def escaped():
