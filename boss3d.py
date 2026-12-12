@@ -30,8 +30,30 @@ MAIN = "moldar"
 FX = ("hands_main", "soul_ring", "edge_vfx_main", "cut_vfx_main", "sword_death")
 HIDDEN = {"rest": 1e9, "idle": 1e9, "walk": 1e9, "aura": 1e9, "attack": 15, "spin_combo": 2, "swing_combo": 10, "spirit_attack": 10,
           "spirit_prison": 10, "spirit_shoot": 5, "spirit_summon": 5, "leg_attack": 1e9, "spawn": 1, "death": 2}
-STEP = P.STEP
+SLOW = ("rest", "idle", "walk", "aura")     # 10 images par seconde ; les autres (attaques) : 20
+LEGS = 1.6                                  # marche : foulée agrandie (celle d'origine est minuscule pour un boss qui avance)
 TINY = 0.001        # jamais 0 : une matrice nulle ne se décompose pas
+
+
+def step(name):
+    return 0.1 if name in SLOW else 0.05
+
+
+def source(pid):
+    """modèle, avec les jambes de la marche qui vont plus loin"""
+    j = json.load(open(f"{SRC}/{pid}.bbmodel"))
+    for an in j.get("animations", []):
+        if an["name"] != "walk":
+            continue
+        for am in an["animators"].values():
+            if am.get("name") not in ("left_leg", "right_leg"):
+                continue
+            ks = [k for k in am["keyframes"] if k["channel"] == "rotation"]
+            xs = [float(k["data_points"][0]["x"]) for k in ks]
+            mid = (min(xs) + max(xs)) / 2
+            for k, x in zip(ks, xs):
+                k["data_points"][0]["x"] = mid + (x - mid) * LEGS
+    return j
 
 
 def textures(j, pid, tdir):
@@ -61,7 +83,7 @@ def under(bones, names):
 
 
 def convert(pid, pack, wj):
-    j = json.load(open(f"{SRC}/{pid}.bbmodel"))
+    j = source(pid)
     a = f"{pack}/assets/zenith"
     tdir = f"{a}/textures/item/boss"
     os.makedirs(tdir, exist_ok=True)
@@ -104,8 +126,9 @@ def convert(pid, pack, wj):
     dmg = next((i for i, b in enumerate(bones) if b["name"] == "damage"), None)
     for an in j.get("animations", []):
         ch = P._channels(an, bones)
-        n = max(1, round(float(an["length"]) / STEP))
-        anims[an["name"]] = [frame(P._pose(bones, ch, i * STEP), an["name"], i * 2) for i in range(n)]
+        st = step(an["name"])
+        n = max(1, round(float(an["length"]) / st))
+        anims[an["name"]] = [frame(P._pose(bones, ch, i * st), an["name"], i * st * 20) for i in range(n)]
         for am in an["animators"].values():
             for kf in am.get("keyframes", []):
                 if kf["channel"] == "timeline" and dmg is not None:
@@ -118,7 +141,7 @@ def convert(pid, pack, wj):
 def bedrock(pid, B):
     """entité Bedrock zenith:pet_boss_<id> ; le boss a un contrôleur piloté par la propriété zenith:anim"""
     import bedrock_pets as BP
-    j = json.load(open(f"{SRC}/{pid}.bbmodel"))
+    j = source(pid)
     for t in j["textures"]:             # effets animés : une seule image (Bedrock n'anime pas ces textures)
         w, h = t["width"], t["height"]
         if h > w and h % w == 0:
@@ -161,6 +184,8 @@ def bedrock(pid, B):
                 cur = before[-1] if before else next(iter(old.values()))
                 cur = cur["post"] if isinstance(cur, dict) else cur
                 ch["scale"] = {"0.0": [0, 0, 0], f"{t - .01:.4f}": [0, 0, 0], f"{t:.4f}": cur, **later}
+        if pid == MAIN and k.endswith(".walk"):
+            an["anim_time_update"] = "query.anim_time + query.delta_time * 1.9"
         if pid != MAIN:
             an["loop"] = "hold_on_last_frame" if pid == "moldar_dust_vfx" else True
     BP.pets3d_json(ap, A)
@@ -202,7 +227,7 @@ def java(pack, wj):
         for n, fr in r["anims"].items():
             arr = np.array(fr, dtype=">f4")
             assert np.isfinite(arr).all(), (pid, n)
-            h["anims"][n] = [off, len(fr)]
+            h["anims"][n] = [off, len(fr), round(step(n) * 20)]
             blob.append(arr.tobytes())
             off += arr.size
         print(pid, r["parts"], "os", {k: len(v) for k, v in r["anims"].items()}, r["hits"])
