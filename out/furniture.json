@@ -1416,6 +1416,578 @@
    "mount": "floor",
    "model": "zenith:f_pile_melangee_3",
    "height": 1.0
+  },
+  "casino_machine": {
+   "name": "Machine à sous",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 0.875,
+   "offset": [
+    0,
+    13,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_machine",
+   "height": 1.0
+  },
+  "casino_machine_777": {
+   "name": "Machine à sous 777",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 0.875,
+   "offset": [
+    0,
+    13,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_machine_777",
+   "height": 1.0
+  },
+  "casino_blackjack": {
+   "name": "Table de blackjack",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    1
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_blackjack",
+   "height": 1.0
+  },
+  "casino_roulette": {
+   "name": "Table de roulette",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_roulette",
+   "height": 1.0
+  },
+  "casino_poker": {
+   "name": "Table de poker",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_poker",
+   "height": 1.0
+  },
+  "casino_des": {
+   "name": "Table de dés",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_des",
+   "height": 1.0
+  },
+  "casino_billard": {
+   "name": "Billard",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_billard",
+   "height": 1.0
+  },
+  "casino_queues": {
+   "name": "Queues de billard",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_queues",
+   "height": 1.0
+  },
+  "casino_enseigne": {
+   "name": "Enseigne Casino",
+   "category": "casino",
+   "solid": true,
+   "light": 10,
+   "seat": 0,
+   "scale": 0.74,
+   "offset": [
+    0,
+    10,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "light_at": [
+    0,
+    1,
+    -1
+   ],
+   "model": "zenith:f_casino_enseigne",
+   "height": 1.0
+  },
+  "casino_tabouret_rouge": {
+   "name": "Tabouret de bar rouge",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     12,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_tabouret_rouge",
+   "height": 1.0
+  },
+  "casino_tabouret_bois": {
+   "name": "Tabouret de bar en bois",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     12,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_tabouret_bois",
+   "height": 1.0
+  },
+  "casino_tabouret": {
+   "name": "Tabouret",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     16,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_tabouret",
+   "height": 1.0
+  },
+  "casino_canape": {
+   "name": "Canapé rouge",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "seats": [
+    [
+     -16,
+     9,
+     0
+    ],
+    [
+     0,
+     9,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_canape",
+   "height": 1.0
+  },
+  "casino_fauteuil": {
+   "name": "Fauteuil rouge",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     8,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_fauteuil",
+   "height": 1.0
+  },
+  "casino_pouf": {
+   "name": "Pouf rouge",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     10,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_casino_pouf",
+   "height": 1.0
+  },
+  "casino_table_basse": {
+   "name": "Table basse",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_table_basse",
+   "height": 1.0
+  },
+  "casino_distributeur": {
+   "name": "Distributeur",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 0.875,
+   "offset": [
+    0,
+    13,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_distributeur",
+   "height": 1.0
+  },
+  "casino_cordon": {
+   "name": "Cordon rouge",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_cordon",
+   "height": 1.0
+  },
+  "casino_buisson": {
+   "name": "Bac à buisson",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_buisson",
+   "height": 1.0
+  },
+  "casino_arbre": {
+   "name": "Arbre en pot",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 0.875,
+   "offset": [
+    0,
+    -1,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_arbre",
+   "height": 1.0
+  },
+  "casino_jetons": {
+   "name": "Piles de jetons",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_jetons",
+   "height": 1.0
+  },
+  "casino_cartes": {
+   "name": "Cartes et jetons",
+   "category": "casino",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 0.85,
+   "offset": [
+    6,
+    0,
+    -7
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_casino_cartes",
+   "height": 1.0
   }
  },
  "blocks": {
@@ -2063,426 +2635,6 @@
    "instrument=zombie,note=2,powered=true",
    "instrument=zombie,note=3,powered=true"
   ],
-  "f_bouteille_vin": [
-   "instrument=skeleton,note=8,powered=true",
-   "instrument=skeleton,note=9,powered=true",
-   "instrument=skeleton,note=10,powered=true",
-   "instrument=skeleton,note=11,powered=true"
-  ],
-  "f_bouteille_biere": [
-   "instrument=skeleton,note=12,powered=true",
-   "instrument=skeleton,note=13,powered=true",
-   "instrument=skeleton,note=14,powered=true",
-   "instrument=skeleton,note=15,powered=true"
-  ],
-  "f_bouteille_rhum": [
-   "instrument=creeper,note=0,powered=true",
-   "instrument=creeper,note=1,powered=true",
-   "instrument=creeper,note=2,powered=true",
-   "instrument=creeper,note=3,powered=true"
-  ],
-  "f_trio_bouteilles": [
-   "instrument=creeper,note=4,powered=true",
-   "instrument=creeper,note=5,powered=true",
-   "instrument=creeper,note=6,powered=true",
-   "instrument=creeper,note=7,powered=true"
-  ],
-  "f_potion_bleue": [
-   "instrument=creeper,note=8,powered=true",
-   "instrument=creeper,note=9,powered=true",
-   "instrument=creeper,note=10,powered=true",
-   "instrument=creeper,note=11,powered=true"
-  ],
-  "f_potion_rose": [
-   "instrument=creeper,note=12,powered=true",
-   "instrument=creeper,note=13,powered=true",
-   "instrument=creeper,note=14,powered=true",
-   "instrument=creeper,note=15,powered=true"
-  ],
-  "f_chope_biere": [
-   "instrument=dragon,note=0,powered=true",
-   "instrument=dragon,note=1,powered=true",
-   "instrument=dragon,note=2,powered=true",
-   "instrument=dragon,note=3,powered=true"
-  ],
-  "f_verre_vin": [
-   "instrument=dragon,note=4,powered=true",
-   "instrument=dragon,note=5,powered=true",
-   "instrument=dragon,note=6,powered=true",
-   "instrument=dragon,note=7,powered=true"
-  ],
-  "f_tonneau_biere": [
-   "instrument=dragon,note=8,powered=true",
-   "instrument=dragon,note=9,powered=true",
-   "instrument=dragon,note=10,powered=true",
-   "instrument=dragon,note=11,powered=true"
-  ],
-  "f_tonnelet": [
-   "instrument=dragon,note=12,powered=true",
-   "instrument=dragon,note=13,powered=true",
-   "instrument=dragon,note=14,powered=true",
-   "instrument=dragon,note=15,powered=true"
-  ],
-  "f_caisse_bouteilles": [
-   "instrument=wither_skeleton,note=0,powered=true",
-   "instrument=wither_skeleton,note=1,powered=true",
-   "instrument=wither_skeleton,note=2,powered=true",
-   "instrument=wither_skeleton,note=3,powered=true"
-  ],
-  "f_pile_livres": [
-   "instrument=wither_skeleton,note=4,powered=true",
-   "instrument=wither_skeleton,note=5,powered=true",
-   "instrument=wither_skeleton,note=6,powered=true",
-   "instrument=wither_skeleton,note=7,powered=true"
-  ],
-  "f_livre_ouvert": [
-   "instrument=wither_skeleton,note=8,powered=true",
-   "instrument=wither_skeleton,note=9,powered=true",
-   "instrument=wither_skeleton,note=10,powered=true",
-   "instrument=wither_skeleton,note=11,powered=true"
-  ],
-  "f_etagere_livres": [
-   "instrument=wither_skeleton,note=12,powered=true",
-   "instrument=wither_skeleton,note=13,powered=true",
-   "instrument=wither_skeleton,note=14,powered=true",
-   "instrument=wither_skeleton,note=15,powered=true"
-  ],
-  "f_parchemins": [
-   "instrument=piglin,note=0,powered=true",
-   "instrument=piglin,note=1,powered=true",
-   "instrument=piglin,note=2,powered=true",
-   "instrument=piglin,note=3,powered=true"
-  ],
-  "f_lanterne_zenith": [
-   "instrument=piglin,note=4,powered=true",
-   "instrument=piglin,note=5,powered=true",
-   "instrument=piglin,note=6,powered=true",
-   "instrument=piglin,note=7,powered=true"
-  ],
-  "f_lanterne_chaude": [
-   "instrument=piglin,note=8,powered=true",
-   "instrument=piglin,note=9,powered=true",
-   "instrument=piglin,note=10,powered=true",
-   "instrument=piglin,note=11,powered=true"
-  ],
-  "f_lanterne_suspendue": [
-   "instrument=piglin,note=12,powered=true",
-   "instrument=piglin,note=13,powered=true",
-   "instrument=piglin,note=14,powered=true",
-   "instrument=piglin,note=15,powered=true"
-  ],
-  "f_lanterne_papier": [
-   "instrument=custom_head,note=0,powered=true",
-   "instrument=custom_head,note=1,powered=true",
-   "instrument=custom_head,note=2,powered=true",
-   "instrument=custom_head,note=3,powered=true"
-  ],
-  "f_lampadaire": [
-   "instrument=custom_head,note=4,powered=true",
-   "instrument=custom_head,note=5,powered=true",
-   "instrument=custom_head,note=6,powered=true",
-   "instrument=custom_head,note=7,powered=true"
-  ],
-  "f_bougies": [
-   "instrument=custom_head,note=8,powered=true",
-   "instrument=custom_head,note=9,powered=true",
-   "instrument=custom_head,note=10,powered=true",
-   "instrument=custom_head,note=11,powered=true"
-  ],
-  "f_chandelier": [
-   "instrument=custom_head,note=12,powered=true",
-   "instrument=custom_head,note=13,powered=true",
-   "instrument=custom_head,note=14,powered=true",
-   "instrument=custom_head,note=15,powered=true"
-  ],
-  "f_crane_bougie": [
-   "instrument=trumpet,note=0,powered=true",
-   "instrument=trumpet,note=1,powered=true",
-   "instrument=trumpet,note=2,powered=true",
-   "instrument=trumpet,note=3,powered=true"
-  ],
-  "f_feu_camp": [
-   "instrument=trumpet,note=4,powered=true",
-   "instrument=trumpet,note=5,powered=true",
-   "instrument=trumpet,note=6,powered=true",
-   "instrument=trumpet,note=7,powered=true"
-  ],
-  "f_comptoir": [
-   "instrument=trumpet,note=8,powered=true",
-   "instrument=trumpet,note=9,powered=true",
-   "instrument=trumpet,note=10,powered=true",
-   "instrument=trumpet,note=11,powered=true"
-  ],
-  "f_tabouret": [
-   "instrument=trumpet,note=12,powered=true",
-   "instrument=trumpet,note=13,powered=true",
-   "instrument=trumpet,note=14,powered=true",
-   "instrument=trumpet,note=15,powered=true"
-  ],
-  "f_table_taverne": [
-   "instrument=trumpet_exposed,note=0,powered=true",
-   "instrument=trumpet_exposed,note=1,powered=true",
-   "instrument=trumpet_exposed,note=2,powered=true",
-   "instrument=trumpet_exposed,note=3,powered=true"
-  ],
-  "f_chaise": [
-   "instrument=trumpet_exposed,note=4,powered=true",
-   "instrument=trumpet_exposed,note=5,powered=true",
-   "instrument=trumpet_exposed,note=6,powered=true",
-   "instrument=trumpet_exposed,note=7,powered=true"
-  ],
-  "f_banc": [
-   "instrument=trumpet_exposed,note=8,powered=true",
-   "instrument=trumpet_exposed,note=9,powered=true",
-   "instrument=trumpet_exposed,note=10,powered=true",
-   "instrument=trumpet_exposed,note=11,powered=true"
-  ],
-  "f_tonneau_debout": [
-   "instrument=trumpet_exposed,note=12,powered=true",
-   "instrument=trumpet_exposed,note=13,powered=true",
-   "instrument=trumpet_exposed,note=14,powered=true",
-   "instrument=trumpet_exposed,note=15,powered=true"
-  ],
-  "f_horloge": [
-   "instrument=trumpet_oxidized,note=0,powered=true",
-   "instrument=trumpet_oxidized,note=1,powered=true",
-   "instrument=trumpet_oxidized,note=2,powered=true",
-   "instrument=trumpet_oxidized,note=3,powered=true"
-  ],
-  "f_tapis": [
-   "instrument=trumpet_oxidized,note=4,powered=true",
-   "instrument=trumpet_oxidized,note=5,powered=true",
-   "instrument=trumpet_oxidized,note=6,powered=true",
-   "instrument=trumpet_oxidized,note=7,powered=true"
-  ],
-  "f_tableau_noir": [
-   "instrument=trumpet_oxidized,note=8,powered=true",
-   "instrument=trumpet_oxidized,note=9,powered=true",
-   "instrument=trumpet_oxidized,note=10,powered=true",
-   "instrument=trumpet_oxidized,note=11,powered=true"
-  ],
-  "f_botte_foin": [
-   "instrument=trumpet_oxidized,note=12,powered=true",
-   "instrument=trumpet_oxidized,note=13,powered=true",
-   "instrument=trumpet_oxidized,note=14,powered=true",
-   "instrument=trumpet_oxidized,note=15,powered=true"
-  ],
-  "f_tas_foin": [
-   "instrument=trumpet_weathered,note=0,powered=true",
-   "instrument=trumpet_weathered,note=1,powered=true",
-   "instrument=trumpet_weathered,note=2,powered=true",
-   "instrument=trumpet_weathered,note=3,powered=true"
-  ],
-  "f_fourche": [
-   "instrument=trumpet_weathered,note=4,powered=true",
-   "instrument=trumpet_weathered,note=5,powered=true",
-   "instrument=trumpet_weathered,note=6,powered=true",
-   "instrument=trumpet_weathered,note=7,powered=true"
-  ],
-  "f_sac_ble": [
-   "instrument=trumpet_weathered,note=8,powered=true",
-   "instrument=trumpet_weathered,note=9,powered=true",
-   "instrument=trumpet_weathered,note=10,powered=true",
-   "instrument=trumpet_weathered,note=11,powered=true"
-  ],
-  "f_panier_pommes": [
-   "instrument=trumpet_weathered,note=12,powered=true",
-   "instrument=trumpet_weathered,note=13,powered=true",
-   "instrument=trumpet_weathered,note=14,powered=true",
-   "instrument=trumpet_weathered,note=15,powered=true"
-  ],
-  "f_seau_lait": [
-   "instrument=cow_bell,note=0,powered=true",
-   "instrument=cow_bell,note=1,powered=true",
-   "instrument=cow_bell,note=2,powered=true",
-   "instrument=cow_bell,note=3,powered=true"
-  ],
-  "f_meule_fromage": [
-   "instrument=cow_bell,note=4,powered=true",
-   "instrument=cow_bell,note=5,powered=true",
-   "instrument=cow_bell,note=6,powered=true",
-   "instrument=cow_bell,note=7,powered=true"
-  ],
-  "f_panier_pain": [
-   "instrument=cow_bell,note=8,powered=true",
-   "instrument=cow_bell,note=9,powered=true",
-   "instrument=cow_bell,note=10,powered=true",
-   "instrument=cow_bell,note=11,powered=true"
-  ],
-  "f_jambon": [
-   "instrument=cow_bell,note=12,powered=true",
-   "instrument=cow_bell,note=13,powered=true",
-   "instrument=cow_bell,note=14,powered=true",
-   "instrument=cow_bell,note=15,powered=true"
-  ],
-  "f_pot_plante": [
-   "instrument=didgeridoo,note=0,powered=true",
-   "instrument=didgeridoo,note=1,powered=true",
-   "instrument=didgeridoo,note=2,powered=true",
-   "instrument=didgeridoo,note=3,powered=true"
-  ],
-  "f_pot_fleurs": [
-   "instrument=didgeridoo,note=4,powered=true",
-   "instrument=didgeridoo,note=5,powered=true",
-   "instrument=didgeridoo,note=6,powered=true",
-   "instrument=didgeridoo,note=7,powered=true"
-  ],
-  "f_caisse_bois": [
-   "instrument=didgeridoo,note=8,powered=true",
-   "instrument=didgeridoo,note=9,powered=true",
-   "instrument=didgeridoo,note=10,powered=true",
-   "instrument=didgeridoo,note=11,powered=true"
-  ],
-  "f_sac_pieces": [
-   "instrument=didgeridoo,note=12,powered=true",
-   "instrument=didgeridoo,note=13,powered=true",
-   "instrument=didgeridoo,note=14,powered=true",
-   "instrument=didgeridoo,note=15,powered=true"
-  ],
-  "f_coffre_tresor": [
-   "instrument=bit,note=0,powered=true",
-   "instrument=bit,note=1,powered=true",
-   "instrument=bit,note=2,powered=true",
-   "instrument=bit,note=3,powered=true"
-  ],
-  "f_ratelier_epees": [
-   "instrument=bit,note=4,powered=true",
-   "instrument=bit,note=5,powered=true",
-   "instrument=bit,note=6,powered=true",
-   "instrument=bit,note=7,powered=true"
-  ],
-  "f_drapeau_zenith": [
-   "instrument=bit,note=8,powered=true",
-   "instrument=bit,note=9,powered=true",
-   "instrument=bit,note=10,powered=true",
-   "instrument=bit,note=11,powered=true"
-  ],
-  "f_enclume": [
-   "instrument=bit,note=12,powered=true",
-   "instrument=bit,note=13,powered=true",
-   "instrument=bit,note=14,powered=true",
-   "instrument=bit,note=15,powered=true"
-  ],
-  "f_chaudron": [
-   "instrument=banjo,note=0,powered=true",
-   "instrument=banjo,note=1,powered=true",
-   "instrument=banjo,note=2,powered=true",
-   "instrument=banjo,note=3,powered=true"
-  ],
-  "f_four_pain": [
-   "instrument=pling,note=12,powered=true",
-   "instrument=pling,note=13,powered=true",
-   "instrument=pling,note=14,powered=true",
-   "instrument=pling,note=15,powered=true"
-  ],
-  "f_planche_decouper": [
-   "instrument=zombie,note=0,powered=false",
-   "instrument=zombie,note=1,powered=false",
-   "instrument=zombie,note=2,powered=false",
-   "instrument=zombie,note=3,powered=false"
-  ],
-  "f_etagere_pots": [
-   "instrument=zombie,note=4,powered=false",
-   "instrument=zombie,note=5,powered=false",
-   "instrument=zombie,note=6,powered=false",
-   "instrument=zombie,note=7,powered=false"
-  ],
-  "f_jarre": [
-   "instrument=zombie,note=8,powered=false",
-   "instrument=zombie,note=9,powered=false",
-   "instrument=zombie,note=10,powered=false",
-   "instrument=zombie,note=11,powered=false"
-  ],
-  "f_arrosoir": [
-   "instrument=zombie,note=12,powered=false",
-   "instrument=zombie,note=13,powered=false",
-   "instrument=zombie,note=14,powered=false",
-   "instrument=zombie,note=15,powered=false"
-  ],
-  "f_cible_tir": [
-   "instrument=skeleton,note=0,powered=false",
-   "instrument=skeleton,note=1,powered=false",
-   "instrument=skeleton,note=2,powered=false",
-   "instrument=skeleton,note=3,powered=false"
-  ],
-  "f_bouclier_mural": [
-   "instrument=skeleton,note=4,powered=false",
-   "instrument=skeleton,note=5,powered=false",
-   "instrument=skeleton,note=6,powered=false",
-   "instrument=skeleton,note=7,powered=false"
-  ],
-  "f_trone_zenith": [
-   "instrument=skeleton,note=8,powered=false",
-   "instrument=skeleton,note=9,powered=false",
-   "instrument=skeleton,note=10,powered=false",
-   "instrument=skeleton,note=11,powered=false"
-  ],
-  "f_brouette": [
-   "instrument=skeleton,note=12,powered=false",
-   "instrument=skeleton,note=13,powered=false",
-   "instrument=skeleton,note=14,powered=false",
-   "instrument=skeleton,note=15,powered=false"
-  ],
-  "f_nichoir": [
-   "instrument=creeper,note=0,powered=false",
-   "instrument=creeper,note=1,powered=false",
-   "instrument=creeper,note=2,powered=false",
-   "instrument=creeper,note=3,powered=false"
-  ],
-  "f_banc_jardin": [
-   "instrument=creeper,note=4,powered=false",
-   "instrument=creeper,note=5,powered=false",
-   "instrument=creeper,note=6,powered=false",
-   "instrument=creeper,note=7,powered=false"
-  ],
-  "f_etabli": [
-   "instrument=creeper,note=8,powered=false",
-   "instrument=creeper,note=9,powered=false",
-   "instrument=creeper,note=10,powered=false",
-   "instrument=creeper,note=11,powered=false"
-  ],
-  "f_mannequin": [
-   "instrument=creeper,note=12,powered=false",
-   "instrument=creeper,note=13,powered=false",
-   "instrument=creeper,note=14,powered=false",
-   "instrument=creeper,note=15,powered=false"
-  ],
-  "f_pieces_1": [
-   "instrument=banjo,note=4,powered=true",
-   "instrument=banjo,note=5,powered=true",
-   "instrument=banjo,note=6,powered=true",
-   "instrument=banjo,note=7,powered=true"
-  ],
-  "f_pieces_2": [
-   "instrument=banjo,note=8,powered=true",
-   "instrument=banjo,note=9,powered=true",
-   "instrument=banjo,note=10,powered=true",
-   "instrument=banjo,note=11,powered=true"
-  ],
-  "f_pieces_3": [
-   "instrument=banjo,note=12,powered=true",
-   "instrument=banjo,note=13,powered=true",
-   "instrument=banjo,note=14,powered=true",
-   "instrument=banjo,note=15,powered=true"
-  ],
-  "f_pieces_4": [
-   "instrument=pling,note=0,powered=true",
-   "instrument=pling,note=1,powered=true",
-   "instrument=pling,note=2,powered=true",
-   "instrument=pling,note=3,powered=true"
-  ],
-  "f_pieces_5": [
-   "instrument=pling,note=4,powered=true",
-   "instrument=pling,note=5,powered=true",
-   "instrument=pling,note=6,powered=true",
-   "instrument=pling,note=7,powered=true"
-  ],
-  "f_pieces_6": [
-   "instrument=pling,note=8,powered=true",
-   "instrument=pling,note=9,powered=true",
-   "instrument=pling,note=10,powered=true",
-   "instrument=pling,note=11,powered=true"
-  ],
   "f_moulin_automne": [
    "instrument=dragon,note=0,powered=false",
    "instrument=dragon,note=1,powered=false",
@@ -2632,6 +2784,637 @@
    "instrument=trumpet_oxidized,note=1,powered=false",
    "instrument=trumpet_oxidized,note=2,powered=false",
    "instrument=trumpet_oxidized,note=3,powered=false"
+  ]
+ },
+ "bedrock_parts": {
+  "f_casino_machine": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=8,powered=true",
+     "instrument=skeleton,note=9,powered=true",
+     "instrument=skeleton,note=10,powered=true",
+     "instrument=skeleton,note=11,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=12,powered=true",
+     "instrument=skeleton,note=13,powered=true",
+     "instrument=skeleton,note=14,powered=true",
+     "instrument=skeleton,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_casino_machine_777": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=0,powered=true",
+     "instrument=creeper,note=1,powered=true",
+     "instrument=creeper,note=2,powered=true",
+     "instrument=creeper,note=3,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=4,powered=true",
+     "instrument=creeper,note=5,powered=true",
+     "instrument=creeper,note=6,powered=true",
+     "instrument=creeper,note=7,powered=true"
+    ]
+   }
+  ],
+  "f_casino_blackjack": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=8,powered=true",
+     "instrument=creeper,note=9,powered=true",
+     "instrument=creeper,note=10,powered=true",
+     "instrument=creeper,note=11,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=12,powered=true",
+     "instrument=creeper,note=13,powered=true",
+     "instrument=creeper,note=14,powered=true",
+     "instrument=creeper,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=dragon,note=0,powered=true",
+     "instrument=dragon,note=1,powered=true",
+     "instrument=dragon,note=2,powered=true",
+     "instrument=dragon,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_roulette": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=dragon,note=4,powered=true",
+     "instrument=dragon,note=5,powered=true",
+     "instrument=dragon,note=6,powered=true",
+     "instrument=dragon,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=dragon,note=8,powered=true",
+     "instrument=dragon,note=9,powered=true",
+     "instrument=dragon,note=10,powered=true",
+     "instrument=dragon,note=11,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=dragon,note=12,powered=true",
+     "instrument=dragon,note=13,powered=true",
+     "instrument=dragon,note=14,powered=true",
+     "instrument=dragon,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_casino_poker": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=wither_skeleton,note=0,powered=true",
+     "instrument=wither_skeleton,note=1,powered=true",
+     "instrument=wither_skeleton,note=2,powered=true",
+     "instrument=wither_skeleton,note=3,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=wither_skeleton,note=4,powered=true",
+     "instrument=wither_skeleton,note=5,powered=true",
+     "instrument=wither_skeleton,note=6,powered=true",
+     "instrument=wither_skeleton,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=wither_skeleton,note=8,powered=true",
+     "instrument=wither_skeleton,note=9,powered=true",
+     "instrument=wither_skeleton,note=10,powered=true",
+     "instrument=wither_skeleton,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_des": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=wither_skeleton,note=12,powered=true",
+     "instrument=wither_skeleton,note=13,powered=true",
+     "instrument=wither_skeleton,note=14,powered=true",
+     "instrument=wither_skeleton,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=piglin,note=0,powered=true",
+     "instrument=piglin,note=1,powered=true",
+     "instrument=piglin,note=2,powered=true",
+     "instrument=piglin,note=3,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=piglin,note=4,powered=true",
+     "instrument=piglin,note=5,powered=true",
+     "instrument=piglin,note=6,powered=true",
+     "instrument=piglin,note=7,powered=true"
+    ]
+   }
+  ],
+  "f_casino_billard": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=piglin,note=8,powered=true",
+     "instrument=piglin,note=9,powered=true",
+     "instrument=piglin,note=10,powered=true",
+     "instrument=piglin,note=11,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=piglin,note=12,powered=true",
+     "instrument=piglin,note=13,powered=true",
+     "instrument=piglin,note=14,powered=true",
+     "instrument=piglin,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=custom_head,note=0,powered=true",
+     "instrument=custom_head,note=1,powered=true",
+     "instrument=custom_head,note=2,powered=true",
+     "instrument=custom_head,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_queues": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=custom_head,note=4,powered=true",
+     "instrument=custom_head,note=5,powered=true",
+     "instrument=custom_head,note=6,powered=true",
+     "instrument=custom_head,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=custom_head,note=8,powered=true",
+     "instrument=custom_head,note=9,powered=true",
+     "instrument=custom_head,note=10,powered=true",
+     "instrument=custom_head,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_enseigne": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=custom_head,note=12,powered=true",
+     "instrument=custom_head,note=13,powered=true",
+     "instrument=custom_head,note=14,powered=true",
+     "instrument=custom_head,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=trumpet,note=0,powered=true",
+     "instrument=trumpet,note=1,powered=true",
+     "instrument=trumpet,note=2,powered=true",
+     "instrument=trumpet,note=3,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     2,
+     0
+    ],
+    "states": [
+     "instrument=trumpet,note=4,powered=true",
+     "instrument=trumpet,note=5,powered=true",
+     "instrument=trumpet,note=6,powered=true",
+     "instrument=trumpet,note=7,powered=true"
+    ]
+   }
+  ],
+  "f_casino_tabouret_rouge": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet,note=8,powered=true",
+     "instrument=trumpet,note=9,powered=true",
+     "instrument=trumpet,note=10,powered=true",
+     "instrument=trumpet,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_tabouret_bois": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet,note=12,powered=true",
+     "instrument=trumpet,note=13,powered=true",
+     "instrument=trumpet,note=14,powered=true",
+     "instrument=trumpet,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_casino_tabouret": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_exposed,note=0,powered=true",
+     "instrument=trumpet_exposed,note=1,powered=true",
+     "instrument=trumpet_exposed,note=2,powered=true",
+     "instrument=trumpet_exposed,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_canape": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_exposed,note=4,powered=true",
+     "instrument=trumpet_exposed,note=5,powered=true",
+     "instrument=trumpet_exposed,note=6,powered=true",
+     "instrument=trumpet_exposed,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_exposed,note=8,powered=true",
+     "instrument=trumpet_exposed,note=9,powered=true",
+     "instrument=trumpet_exposed,note=10,powered=true",
+     "instrument=trumpet_exposed,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_fauteuil": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_exposed,note=12,powered=true",
+     "instrument=trumpet_exposed,note=13,powered=true",
+     "instrument=trumpet_exposed,note=14,powered=true",
+     "instrument=trumpet_exposed,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_casino_pouf": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=0,powered=true",
+     "instrument=trumpet_oxidized,note=1,powered=true",
+     "instrument=trumpet_oxidized,note=2,powered=true",
+     "instrument=trumpet_oxidized,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_table_basse": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=4,powered=true",
+     "instrument=trumpet_oxidized,note=5,powered=true",
+     "instrument=trumpet_oxidized,note=6,powered=true",
+     "instrument=trumpet_oxidized,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=8,powered=true",
+     "instrument=trumpet_oxidized,note=9,powered=true",
+     "instrument=trumpet_oxidized,note=10,powered=true",
+     "instrument=trumpet_oxidized,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_distributeur": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=12,powered=true",
+     "instrument=trumpet_oxidized,note=13,powered=true",
+     "instrument=trumpet_oxidized,note=14,powered=true",
+     "instrument=trumpet_oxidized,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=0,powered=true",
+     "instrument=trumpet_weathered,note=1,powered=true",
+     "instrument=trumpet_weathered,note=2,powered=true",
+     "instrument=trumpet_weathered,note=3,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=4,powered=true",
+     "instrument=trumpet_weathered,note=5,powered=true",
+     "instrument=trumpet_weathered,note=6,powered=true",
+     "instrument=trumpet_weathered,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=8,powered=true",
+     "instrument=trumpet_weathered,note=9,powered=true",
+     "instrument=trumpet_weathered,note=10,powered=true",
+     "instrument=trumpet_weathered,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_cordon": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=12,powered=true",
+     "instrument=trumpet_weathered,note=13,powered=true",
+     "instrument=trumpet_weathered,note=14,powered=true",
+     "instrument=trumpet_weathered,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=cow_bell,note=0,powered=true",
+     "instrument=cow_bell,note=1,powered=true",
+     "instrument=cow_bell,note=2,powered=true",
+     "instrument=cow_bell,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_buisson": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=cow_bell,note=4,powered=true",
+     "instrument=cow_bell,note=5,powered=true",
+     "instrument=cow_bell,note=6,powered=true",
+     "instrument=cow_bell,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     -1,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=cow_bell,note=8,powered=true",
+     "instrument=cow_bell,note=9,powered=true",
+     "instrument=cow_bell,note=10,powered=true",
+     "instrument=cow_bell,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_casino_arbre": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=cow_bell,note=12,powered=true",
+     "instrument=cow_bell,note=13,powered=true",
+     "instrument=cow_bell,note=14,powered=true",
+     "instrument=cow_bell,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=didgeridoo,note=0,powered=true",
+     "instrument=didgeridoo,note=1,powered=true",
+     "instrument=didgeridoo,note=2,powered=true",
+     "instrument=didgeridoo,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_casino_jetons": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=didgeridoo,note=4,powered=true",
+     "instrument=didgeridoo,note=5,powered=true",
+     "instrument=didgeridoo,note=6,powered=true",
+     "instrument=didgeridoo,note=7,powered=true"
+    ]
+   }
+  ],
+  "f_casino_cartes": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=didgeridoo,note=8,powered=true",
+     "instrument=didgeridoo,note=9,powered=true",
+     "instrument=didgeridoo,note=10,powered=true",
+     "instrument=didgeridoo,note=11,powered=true"
+    ]
+   }
   ]
  }
 }

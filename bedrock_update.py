@@ -16,6 +16,8 @@ import bedrock_pets
 
 B = os.path.join(build.OUT, "ZenithPack-bedrock")
 bedrock_pets.build(B, build.bedrock_pet_defs())
+import boss3d  # noqa: E402
+boss3d.add_entities()   # bedrock_pets réécrit la liste : sans ça le boss disparaît chez les joueurs Bedrock
 # badges de grade : build_fonts calcule les images (le pack Java est refait par ui_update.py)
 _pack = build.PACK
 build.PACK = os.path.join(build.OUT, "_tmp_fonts")

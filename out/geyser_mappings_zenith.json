@@ -1086,6 +1086,126 @@
    },
    {
     "type": "definition",
+    "model": "zenith:poisson_sardine",
+    "bedrock_identifier": "zenith:poisson_sardine",
+    "display_name": "Sardine Argentée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_sardine",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_perche",
+    "bedrock_identifier": "zenith:poisson_perche",
+    "display_name": "Perche Rayée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_perche",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_clown",
+    "bedrock_identifier": "zenith:poisson_clown",
+    "display_name": "Poisson-Clown Royal",
+    "bedrock_options": {
+     "icon": "zenith_poisson_clown",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_piranha",
+    "bedrock_identifier": "zenith:poisson_piranha",
+    "display_name": "Piranha Rouge",
+    "bedrock_options": {
+     "icon": "zenith_poisson_piranha",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_lune",
+    "bedrock_identifier": "zenith:poisson_lune",
+    "display_name": "Poisson-Lune",
+    "bedrock_options": {
+     "icon": "zenith_poisson_lune",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_espadon",
+    "bedrock_identifier": "zenith:poisson_espadon",
+    "display_name": "Espadon",
+    "bedrock_options": {
+     "icon": "zenith_poisson_espadon",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_requin",
+    "bedrock_identifier": "zenith:poisson_requin",
+    "display_name": "Bébé Requin",
+    "bedrock_options": {
+     "icon": "zenith_poisson_requin",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_abysse",
+    "bedrock_identifier": "zenith:poisson_abysse",
+    "display_name": "Baudroie des Abysses",
+    "bedrock_options": {
+     "icon": "zenith_poisson_abysse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_dore",
+    "bedrock_identifier": "zenith:poisson_dore",
+    "display_name": "Carpe Dorée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_dore",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_zenith",
+    "bedrock_identifier": "zenith:poisson_zenith",
+    "display_name": "Poisson Zénith",
+    "bedrock_options": {
+     "icon": "zenith_poisson_zenith",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
     "model": "zenith:f_moulin_automne",
     "bedrock_identifier": "zenith:f_moulin_automne",
     "display_name": "Moulin d'automne",
@@ -1386,11 +1506,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_sardine",
-    "bedrock_identifier": "zenith:poisson_sardine",
-    "display_name": "Sardine Argentée",
+    "model": "zenith:f_casino_machine",
+    "bedrock_identifier": "zenith:f_casino_machine",
+    "display_name": "Machine à sous",
     "bedrock_options": {
-     "icon": "zenith_poisson_sardine",
+     "icon": "zenith_f_casino_machine",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1398,11 +1518,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_perche",
-    "bedrock_identifier": "zenith:poisson_perche",
-    "display_name": "Perche Rayée",
+    "model": "zenith:f_casino_machine_777",
+    "bedrock_identifier": "zenith:f_casino_machine_777",
+    "display_name": "Machine à sous 777",
     "bedrock_options": {
-     "icon": "zenith_poisson_perche",
+     "icon": "zenith_f_casino_machine_777",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1410,11 +1530,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_clown",
-    "bedrock_identifier": "zenith:poisson_clown",
-    "display_name": "Poisson-Clown Royal",
+    "model": "zenith:f_casino_blackjack",
+    "bedrock_identifier": "zenith:f_casino_blackjack",
+    "display_name": "Table de blackjack",
     "bedrock_options": {
-     "icon": "zenith_poisson_clown",
+     "icon": "zenith_f_casino_blackjack",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1422,11 +1542,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_piranha",
-    "bedrock_identifier": "zenith:poisson_piranha",
-    "display_name": "Piranha Rouge",
+    "model": "zenith:f_casino_roulette",
+    "bedrock_identifier": "zenith:f_casino_roulette",
+    "display_name": "Table de roulette",
     "bedrock_options": {
-     "icon": "zenith_poisson_piranha",
+     "icon": "zenith_f_casino_roulette",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1434,11 +1554,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_lune",
-    "bedrock_identifier": "zenith:poisson_lune",
-    "display_name": "Poisson-Lune",
+    "model": "zenith:f_casino_poker",
+    "bedrock_identifier": "zenith:f_casino_poker",
+    "display_name": "Table de poker",
     "bedrock_options": {
-     "icon": "zenith_poisson_lune",
+     "icon": "zenith_f_casino_poker",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1446,11 +1566,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_espadon",
-    "bedrock_identifier": "zenith:poisson_espadon",
-    "display_name": "Espadon",
+    "model": "zenith:f_casino_des",
+    "bedrock_identifier": "zenith:f_casino_des",
+    "display_name": "Table de dés",
     "bedrock_options": {
-     "icon": "zenith_poisson_espadon",
+     "icon": "zenith_f_casino_des",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1458,11 +1578,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_requin",
-    "bedrock_identifier": "zenith:poisson_requin",
-    "display_name": "Bébé Requin",
+    "model": "zenith:f_casino_billard",
+    "bedrock_identifier": "zenith:f_casino_billard",
+    "display_name": "Billard",
     "bedrock_options": {
-     "icon": "zenith_poisson_requin",
+     "icon": "zenith_f_casino_billard",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1470,11 +1590,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_abysse",
-    "bedrock_identifier": "zenith:poisson_abysse",
-    "display_name": "Baudroie des Abysses",
+    "model": "zenith:f_casino_queues",
+    "bedrock_identifier": "zenith:f_casino_queues",
+    "display_name": "Queues de billard",
     "bedrock_options": {
-     "icon": "zenith_poisson_abysse",
+     "icon": "zenith_f_casino_queues",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1482,11 +1602,11 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_dore",
-    "bedrock_identifier": "zenith:poisson_dore",
-    "display_name": "Carpe Dorée",
+    "model": "zenith:f_casino_enseigne",
+    "bedrock_identifier": "zenith:f_casino_enseigne",
+    "display_name": "Enseigne Casino",
     "bedrock_options": {
-     "icon": "zenith_poisson_dore",
+     "icon": "zenith_f_casino_enseigne",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"
@@ -1494,11 +1614,155 @@
    },
    {
     "type": "definition",
-    "model": "zenith:poisson_zenith",
-    "bedrock_identifier": "zenith:poisson_zenith",
-    "display_name": "Poisson Zénith",
+    "model": "zenith:f_casino_tabouret_rouge",
+    "bedrock_identifier": "zenith:f_casino_tabouret_rouge",
+    "display_name": "Tabouret de bar rouge",
     "bedrock_options": {
-     "icon": "zenith_poisson_zenith",
+     "icon": "zenith_f_casino_tabouret_rouge",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_tabouret_bois",
+    "bedrock_identifier": "zenith:f_casino_tabouret_bois",
+    "display_name": "Tabouret de bar en bois",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_tabouret_bois",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_tabouret",
+    "bedrock_identifier": "zenith:f_casino_tabouret",
+    "display_name": "Tabouret",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_tabouret",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_canape",
+    "bedrock_identifier": "zenith:f_casino_canape",
+    "display_name": "Canapé rouge",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_canape",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_fauteuil",
+    "bedrock_identifier": "zenith:f_casino_fauteuil",
+    "display_name": "Fauteuil rouge",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_fauteuil",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_pouf",
+    "bedrock_identifier": "zenith:f_casino_pouf",
+    "display_name": "Pouf rouge",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_pouf",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_table_basse",
+    "bedrock_identifier": "zenith:f_casino_table_basse",
+    "display_name": "Table basse",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_table_basse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_distributeur",
+    "bedrock_identifier": "zenith:f_casino_distributeur",
+    "display_name": "Distributeur",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_distributeur",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_cordon",
+    "bedrock_identifier": "zenith:f_casino_cordon",
+    "display_name": "Cordon rouge",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_cordon",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_buisson",
+    "bedrock_identifier": "zenith:f_casino_buisson",
+    "display_name": "Bac à buisson",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_buisson",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_arbre",
+    "bedrock_identifier": "zenith:f_casino_arbre",
+    "display_name": "Arbre en pot",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_arbre",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_jetons",
+    "bedrock_identifier": "zenith:f_casino_jetons",
+    "display_name": "Piles de jetons",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_jetons",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_casino_cartes",
+    "bedrock_identifier": "zenith:f_casino_cartes",
+    "display_name": "Cartes et jetons",
+    "bedrock_options": {
+     "icon": "zenith_f_casino_cartes",
      "allow_offhand": true,
      "display_handheld": false,
      "creative_category": "equipment"

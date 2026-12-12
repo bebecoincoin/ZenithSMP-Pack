@@ -19,6 +19,8 @@ ui_canvas.build(build.PACK, build.wj)
 import ui_ecran  # noqa: E402
 ui_extras.build_capes(build.PACK, build.wj)
 ui_ecran.build(build.PACK, build.wj)
+import croupiers  # noqa: E402
+croupiers.build(build.PACK)
 import ui_stone  # noqa: E402
 ui_stone.build(build.PACK, build.wj)
 build.build_fonts()     # badges de grade (style Custom Ranks)

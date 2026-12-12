@@ -234,4 +234,7 @@ def build(B, pet_defs):
             f.write(f"pet.{k}={v}\n")
         for k, v in out["capes"].items():
             f.write(f"cape.{k}={v}\n")
+        import croupiers
+        for k, mk in croupiers.SKINS.items():
+            f.write(f"skin.{k}={base64.b64encode(mk().tobytes()).decode()}\n")
     print("bedrock pets :", ", ".join(done), "| capes :", ", ".join(out["capes"]))

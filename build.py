@@ -713,7 +713,8 @@ def build_furniture_blocks():
     A = os.path.join(PACK, "assets", "zenith")
     reg = json.load(open(os.path.join(OUT, "furniture.json")))
     entries = [(f"crate_{n}", f"item/crate/{n}_full", 0) for n in reg["crates"]]
-    entries += [(f"f_{fid}", f"item/furniture/{fid}", int(info.get("light", 0))) for fid, info in reg["furniture"].items()]
+    entries += [(f"f_{fid}", f"item/furniture/{fid}", int(info.get("light", 0))) for fid, info in reg["furniture"].items()
+                if info["category"] != "casino"]     # casino : barrière + modèle seulement, plus aucun bloc de note côté Java
     variants = {}
     # numéros de blocs FIGÉS (block_ids.json, versionné) : un meuble garde toujours ses 4 états,
     # même si on en ajoute ou en retire d'autres -> les meubles déjà posés ne changent jamais d'apparence
@@ -751,7 +752,7 @@ def build_furniture_blocks():
         fi = reg["furniture"].get(bid[2:], {}) if bid.startswith("f_") else {}
         BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states,
                        "bedrock": [bedrock_state(ids[bid] * 4 + d) for d in range(4)], "light": light, "scale": fi.get("scale", 1),
-                       "offset": fi.get("offset"), "mount": fi.get("mount", "floor")}
+                       "offset": fi.get("offset"), "mount": fi.get("mount", "floor"), "hidden": bool(fi.get("hidden"))}
     # blockstate complet : tous les autres états restent le bloc de note vanilla
     full = {}
     for ins in ALL_INSTRUMENTS:
@@ -762,9 +763,40 @@ def build_furniture_blocks():
     os.makedirs(f"{PACK}/assets/minecraft/blockstates", exist_ok=True)
     wj(f"{PACK}/assets/minecraft/blockstates/note_block.json", {"variants": full})
     reg["blocks"] = {bid: b["states"] for bid, b in BLOCKS.items()}
-    reg["bedrock"] = {bid: b["bedrock"] for bid, b in BLOCKS.items()}
+    reg["bedrock"] = {bid: b["bedrock"] for bid, b in BLOCKS.items() if not b["hidden"]}
+    reg["bedrock_parts"] = bedrock_parts(reg, ids, ids_path)
     wj(os.path.join(OUT, "furniture.json"), reg)
     print("blocs meubles :", len(BLOCKS), "états", 4 * len(BLOCKS))
+
+
+PARTS = {}    # morceau -> {"meuble", "elements", "bedrock", "light"}
+
+
+def bedrock_parts(reg, ids, ids_path):
+    """Grands meubles du casino : un morceau par bloc, à la vraie taille. Les numéros sont ceux des anciens meubles
+    retirés du monde (leur dessin Bedrock ne sert plus), figés dans block_ids_bedrock.json."""
+    import furn_achats as FA
+    path = ids_path.replace("block_ids", "block_ids_bedrock")
+    mine = json.load(open(path)) if os.path.exists(path) else {}
+    used = set(mine.values()) | {ids[b] for b, v in BLOCKS.items() if not v["hidden"]}
+    free = [n for n in range(108) if n not in used]
+    out = {}
+    PARTS.clear()
+    for fid, (_, _, j, info) in FA.furniture().items():
+        if info["category"] != "casino":
+            continue
+        for cell, els in FA.bedrock_parts(j, info):
+            k = f"f_{fid}_" + "_".join(str(c + 1) for c in cell)
+            if k not in mine:
+                if not free:
+                    raise SystemExit("trop de morceaux pour Bedrock : 108 blocs au maximum")
+                mine[k] = free.pop(0)
+            st = [bedrock_state(mine[k] * 4 + d) for d in range(4)]
+            PARTS[k] = {"meuble": fid, "elements": els, "bedrock": st, "light": int(info.get("light", 0))}
+            out.setdefault("f_" + fid, []).append({"cell": cell, "states": st})
+    json.dump(mine, open(path, "w"), indent=1)
+    print("morceaux Bedrock :", len(PARTS), "- numéros libres :", len(free))
+    return out
 
 
 def semi_alpha(path):
@@ -781,10 +813,19 @@ def bedrock_blocks(B):
     terrain = {}
     overrides = {}
     first = None
-    for bid, b in BLOCKS.items():
-        j = json.load(open(f"{A}/models/{b['model']}.json"))
-        copy_still(f"{A}/textures/{b['tex'].split(':', 1)[1]}.png", f"{B}/textures/zenith/blocks/{bid}.png")
-        terrain[f"zenith_{bid}"] = {"textures": f"textures/zenith/blocks/{bid}"}
+    work = [(bid, bid, b, None) for bid, b in BLOCKS.items() if not b["hidden"]]
+    for k, v in PARTS.items():
+        mp = f"item/furniture/{v['meuble']}"
+        tx = json.load(open(f"{A}/models/{mp}.json"))["textures"]
+        work.append((k, "f_" + v["meuble"], {"model": mp, "tex": [t for n, t in tx.items() if n != "particle"][0], "bedrock": v["bedrock"],
+                                             "light": v["light"], "scale": 1, "offset": [0, 0, 0], "mount": "floor"}, v["elements"]))
+    for d_ in ("models/blocks", "textures/zenith/blocks"):       # anciens meubles : fichiers inutiles
+        for fn in os.listdir(f"{B}/{d_}"):
+            os.remove(f"{B}/{d_}/{fn}")
+    for bid, tid, b, part in work:
+        j = {"elements": part} if part else json.load(open(f"{A}/models/{b['model']}.json"))
+        copy_still(f"{A}/textures/{b['tex'].split(':', 1)[1]}.png", f"{B}/textures/zenith/blocks/{tid}.png")
+        terrain[f"zenith_{tid}"] = {"textures": f"textures/zenith/blocks/{tid}"}
         # Bedrock : géométrie dans 30x30x30 px (x,z dans -15..15, y dans 0..30) -> on réduit si besoin
         xs, ys, zs = [], [], []
         for e in j["elements"]:
@@ -798,6 +839,8 @@ def bedrock_blocks(B):
             sc = min(b["scale"], 14.9 / max(abs(v) for v in xs + zs), (16 if b["mount"] == "ceiling" else 29.9) / high)
             dy = -min(ys)
             dz = min(b["offset"][2], 14.9 - max(zs) * sc)   # contre le mur
+        if part:
+            sc, dy, dz = 1, 0, 0                                  # déjà à sa place et à sa taille
         T = lambda p: [8 + (p[0] - 8) * sc, (p[1] + dy) * sc, 8 + (p[2] - 8) * sc + dz]
         plain, groups = [], {}
         turned = False
@@ -833,8 +876,8 @@ def bedrock_blocks(B):
         # Bedrock : "alpha_test" efface tout pixel à moins de 50 % (vitres, verres, lueurs invisibles).
         # Java, lui, met automatiquement ces faces en translucide. On fait pareil : "blend" si la texture
         # a de la semi-transparence, sinon "alpha_test" (plus rapide, pas de souci d'ordre d'affichage).
-        rm = "blend" if semi_alpha(f"{B}/textures/zenith/blocks/{bid}.png") else "alpha_test"
-        mat = {"*": {"texture": f"zenith_{bid}", "render_method": rm, "face_dimming": True, "ambient_occlusion": False}}
+        rm = "blend" if semi_alpha(f"{B}/textures/zenith/blocks/{tid}.png") else "alpha_test"
+        mat = {"*": {"texture": f"zenith_{tid}", "render_method": rm, "face_dimming": True, "ambient_occlusion": False}}
         for d, st in enumerate(b["bedrock"]):
             ov = {"geometry": geo, "material_instances": mat,
                   "transformation": {"rotation": [0, (360 - 90 * d) % 360, 0]}}
@@ -857,6 +900,8 @@ def legacy_rotations():
     root = os.path.join(PACK, "assets", "zenith", "models")
     n = 0
     for dp, _, files in os.walk(root):
+        if "/item/boss" in dp:            # boss3d.py garde ses rotations exactes (format x/y/z)
+            continue
         for fn in files:
             if not fn.endswith(".json"):
                 continue
@@ -914,6 +959,8 @@ if __name__ == "__main__":
     import ui_shop
     ui_extras.build_gui(PACK, wj)
     ui_extras.build_capes(PACK, wj)
+    import croupiers
+    croupiers.build(PACK)
     ui_shop.build(PACK, wj)
     import ui_vitrine
     ui_vitrine.build(PACK, wj)

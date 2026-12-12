@@ -858,6 +858,39 @@ def sprites(pack):
     return out
 
 
+def die(n, s=40):
+    """face de dé"""
+    k = 4
+    img = Image.new("RGBA", (s * k, s * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    S, R = s * k, s * k // 6
+    d.rounded_rectangle([0, 0, S - 1, S - 1], R, fill=INK)
+    d.rounded_rectangle([k, k, S - 1 - k, S - 1 - k], R, fill=(176, 24, 38))
+    d.rounded_rectangle([k, k, S - 1 - k, S - 1 - 3 * k], R, fill=(226, 44, 58))
+    d.rounded_rectangle([2 * k, 2 * k, S - 1 - 2 * k, S // 2], R - k, fill=(236, 72, 84))
+    d.rounded_rectangle([3 * k, 4 * k, S - 1 - 3 * k, S - 1 - 5 * k], R, fill=(222, 40, 54))
+    a, b, c = .26, .5, .74
+    r = S * .085
+    for x, y in {1: [(b, b)], 2: [(a, a), (c, c)], 3: [(a, a), (b, b), (c, c)], 4: [(a, a), (c, a), (a, c), (c, c)],
+                 5: [(a, a), (c, a), (b, b), (a, c), (c, c)], 6: [(a, a), (c, a), (a, b), (c, b), (a, c), (c, c)]}[n]:
+        x, y = x * S, y * S - k / 2
+        d.ellipse([x - r, y - r + k * .8, x + r, y + r + k * .8], fill=(130, 10, 24))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 252, 244))
+    return img.resize((s, s), Image.LANCZOS)
+
+
+def sprites_fin():
+    """dessins ajoutés après coup : mis APRÈS les icônes, pour que les anciens caractères ne bougent jamais"""
+    out = []
+    for n in range(1, 7):
+        out.append((f"de_{n}", die(n), True))
+    for n in range(1, 7):
+        out.append((f"pde_{n}", die(n, 18), True))
+    out.append(("jeu6", tile(70, 132), True))
+    out.append(("gros_120_bord", outline(120, 28), True))
+    return out
+
+
 # ---------------------------------------------------------------- polices
 
 TILE = 250
@@ -882,7 +915,7 @@ def build(pack, wj):
         for off in fonts:
             provs[off].append({"type": "bitmap", "file": f"zenith:ecran/{file}.png", "height": height, "ascent": 7 - off - dy, "chars": rows})
 
-    for name, img, free in sprites(pack):
+    def put(name, img, free):
         pieces = []
         for y in range(0, img.height, TILE):
             for x in range(0, img.width, TILE):
@@ -897,6 +930,9 @@ def build(pack, wj):
                 provider(f, p.height, [ch], y, range(9) if free else range(1))
                 pieces.append([ch, x, adv(p)])
         table[name] = {"w": img.width, "h": img.height, "p": pieces}
+
+    for x in sprites(pack):
+        put(*x)
     # icônes : une planche, affichée en 32 px (i_<nom>) et en 16 px (j_<nom>)
     ic = icons(pack)
     names = list(ic)
@@ -916,6 +952,8 @@ def build(pack, wj):
         for i, n in enumerate(names):
             c = sh.crop((i % cols * cell, i // cols * cell, (i % cols + 1) * cell, (i // cols + 1) * cell))
             table[pre + n] = {"w": size, "h": size, "p": [[chr(first + i), 0, adv(c, size / cell)]]}
+    for x in sprites_fin():
+        put(*x)
     assert code[0] < 0xF8FF, hex(code[0])
     for off in range(9):
         wj(f"{a}/font/e{off}.json", {"providers": provs[off]})
