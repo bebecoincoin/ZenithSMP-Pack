@@ -41,7 +41,7 @@ def step(name):
 
 def source(pid):
     """modèle, avec les jambes de la marche qui vont plus loin"""
-    j = json.load(open(f"{SRC}/{pid}.bbmodel"))
+    j = P.load(f"{SRC}/{pid}.bbmodel")
     for an in j.get("animations", []):
         if an["name"] != "walk":
             continue

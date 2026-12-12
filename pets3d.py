@@ -145,6 +145,26 @@ def _R(deg):
 RY180 = np.diag([-1.0, 1.0, -1.0, 1.0])
 
 
+def load(path):
+    """lit un .bbmodel et ramène ses animations au sens de la version 4.10.
+
+    Depuis le format 5.0, Blockbench enregistre la rotation x, la rotation y et la position x dans l'autre sens
+    (js/formats/bbmodel.js). Sans cette correction, tout bouge à l'envers : avant/arrière et gauche/droite."""
+    j = json.load(open(path))
+    ver = tuple(int(x) for x in str(j.get("meta", {}).get("format_version", "4.10")).split(".")[:2])
+    if ver >= (5, 0):
+        for an in j.get("animations", []):
+            for am in an.get("animators", {}).values():
+                for kf in am.get("keyframes", []):
+                    for a in {"rotation": "xy", "position": "x"}.get(kf["channel"], ""):
+                        for dp in kf["data_points"]:
+                            dp[a] = -float(dp.get(a, 0) or 0)
+                    if kf.get("interpolation") == "bezier":
+                        raise ValueError(f"{path} : courbe de Bézier non gérée")
+        j["meta"]["format_version"] = "4.10"
+    return j
+
+
 def _channels(anim, bones):
     """os -> canal -> [(temps, interpolation, (x, y, z))]"""
     by_uuid = {b["uuid"]: i for i, b in enumerate(bones) if b["uuid"]}
@@ -159,10 +179,13 @@ def _channels(anim, bones):
         for kf in an.get("keyframes", []):
             dp = kf["data_points"][0]
             v = tuple(float(dp.get(a, 0) or 0) for a in "xyz")
+            if an.get("rotation_global"):
+                out.setdefault(bi, {})["global"] = True
             out.setdefault(bi, {}).setdefault(kf["channel"], []).append((float(kf["time"]), kf.get("interpolation", "linear"), v))
     for ch in out.values():
         for lst in ch.values():
-            lst.sort(key=lambda k: k[0])
+            if isinstance(lst, list):
+                lst.sort(key=lambda k: k[0])
     return out
 
 
@@ -204,13 +227,20 @@ def _pose(bones, chans, t):
         if "scale" in ch:
             sc = _sample(ch["scale"], t)
         o = np.array(b["origin"], dtype=float)
-        local = _T(o + pos) @ _R(r) @ _S(sc) @ _T(-o)
+        rot = _R(r)
+        if ch.get("global"):            # « rotation globale » : l'os ne suit pas la rotation de ses parents
+            p = world[b["parent"]][:3, :3]
+            n = np.linalg.norm(p, axis=0)
+            if n.min() > 1e-4:
+                rot = np.array(rot, dtype=float)
+                rot[:3, :3] = np.linalg.inv(p / n) @ rot[:3, :3]
+        local = _T(o + pos) @ rot @ _S(sc) @ _T(-o)
         world[i] = world[b["parent"]] @ local
     return world
 
 
 def convert(path, pid, pack, wj):
-    j = json.load(open(path))
+    j = load(path)
     a = f"{pack}/assets/zenith"
     tdir = f"{a}/textures/item/pet"
     os.makedirs(tdir, exist_ok=True)

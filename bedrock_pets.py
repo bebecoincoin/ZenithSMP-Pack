@@ -98,7 +98,7 @@ def _cube(e, place):
 
 
 def convert(path, pid, B):
-    j = json.load(open(path))
+    j = pets3d.load(path)
     atlas, place = _textures(j)
     os.makedirs(f"{B}/textures/zenith/pets", exist_ok=True)
     atlas.save(f"{B}/textures/zenith/pets/{pid}.png")
@@ -161,6 +161,8 @@ def convert(path, pid, B):
                 dp = kf["data_points"][0]
                 v = [_num(dp.get(a, 0)) for a in "xyz"]
                 val = {"post": v, "lerp_mode": "catmullrom"} if kf.get("interpolation") == "catmullrom" else v
+                if am.get("rotation_global"):
+                    out_bones.setdefault(names[bi], {})["relative_to"] = {"rotation": "entity"}
                 out_bones.setdefault(names[bi], {}).setdefault(ch, {})[f"{float(kf['time']):.4f}"] = val
         loop = an.get("loop", "once")
         anims[f"animation.zenith_pet_{pid}.{an['name']}"] = {
