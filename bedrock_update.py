@@ -24,6 +24,8 @@ build.PACK = _pack
 import shutil  # noqa: E402
 shutil.rmtree(os.path.join(build.OUT, "_tmp_fonts"), ignore_errors=True)
 build.bedrock_font_sheet(B)
+import hud  # noqa: E402
+hud.bedrock_sheet(B)
 t = time.gmtime()
 ver = [2, t.tm_yday, t.tm_hour * 60 + t.tm_min]
 mf = json.load(open(f"{B}/manifest.json"))

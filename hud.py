@@ -154,6 +154,7 @@ PAL = {
     "y": (255, 210, 60, 255), "Y": (200, 140, 20, 255), "r": (230, 60, 60, 255), "R": (150, 30, 30, 255),
     "t": TEAL, "T": TEAL_D, "l": TEAL_L, "s": (180, 186, 196, 255), "S": (110, 116, 126, 255),
     "b": (120, 80, 50, 255), "p": (190, 110, 240, 255), "P": (110, 50, 160, 255), "o": (255, 150, 40, 255),
+    "c": (90, 170, 250, 255), "C": (40, 100, 200, 255),
 }
 LOGOS = {
     "cash": [
@@ -354,6 +355,17 @@ LOGOS = {
         ".koyyyok.",
         "..kkkkk..",
     ],
+    "site": [
+        "..kkkkk..",
+        ".kctgcck.",
+        "kctggtcCk",
+        "kcgggcccC".replace("C", "k"),
+        "kccgcctgk",
+        "kcccctggk",
+        "kccgctgCk",
+        ".kcgccCk.",
+        "..kkkkk..",
+    ],
 }
 LOGO_FIRST = 0xE600
 
@@ -366,6 +378,16 @@ def logo_img(rows):
             if c in PAL:
                 px[x, y] = PAL[c]
     return img
+
+
+def bedrock_sheet(B):
+    """Bedrock : mêmes logos, mêmes caractères (U+E6xx = planche glyph_E6.png, cases de 32 px)"""
+    sheet = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    for i, rows in enumerate(LOGOS.values()):
+        img = logo_img(rows).resize((27, 27), Image.NEAREST)
+        sheet.paste(img, (i % 16 * 32, i // 16 * 32 + 3))
+    os.makedirs(f"{B}/font", exist_ok=True)
+    sheet.save(f"{B}/font/glyph_E6.png")
 
 
 # --------------------------------------------------------------- polices de texte décalées
@@ -516,7 +538,7 @@ def build(pack, wj):
         ch = chr(LOGO_FIRST + i)
         logos[name] = ch
         logo_img(rows).save(f"{ldir}/logo_{name}.png")
-        lprov.append({"type": "bitmap", "file": f"zenith:font/logo_{name}.png", "height": 8, "ascent": 7, "chars": [ch]})
+        lprov.append({"type": "bitmap", "file": f"zenith:font/logo_{name}.png", "height": 9, "ascent": 8, "chars": [ch]})
     dp = f"{pack}/assets/minecraft/font/default.json"
     dj = json.load(open(dp))
     dj["providers"] = [p for p in dj["providers"]

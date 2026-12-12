@@ -468,6 +468,8 @@ def build_bedrock(icons):
     os.makedirs(f"{B}/textures/zenith")
     os.makedirs(f"{B}/font")
     bedrock_font_sheet(B)
+    import hud
+    hud.bedrock_sheet(B)
 
     tex = {}
     mappings = {}
