@@ -2,43 +2,16 @@
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image
 
-import holo
 from hud import _text_w
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-holo.BIG.update({
-    "N": ["##..##", "###.##", "######", "##.###", "##..##", "##..##", "##..##"],
-    "I": ["####", ".##.", ".##.", ".##.", ".##.", ".##.", "####"],
-    "H": ["##..##", "##..##", "##..##", "######", "##..##", "##..##", "##..##"],
-    "P": ["#####.", "##..##", "##..##", "#####.", "##....", "##....", "##...."],
-})
 
 
 def icon():
-    img = Image.new("RGBA", (64, 64))
-    for y in range(64):                                 # fond : nuit turquoise, plus clair au centre
-        for x in range(64):
-            d = min(1, ((x - 31.5) ** 2 + (y - 24) ** 2) ** .5 / 44)
-            img.putpixel((x, y), tuple(round(a + (b - a) * d) for a, b in zip((44, 128, 134), (8, 22, 34))) + (255,))
-    logo = Image.open(f"{HERE}/src/logo.png").convert("RGBA")
-    w = logo.crop((280, 172, 800, 464))                 # le Warden, au-dessus du texte
-    w = w.resize((62, round(62 * w.height / w.width)), Image.LANCZOS)
-    a = w.getchannel("A")
-    w = ImageEnhance.Contrast(ImageEnhance.Brightness(w.convert("RGB")).enhance(1.7)).enhance(1.1).convert("RGBA")
-    w.putalpha(a)
-    img.alpha_composite(w, (1, 3))
-    zen = holo.word("ZENITH", (120, 250, 236), (28, 176, 176), (4, 40, 50), (2, 18, 26))
-    zen = zen.crop(zen.getbbox())
-    smp = holo.word("SMP", (255, 138, 130), (222, 62, 66), (74, 10, 18), (34, 4, 10))
-    smp = smp.crop(smp.getbbox())
-    img.alpha_composite(zen, ((64 - zen.width) // 2, 39))
-    img.alpha_composite(smp, ((64 - smp.width) // 2, 51))
-    ImageDraw.Draw(img).rectangle((0, 0, 63, 63), outline=(90, 226, 214, 255))
-    for p in ((0, 0), (63, 0), (0, 63), (63, 63)):
-        img.putpixel(p, (0, 0, 0, 0))
-    return img
+    """logo choisi par le propriétaire, déjà réduit en 64x64"""
+    return Image.open(f"{HERE}/src/server-icon.png").convert("RGB")
 
 
 def hexa(c):
