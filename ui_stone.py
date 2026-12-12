@@ -66,10 +66,17 @@ SCREENS = {
     "st_owner_6": ("OWNER", 6),
     "st_cles_3": ("CLES", 3),
     "st_ender_3": ("ENDER", 3),
+    # toujours ajouter à la fin : les codes déjà donnés ne bougent pas
+    "st_casino_3": ("CASINO", 3),
+    "st_titres_6": ("TITRES", 6),
+    "st_reports_6": ("REPORTS", 6),
+    "st_peche_6": ("PECHE", 6),
+    "st_guide_3": ("GUIDE", 3),
 }
 # chaque plugin reçoit la même table (src/main/resources/stone.json)
 PLUGINS = ["ZenithMarket", "ZenithCore", "ZenithCosmetics", "ZenithSpawners", "ZenithJobs", "ZenithKits",
-           "ZenithTeams", "ZenithCrates", "ZenithItems", "ZenithWildTools", "ZenithStaff"]
+           "ZenithTeams", "ZenithCrates", "ZenithItems", "ZenithWildTools", "ZenithStaff",
+           "ZenithCasino", "ZenithTitres", "ZenithPeche", "ZenithTuto"]
 VARIANT = {3: "shop_27", 5: "shop_45", 6: "shop"}
 
 

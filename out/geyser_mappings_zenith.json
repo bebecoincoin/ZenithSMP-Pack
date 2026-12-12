@@ -1383,6 +1383,126 @@
      "display_handheld": false,
      "creative_category": "equipment"
     }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_sardine",
+    "bedrock_identifier": "zenith:poisson_sardine",
+    "display_name": "Sardine Argentée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_sardine",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_perche",
+    "bedrock_identifier": "zenith:poisson_perche",
+    "display_name": "Perche Rayée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_perche",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_clown",
+    "bedrock_identifier": "zenith:poisson_clown",
+    "display_name": "Poisson-Clown Royal",
+    "bedrock_options": {
+     "icon": "zenith_poisson_clown",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_piranha",
+    "bedrock_identifier": "zenith:poisson_piranha",
+    "display_name": "Piranha Rouge",
+    "bedrock_options": {
+     "icon": "zenith_poisson_piranha",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_lune",
+    "bedrock_identifier": "zenith:poisson_lune",
+    "display_name": "Poisson-Lune",
+    "bedrock_options": {
+     "icon": "zenith_poisson_lune",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_espadon",
+    "bedrock_identifier": "zenith:poisson_espadon",
+    "display_name": "Espadon",
+    "bedrock_options": {
+     "icon": "zenith_poisson_espadon",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_requin",
+    "bedrock_identifier": "zenith:poisson_requin",
+    "display_name": "Bébé Requin",
+    "bedrock_options": {
+     "icon": "zenith_poisson_requin",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_abysse",
+    "bedrock_identifier": "zenith:poisson_abysse",
+    "display_name": "Baudroie des Abysses",
+    "bedrock_options": {
+     "icon": "zenith_poisson_abysse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_dore",
+    "bedrock_identifier": "zenith:poisson_dore",
+    "display_name": "Carpe Dorée",
+    "bedrock_options": {
+     "icon": "zenith_poisson_dore",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:poisson_zenith",
+    "bedrock_identifier": "zenith:poisson_zenith",
+    "display_name": "Poisson Zénith",
+    "bedrock_options": {
+     "icon": "zenith_poisson_zenith",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
    }
   ]
  }
