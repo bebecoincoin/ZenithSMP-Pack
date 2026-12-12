@@ -1083,6 +1083,306 @@
      "display_handheld": false,
      "creative_category": "equipment"
     }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_moulin_automne",
+    "bedrock_identifier": "zenith:f_moulin_automne",
+    "display_name": "Moulin d'automne",
+    "bedrock_options": {
+     "icon": "zenith_f_moulin_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_moulin_arrete",
+    "bedrock_identifier": "zenith:f_moulin_arrete",
+    "display_name": "Moulin à l'arrêt",
+    "bedrock_options": {
+     "icon": "zenith_f_moulin_arrete",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_epouvantail_automne",
+    "bedrock_identifier": "zenith:f_epouvantail_automne",
+    "display_name": "Épouvantail",
+    "bedrock_options": {
+     "icon": "zenith_f_epouvantail_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_chaise_automne",
+    "bedrock_identifier": "zenith:f_chaise_automne",
+    "display_name": "Chaise fleurie",
+    "bedrock_options": {
+     "icon": "zenith_f_chaise_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_table_automne",
+    "bedrock_identifier": "zenith:f_table_automne",
+    "display_name": "Table de ferme",
+    "bedrock_options": {
+     "icon": "zenith_f_table_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_automne",
+    "bedrock_identifier": "zenith:f_lanterne_automne",
+    "display_name": "Lanterne des champs",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_lanterne_plafond",
+    "bedrock_identifier": "zenith:f_lanterne_plafond",
+    "display_name": "Lanterne suspendue",
+    "bedrock_options": {
+     "icon": "zenith_f_lanterne_plafond",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_panier_automne",
+    "bedrock_identifier": "zenith:f_panier_automne",
+    "display_name": "Panier de récolte",
+    "bedrock_options": {
+     "icon": "zenith_f_panier_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_nichoir_automne",
+    "bedrock_identifier": "zenith:f_nichoir_automne",
+    "display_name": "Nichoir d'automne",
+    "bedrock_options": {
+     "icon": "zenith_f_nichoir_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_panneau_fleche",
+    "bedrock_identifier": "zenith:f_panneau_fleche",
+    "display_name": "Panneau fléché",
+    "bedrock_options": {
+     "icon": "zenith_f_panneau_fleche",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_foin_automne",
+    "bedrock_identifier": "zenith:f_foin_automne",
+    "display_name": "Botte de foin",
+    "bedrock_options": {
+     "icon": "zenith_f_foin_automne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_grande_guirlande",
+    "bedrock_identifier": "zenith:f_grande_guirlande",
+    "display_name": "Grande guirlande",
+    "bedrock_options": {
+     "icon": "zenith_f_grande_guirlande",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_petite_guirlande",
+    "bedrock_identifier": "zenith:f_petite_guirlande",
+    "display_name": "Petite guirlande",
+    "bedrock_options": {
+     "icon": "zenith_f_petite_guirlande",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_banc_bois",
+    "bedrock_identifier": "zenith:f_banc_bois",
+    "display_name": "Banc en bois",
+    "bedrock_options": {
+     "icon": "zenith_f_banc_bois",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_banc_fer",
+    "bedrock_identifier": "zenith:f_banc_fer",
+    "display_name": "Banc en fer",
+    "bedrock_options": {
+     "icon": "zenith_f_banc_fer",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_banc_fer_bois",
+    "bedrock_identifier": "zenith:f_banc_fer_bois",
+    "display_name": "Banc en fer et bois",
+    "bedrock_options": {
+     "icon": "zenith_f_banc_fer_bois",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_tonneau",
+    "bedrock_identifier": "zenith:f_tonneau",
+    "display_name": "Tonneau",
+    "bedrock_options": {
+     "icon": "zenith_f_tonneau",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_tonneaux",
+    "bedrock_identifier": "zenith:f_pile_tonneaux",
+    "display_name": "Pile de tonneaux",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_tonneaux",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_caisse",
+    "bedrock_identifier": "zenith:f_caisse",
+    "display_name": "Caisse",
+    "bedrock_options": {
+     "icon": "zenith_f_caisse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_caisses",
+    "bedrock_identifier": "zenith:f_pile_caisses",
+    "display_name": "Pile de caisses",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_caisses",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_grande_caisse",
+    "bedrock_identifier": "zenith:f_grande_caisse",
+    "display_name": "Grande caisse",
+    "bedrock_options": {
+     "icon": "zenith_f_grande_caisse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_grandes_caisses",
+    "bedrock_identifier": "zenith:f_pile_grandes_caisses",
+    "display_name": "Pile de grandes caisses",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_grandes_caisses",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_melangee_1",
+    "bedrock_identifier": "zenith:f_pile_melangee_1",
+    "display_name": "Réserve de caisses",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_melangee_1",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_melangee_2",
+    "bedrock_identifier": "zenith:f_pile_melangee_2",
+    "display_name": "Réserve caisses et tonneaux",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_melangee_2",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_pile_melangee_3",
+    "bedrock_identifier": "zenith:f_pile_melangee_3",
+    "display_name": "Caisse sur grande caisse",
+    "bedrock_options": {
+     "icon": "zenith_f_pile_melangee_3",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
    }
   ]
  }

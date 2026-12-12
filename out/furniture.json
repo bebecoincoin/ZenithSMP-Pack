@@ -51,7 +51,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_bouteille_vin",
-   "height": 1.094
+   "height": 1.094,
+   "hidden": true
   },
   "bouteille_biere": {
    "name": "Bouteille de bière",
@@ -60,7 +61,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_bouteille_biere",
-   "height": 0.938
+   "height": 0.938,
+   "hidden": true
   },
   "bouteille_rhum": {
    "name": "Bouteille de rhum",
@@ -69,7 +71,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_bouteille_rhum",
-   "height": 0.844
+   "height": 0.844,
+   "hidden": true
   },
   "trio_bouteilles": {
    "name": "Trio de bouteilles",
@@ -78,7 +81,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_trio_bouteilles",
-   "height": 1.094
+   "height": 1.094,
+   "hidden": true
   },
   "potion_bleue": {
    "name": "Potion bleue",
@@ -87,7 +91,8 @@
    "light": 6,
    "seat": 0,
    "model": "zenith:f_potion_bleue",
-   "height": 0.637
+   "height": 0.637,
+   "hidden": true
   },
   "potion_rose": {
    "name": "Fiole rose",
@@ -96,7 +101,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_potion_rose",
-   "height": 0.588
+   "height": 0.588,
+   "hidden": true
   },
   "chope_biere": {
    "name": "Chope de bière",
@@ -105,7 +111,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_chope_biere",
-   "height": 0.612
+   "height": 0.612,
+   "hidden": true
   },
   "verre_vin": {
    "name": "Verre de vin",
@@ -114,7 +121,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_verre_vin",
-   "height": 0.5
+   "height": 0.5,
+   "hidden": true
   },
   "tonneau_biere": {
    "name": "Tonneau de bière",
@@ -123,7 +131,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tonneau_biere",
-   "height": 0.734
+   "height": 0.734,
+   "hidden": true
   },
   "tonnelet": {
    "name": "Tonnelet",
@@ -132,7 +141,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tonnelet",
-   "height": 0.441
+   "height": 0.441,
+   "hidden": true
   },
   "caisse_bouteilles": {
    "name": "Caisse de bouteilles",
@@ -141,7 +151,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_caisse_bouteilles",
-   "height": 0.662
+   "height": 0.662,
+   "hidden": true
   },
   "pile_livres": {
    "name": "Pile de livres",
@@ -150,7 +161,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pile_livres",
-   "height": 0.55
+   "height": 0.55,
+   "hidden": true
   },
   "livre_ouvert": {
    "name": "Livre ouvert",
@@ -159,7 +171,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_livre_ouvert",
-   "height": 0.119
+   "height": 0.119,
+   "hidden": true
   },
   "etagere_livres": {
    "name": "Étagère à livres",
@@ -168,7 +181,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_etagere_livres",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "parchemins": {
    "name": "Parchemins",
@@ -177,7 +191,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_parchemins",
-   "height": 0.287
+   "height": 0.287,
+   "hidden": true
   },
   "lanterne_zenith": {
    "name": "Lanterne du Zénith",
@@ -186,7 +201,8 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_lanterne_zenith",
-   "height": 0.713
+   "height": 0.713,
+   "hidden": true
   },
   "lanterne_chaude": {
    "name": "Lanterne",
@@ -195,7 +211,8 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_lanterne_chaude",
-   "height": 0.713
+   "height": 0.713,
+   "hidden": true
   },
   "lanterne_suspendue": {
    "name": "Lanterne suspendue",
@@ -204,7 +221,8 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_lanterne_suspendue",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "lanterne_papier": {
    "name": "Lanterne en papier",
@@ -213,7 +231,8 @@
    "light": 13,
    "seat": 0,
    "model": "zenith:f_lanterne_papier",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "lampadaire": {
    "name": "Lampadaire",
@@ -222,7 +241,8 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_lampadaire",
-   "height": 1.998
+   "height": 1.998,
+   "hidden": true
   },
   "bougies": {
    "name": "Bougies",
@@ -231,7 +251,8 @@
    "light": 10,
    "seat": 0,
    "model": "zenith:f_bougies",
-   "height": 0.669
+   "height": 0.669,
+   "hidden": true
   },
   "chandelier": {
    "name": "Chandelier",
@@ -240,7 +261,8 @@
    "light": 12,
    "seat": 0,
    "model": "zenith:f_chandelier",
-   "height": 1.012
+   "height": 1.012,
+   "hidden": true
   },
   "crane_bougie": {
    "name": "Crâne à bougie",
@@ -249,7 +271,8 @@
    "light": 9,
    "seat": 0,
    "model": "zenith:f_crane_bougie",
-   "height": 0.856
+   "height": 0.856,
+   "hidden": true
   },
   "feu_camp": {
    "name": "Feu de camp",
@@ -258,7 +281,8 @@
    "light": 15,
    "seat": 0,
    "model": "zenith:f_feu_camp",
-   "height": 0.784
+   "height": 0.784,
+   "hidden": true
   },
   "comptoir": {
    "name": "Comptoir de bar",
@@ -267,7 +291,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_comptoir",
-   "height": 1.45
+   "height": 1.45,
+   "hidden": true
   },
   "tabouret": {
    "name": "Tabouret de bar",
@@ -276,7 +301,8 @@
    "light": 0,
    "seat": 11,
    "model": "zenith:f_tabouret",
-   "height": 0.713
+   "height": 0.713,
+   "hidden": true
   },
   "table_taverne": {
    "name": "Table de taverne",
@@ -285,7 +311,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_table_taverne",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "chaise": {
    "name": "Chaise",
@@ -294,7 +321,8 @@
    "light": 0,
    "seat": 8,
    "model": "zenith:f_chaise",
-   "height": 1.312
+   "height": 1.312,
+   "hidden": true
   },
   "banc": {
    "name": "Banc",
@@ -303,7 +331,8 @@
    "light": 0,
    "seat": 8,
    "model": "zenith:f_banc",
-   "height": 0.562
+   "height": 0.562,
+   "hidden": true
   },
   "tonneau_debout": {
    "name": "Tonneau-table",
@@ -312,7 +341,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tonneau_debout",
-   "height": 0.925
+   "height": 0.925,
+   "hidden": true
   },
   "horloge": {
    "name": "Horloge",
@@ -321,7 +351,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_horloge",
-   "height": 1.75
+   "height": 1.75,
+   "hidden": true
   },
   "tapis": {
    "name": "Tapis du Zénith",
@@ -330,7 +361,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tapis",
-   "height": 0.029
+   "height": 0.029,
+   "hidden": true
   },
   "tableau_noir": {
    "name": "Tableau des prix",
@@ -339,7 +371,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tableau_noir",
-   "height": 1.031
+   "height": 1.031,
+   "hidden": true
   },
   "botte_foin": {
    "name": "Botte de foin",
@@ -348,7 +381,8 @@
    "light": 0,
    "seat": 9,
    "model": "zenith:f_botte_foin",
-   "height": 0.578
+   "height": 0.578,
+   "hidden": true
   },
   "tas_foin": {
    "name": "Tas de foin",
@@ -357,7 +391,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_tas_foin",
-   "height": 1.125
+   "height": 1.125,
+   "hidden": true
   },
   "fourche": {
    "name": "Fourche",
@@ -366,7 +401,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_fourche",
-   "height": 1.125
+   "height": 1.125,
+   "hidden": true
   },
   "sac_ble": {
    "name": "Sac de blé",
@@ -375,7 +411,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_sac_ble",
-   "height": 0.831
+   "height": 0.831,
+   "hidden": true
   },
   "panier_pommes": {
    "name": "Panier de pommes",
@@ -384,7 +421,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_panier_pommes",
-   "height": 0.562
+   "height": 0.562,
+   "hidden": true
   },
   "seau_lait": {
    "name": "Seau de lait",
@@ -393,7 +431,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_seau_lait",
-   "height": 0.713
+   "height": 0.713,
+   "hidden": true
   },
   "meule_fromage": {
    "name": "Meule de fromage",
@@ -402,7 +441,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_meule_fromage",
-   "height": 0.312
+   "height": 0.312,
+   "hidden": true
   },
   "panier_pain": {
    "name": "Panier de pain",
@@ -411,7 +451,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_panier_pain",
-   "height": 0.369
+   "height": 0.369,
+   "hidden": true
   },
   "jambon": {
    "name": "Jambon suspendu",
@@ -420,7 +461,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_jambon",
-   "height": 1.019
+   "height": 1.019,
+   "hidden": true
   },
   "pot_plante": {
    "name": "Plante en pot",
@@ -429,7 +471,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pot_plante",
-   "height": 0.875
+   "height": 0.875,
+   "hidden": true
   },
   "pot_fleurs": {
    "name": "Pot de fleurs",
@@ -438,7 +481,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pot_fleurs",
-   "height": 0.75
+   "height": 0.75,
+   "hidden": true
   },
   "caisse_bois": {
    "name": "Caisse en bois",
@@ -447,7 +491,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_caisse_bois",
-   "height": 0.775
+   "height": 0.775,
+   "hidden": true
   },
   "sac_pieces": {
    "name": "Sac de pièces",
@@ -456,7 +501,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_sac_pieces",
-   "height": 0.666
+   "height": 0.666,
+   "hidden": true
   },
   "coffre_tresor": {
    "name": "Coffre au trésor",
@@ -465,7 +511,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_coffre_tresor",
-   "height": 0.734
+   "height": 0.734,
+   "hidden": true
   },
   "ratelier_epees": {
    "name": "Râtelier d'épées",
@@ -474,7 +521,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_ratelier_epees",
-   "height": 1.125
+   "height": 1.125,
+   "hidden": true
   },
   "drapeau_zenith": {
    "name": "Drapeau du Zénith",
@@ -483,7 +531,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_drapeau_zenith",
-   "height": 1.969
+   "height": 1.969,
+   "hidden": true
   },
   "enclume": {
    "name": "Petite enclume",
@@ -492,7 +541,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_enclume",
-   "height": 0.681
+   "height": 0.681,
+   "hidden": true
   },
   "chaudron": {
    "name": "Chaudron magique",
@@ -501,7 +551,8 @@
    "light": 8,
    "seat": 0,
    "model": "zenith:f_chaudron",
-   "height": 0.625
+   "height": 0.625,
+   "hidden": true
   },
   "four_pain": {
    "name": "Four à pain",
@@ -510,7 +561,8 @@
    "light": 10,
    "seat": 0,
    "model": "zenith:f_four_pain",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "planche_decouper": {
    "name": "Planche à découper",
@@ -519,7 +571,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_planche_decouper",
-   "height": 0.237
+   "height": 0.237,
+   "hidden": true
   },
   "etagere_pots": {
    "name": "Étagère à bocaux",
@@ -528,7 +581,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_etagere_pots",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "jarre": {
    "name": "Jarre en terre cuite",
@@ -537,7 +591,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_jarre",
-   "height": 0.762
+   "height": 0.762,
+   "hidden": true
   },
   "arrosoir": {
    "name": "Arrosoir",
@@ -546,7 +601,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_arrosoir",
-   "height": 0.562
+   "height": 0.562,
+   "hidden": true
   },
   "cible_tir": {
    "name": "Cible de tir",
@@ -555,7 +611,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_cible_tir",
-   "height": 0.948
+   "height": 0.948,
+   "hidden": true
   },
   "bouclier_mural": {
    "name": "Bouclier du Zénith",
@@ -564,7 +621,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_bouclier_mural",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "trone_zenith": {
    "name": "Trône du Zénith",
@@ -573,7 +631,8 @@
    "light": 0,
    "seat": 6,
    "model": "zenith:f_trone_zenith",
-   "height": 1.688
+   "height": 1.688,
+   "hidden": true
   },
   "brouette": {
    "name": "Brouette fleurie",
@@ -582,7 +641,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_brouette",
-   "height": 0.65
+   "height": 0.65,
+   "hidden": true
   },
   "nichoir": {
    "name": "Nichoir",
@@ -591,7 +651,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_nichoir",
-   "height": 1.038
+   "height": 1.038,
+   "hidden": true
   },
   "banc_jardin": {
    "name": "Banc de jardin",
@@ -600,7 +661,8 @@
    "light": 0,
    "seat": 6,
    "model": "zenith:f_banc_jardin",
-   "height": 0.812
+   "height": 0.812,
+   "hidden": true
   },
   "etabli": {
    "name": "Établi",
@@ -609,7 +671,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_etabli",
-   "height": 1.0
+   "height": 1.0,
+   "hidden": true
   },
   "mannequin": {
    "name": "Mannequin d'armure",
@@ -618,7 +681,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_mannequin",
-   "height": 1.938
+   "height": 1.938,
+   "hidden": true
   },
   "pieces_1": {
    "name": "Poignée de pièces",
@@ -627,7 +691,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_1",
-   "height": 0.199
+   "height": 0.199,
+   "hidden": true
   },
   "pieces_2": {
    "name": "Tas de pièces",
@@ -636,7 +701,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_2",
-   "height": 0.283
+   "height": 0.283,
+   "hidden": true
   },
   "pieces_3": {
    "name": "Tas + coffre-fort",
@@ -645,7 +711,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_3",
-   "height": 0.562
+   "height": 0.562,
+   "hidden": true
   },
   "pieces_4": {
    "name": "Coffre-fort ouvert",
@@ -654,7 +721,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_4",
-   "height": 0.703
+   "height": 0.703,
+   "hidden": true
   },
   "pieces_5": {
    "name": "Coffre qui déborde",
@@ -663,7 +731,8 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_5",
-   "height": 0.822
+   "height": 0.822,
+   "hidden": true
   },
   "pieces_6": {
    "name": "Trésor du Zénith",
@@ -672,7 +741,681 @@
    "light": 0,
    "seat": 0,
    "model": "zenith:f_pieces_6",
-   "height": 1.752
+   "height": 1.752,
+   "hidden": true
+  },
+  "moulin_automne": {
+   "name": "Moulin d'automne",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 2,
+   "offset": [
+    0,
+    32,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_moulin_automne",
+   "height": 1.0
+  },
+  "moulin_arrete": {
+   "name": "Moulin à l'arrêt",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 2,
+   "offset": [
+    0,
+    32,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_moulin_arrete",
+   "height": 1.0
+  },
+  "epouvantail_automne": {
+   "name": "Épouvantail",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    16,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     2,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_epouvantail_automne",
+   "height": 1.0
+  },
+  "chaise_automne": {
+   "name": "Chaise fleurie",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     9,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_chaise_automne",
+   "height": 1.0
+  },
+  "table_automne": {
+   "name": "Table de ferme",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 2,
+   "offset": [
+    0,
+    8,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_table_automne",
+   "height": 1.0
+  },
+  "lanterne_automne": {
+   "name": "Lanterne des champs",
+   "category": "automne",
+   "solid": true,
+   "light": 14,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "light_at": [
+    0,
+    1,
+    0
+   ],
+   "model": "zenith:f_lanterne_automne",
+   "height": 1.0
+  },
+  "lanterne_plafond": {
+   "name": "Lanterne suspendue",
+   "category": "automne",
+   "solid": true,
+   "light": 14,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    -6,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "ceiling",
+   "light_at": [
+    0,
+    -1,
+    0
+   ],
+   "model": "zenith:f_lanterne_plafond",
+   "height": 1.0
+  },
+  "panier_automne": {
+   "name": "Panier de récolte",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_panier_automne",
+   "height": 1.0
+  },
+  "nichoir_automne": {
+   "name": "Nichoir d'automne",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    -7,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "model": "zenith:f_nichoir_automne",
+   "height": 1.0
+  },
+  "panneau_fleche": {
+   "name": "Panneau fléché",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_panneau_fleche",
+   "height": 1.0
+  },
+  "foin_automne": {
+   "name": "Botte de foin",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [
+    [
+     0,
+     16,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_foin_automne",
+   "height": 1.0
+  },
+  "grande_guirlande": {
+   "name": "Grande guirlande",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    -1,
+    6
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "model": "zenith:f_grande_guirlande",
+   "height": 1.0
+  },
+  "petite_guirlande": {
+   "name": "Petite guirlande",
+   "category": "automne",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    6
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "model": "zenith:f_petite_guirlande",
+   "height": 1.0
+  },
+  "banc_bois": {
+   "name": "Banc en bois",
+   "category": "bancs",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [
+    [
+     -10,
+     6,
+     0
+    ],
+    [
+     0,
+     6,
+     0
+    ],
+    [
+     10,
+     6,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_banc_bois",
+   "height": 1.0
+  },
+  "banc_fer": {
+   "name": "Banc en fer",
+   "category": "bancs",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [
+    [
+     -10,
+     6,
+     0
+    ],
+    [
+     0,
+     6,
+     0
+    ],
+    [
+     10,
+     6,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_banc_fer",
+   "height": 1.0
+  },
+  "banc_fer_bois": {
+   "name": "Banc en fer et bois",
+   "category": "bancs",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   "seats": [
+    [
+     -10,
+     6,
+     0
+    ],
+    [
+     0,
+     6,
+     0
+    ],
+    [
+     10,
+     6,
+     0
+    ]
+   ],
+   "mount": "floor",
+   "model": "zenith:f_banc_fer_bois",
+   "height": 1.0
+  },
+  "tonneau": {
+   "name": "Tonneau",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_tonneau",
+   "height": 1.0
+  },
+  "pile_tonneaux": {
+   "name": "Pile de tonneaux",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    4,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_tonneaux",
+   "height": 1.0
+  },
+  "caisse": {
+   "name": "Caisse",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_caisse",
+   "height": 1.0
+  },
+  "pile_caisses": {
+   "name": "Pile de caisses",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_caisses",
+   "height": 1.0
+  },
+  "grande_caisse": {
+   "name": "Grande caisse",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_grande_caisse",
+   "height": 1.0
+  },
+  "pile_grandes_caisses": {
+   "name": "Pile de grandes caisses",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    4,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_grandes_caisses",
+   "height": 1.0
+  },
+  "pile_melangee_1": {
+   "name": "Réserve de caisses",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    4,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_melangee_1",
+   "height": 1.0
+  },
+  "pile_melangee_2": {
+   "name": "Réserve caisses et tonneaux",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    4,
+    0
+   ],
+   "cells": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_melangee_2",
+   "height": 1.0
+  },
+  "pile_melangee_3": {
+   "name": "Caisse sur grande caisse",
+   "category": "caisses",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_pile_melangee_3",
+   "height": 1.0
   }
  },
  "blocks": {
@@ -1131,6 +1874,156 @@
    "instrument=iron_xylophone,note=24,powered=true",
    "instrument=cow_bell,note=0,powered=true",
    "instrument=cow_bell,note=1,powered=true"
+  ],
+  "f_moulin_automne": [
+   "instrument=bit,note=4,powered=true",
+   "instrument=bit,note=5,powered=true",
+   "instrument=bit,note=6,powered=true",
+   "instrument=bit,note=7,powered=true"
+  ],
+  "f_moulin_arrete": [
+   "instrument=bit,note=8,powered=true",
+   "instrument=bit,note=9,powered=true",
+   "instrument=bit,note=10,powered=true",
+   "instrument=bit,note=11,powered=true"
+  ],
+  "f_epouvantail_automne": [
+   "instrument=bit,note=12,powered=true",
+   "instrument=bit,note=13,powered=true",
+   "instrument=bit,note=14,powered=true",
+   "instrument=bit,note=15,powered=true"
+  ],
+  "f_chaise_automne": [
+   "instrument=bit,note=16,powered=true",
+   "instrument=bit,note=17,powered=true",
+   "instrument=bit,note=18,powered=true",
+   "instrument=bit,note=19,powered=true"
+  ],
+  "f_table_automne": [
+   "instrument=bit,note=20,powered=true",
+   "instrument=bit,note=21,powered=true",
+   "instrument=bit,note=22,powered=true",
+   "instrument=bit,note=23,powered=true"
+  ],
+  "f_lanterne_automne": [
+   "instrument=bit,note=24,powered=true",
+   "instrument=banjo,note=0,powered=true",
+   "instrument=banjo,note=1,powered=true",
+   "instrument=banjo,note=2,powered=true"
+  ],
+  "f_lanterne_plafond": [
+   "instrument=banjo,note=3,powered=true",
+   "instrument=banjo,note=4,powered=true",
+   "instrument=banjo,note=5,powered=true",
+   "instrument=banjo,note=6,powered=true"
+  ],
+  "f_panier_automne": [
+   "instrument=banjo,note=7,powered=true",
+   "instrument=banjo,note=8,powered=true",
+   "instrument=banjo,note=9,powered=true",
+   "instrument=banjo,note=10,powered=true"
+  ],
+  "f_nichoir_automne": [
+   "instrument=banjo,note=11,powered=true",
+   "instrument=banjo,note=12,powered=true",
+   "instrument=banjo,note=13,powered=true",
+   "instrument=banjo,note=14,powered=true"
+  ],
+  "f_panneau_fleche": [
+   "instrument=banjo,note=15,powered=true",
+   "instrument=banjo,note=16,powered=true",
+   "instrument=banjo,note=17,powered=true",
+   "instrument=banjo,note=18,powered=true"
+  ],
+  "f_foin_automne": [
+   "instrument=banjo,note=19,powered=true",
+   "instrument=banjo,note=20,powered=true",
+   "instrument=banjo,note=21,powered=true",
+   "instrument=banjo,note=22,powered=true"
+  ],
+  "f_grande_guirlande": [
+   "instrument=banjo,note=23,powered=true",
+   "instrument=banjo,note=24,powered=true",
+   "instrument=pling,note=0,powered=true",
+   "instrument=pling,note=1,powered=true"
+  ],
+  "f_petite_guirlande": [
+   "instrument=pling,note=2,powered=true",
+   "instrument=pling,note=3,powered=true",
+   "instrument=pling,note=4,powered=true",
+   "instrument=pling,note=5,powered=true"
+  ],
+  "f_banc_bois": [
+   "instrument=pling,note=6,powered=true",
+   "instrument=pling,note=7,powered=true",
+   "instrument=pling,note=8,powered=true",
+   "instrument=pling,note=9,powered=true"
+  ],
+  "f_banc_fer": [
+   "instrument=pling,note=10,powered=true",
+   "instrument=pling,note=11,powered=true",
+   "instrument=pling,note=12,powered=true",
+   "instrument=pling,note=13,powered=true"
+  ],
+  "f_banc_fer_bois": [
+   "instrument=pling,note=14,powered=true",
+   "instrument=pling,note=15,powered=true",
+   "instrument=pling,note=16,powered=true",
+   "instrument=pling,note=17,powered=true"
+  ],
+  "f_tonneau": [
+   "instrument=pling,note=18,powered=true",
+   "instrument=pling,note=19,powered=true",
+   "instrument=pling,note=20,powered=true",
+   "instrument=pling,note=21,powered=true"
+  ],
+  "f_pile_tonneaux": [
+   "instrument=pling,note=22,powered=true",
+   "instrument=pling,note=23,powered=true",
+   "instrument=pling,note=24,powered=true",
+   "instrument=trumpet,note=0,powered=true"
+  ],
+  "f_caisse": [
+   "instrument=trumpet,note=1,powered=true",
+   "instrument=trumpet,note=2,powered=true",
+   "instrument=trumpet,note=3,powered=true",
+   "instrument=trumpet,note=4,powered=true"
+  ],
+  "f_pile_caisses": [
+   "instrument=trumpet,note=5,powered=true",
+   "instrument=trumpet,note=6,powered=true",
+   "instrument=trumpet,note=7,powered=true",
+   "instrument=trumpet,note=8,powered=true"
+  ],
+  "f_grande_caisse": [
+   "instrument=trumpet,note=9,powered=true",
+   "instrument=trumpet,note=10,powered=true",
+   "instrument=trumpet,note=11,powered=true",
+   "instrument=trumpet,note=12,powered=true"
+  ],
+  "f_pile_grandes_caisses": [
+   "instrument=trumpet,note=13,powered=true",
+   "instrument=trumpet,note=14,powered=true",
+   "instrument=trumpet,note=15,powered=true",
+   "instrument=trumpet,note=16,powered=true"
+  ],
+  "f_pile_melangee_1": [
+   "instrument=trumpet,note=17,powered=true",
+   "instrument=trumpet,note=18,powered=true",
+   "instrument=trumpet,note=19,powered=true",
+   "instrument=trumpet,note=20,powered=true"
+  ],
+  "f_pile_melangee_2": [
+   "instrument=trumpet,note=21,powered=true",
+   "instrument=trumpet,note=22,powered=true",
+   "instrument=trumpet,note=23,powered=true",
+   "instrument=trumpet,note=24,powered=true"
+  ],
+  "f_pile_melangee_3": [
+   "instrument=trumpet_exposed,note=0,powered=true",
+   "instrument=trumpet_exposed,note=1,powered=true",
+   "instrument=trumpet_exposed,note=2,powered=true",
+   "instrument=trumpet_exposed,note=3,powered=true"
   ]
  }
 }

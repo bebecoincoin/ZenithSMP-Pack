@@ -183,6 +183,15 @@ def mirror_x(m):
         e["faces"] = faces
 
 
+def copy_still(src, dst):
+    """copie une texture ; si elle est animée, seulement la première étape (blocs et Bedrock)"""
+    if not os.path.exists(src + ".mcmeta"):
+        shutil.copy(src, dst)
+        return
+    a = json.load(open(src + ".mcmeta"))["animation"]
+    Image.open(src).convert("RGBA").crop((0, 0, a["width"], a["height"])).save(dst)
+
+
 def build_models3d(icons):
     """Box (socle/couvercle/décor), clés et meubles. Écrit aussi out/furniture.json pour ZenithItems."""
     import models3d as M
@@ -218,6 +227,20 @@ def build_models3d(icons):
         info = dict(info, model=f"zenith:f_{fid}", height=round(hi[1] / 16, 3))
         reg["furniture"][fid] = info
         BASE[f"f_{fid}"] = ("minecraft:paper", info["name"])
+    import furn_achats as FA
+    if FA.available():   # meubles achetés : ils remplacent les anciens dans /zitems (choix du joueur, 12 déc.)
+        for info in reg["furniture"].values():
+            info["hidden"] = True   # plus dans le menu, mais ceux déjà posés dans le monde restent visibles et cassables
+        for fid, (tex, meta, j, info) in FA.furniture().items():
+            assert fid not in reg["furniture"], fid
+            tp = f"{A}/textures/item/furniture/{fid}.png"
+            tex.save(tp)
+            if meta:
+                wj(tp + ".mcmeta", meta)
+            wj(f"{A}/models/item/furniture/{fid}.json", j)
+            wj(f"{A}/items/f_{fid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/furniture/{fid}"}})
+            reg["furniture"][fid] = dict(info, model=f"zenith:f_{fid}", height=1.0)
+            BASE[f"f_{fid}"] = ("minecraft:paper", info["name"])
     wj(os.path.join(OUT, "furniture.json"), reg)
 
 
@@ -678,7 +701,7 @@ def build_furniture_blocks():
         j = json.load(open(f"{A}/models/{mpath}.json"))
         tex = [v for kk, v in j["textures"].items() if kk != "particle"][0]
         tname = tex.split(":", 1)[1].replace("/", "_")
-        shutil.copy(f"{A}/textures/{tex.split(':', 1)[1]}.png", f"{A}/textures/block/meuble/{tname}.png")
+        copy_still(f"{A}/textures/{tex.split(':', 1)[1]}.png", f"{A}/textures/block/meuble/{tname}.png")
         jb = {kk: v for kk, v in j.items() if kk not in ("display", "gui_light")}
         jb["ambientocclusion"] = False
         jb["textures"] = {kk: f"zenith:block/meuble/{tname}" for kk in j["textures"]}
@@ -691,7 +714,9 @@ def build_furniture_blocks():
             if d:
                 v["y"] = 90 * d
             variants[st] = v
-        BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states, "light": light}
+        fi = reg["furniture"].get(bid[2:], {}) if bid.startswith("f_") else {}
+        BLOCKS[bid] = {"model": mpath, "tex": tex, "states": states, "light": light, "scale": fi.get("scale", 1),
+                       "offset": fi.get("offset"), "mount": fi.get("mount", "floor")}
     # blockstate complet : tous les autres états restent le bloc de note vanilla
     full = {}
     for ins in ALL_INSTRUMENTS:
@@ -722,7 +747,7 @@ def bedrock_blocks(B):
     first = None
     for bid, b in BLOCKS.items():
         j = json.load(open(f"{A}/models/{b['model']}.json"))
-        shutil.copy(f"{A}/textures/{b['tex'].split(':', 1)[1]}.png", f"{B}/textures/zenith/blocks/{bid}.png")
+        copy_still(f"{A}/textures/{b['tex'].split(':', 1)[1]}.png", f"{B}/textures/zenith/blocks/{bid}.png")
         terrain[f"zenith_{bid}"] = {"textures": f"textures/zenith/blocks/{bid}"}
         # Bedrock : géométrie dans 30x30x30 px (x,z dans -15..15, y dans 0..30) -> on réduit si besoin
         xs, ys, zs = [], [], []
@@ -731,8 +756,15 @@ def bedrock_blocks(B):
                 xs.append(p[0] - 8); ys.append(p[1]); zs.append(p[2] - 8)
         sc = min(1.0, 14.9 / max(1e-6, max(abs(v) for v in xs + zs)), 29.9 / max(1e-6, max(ys)))
         dy = -min(0.0, min(ys))
-        T = lambda p: [8 + (p[0] - 8) * sc, (p[1] + dy) * sc, 8 + (p[2] - 8) * sc]
+        dz = 0
+        if b["offset"] is not None:   # meubles achetés : vraie taille, réduite seulement si Bedrock ne peut pas
+            high = max(ys) - min(ys)
+            sc = min(b["scale"], 14.9 / max(abs(v) for v in xs + zs), (16 if b["mount"] == "ceiling" else 29.9) / high)
+            dy = -min(ys)
+            dz = min(b["offset"][2], 14.9 - max(zs) * sc)   # contre le mur
+        T = lambda p: [8 + (p[0] - 8) * sc, (p[1] + dy) * sc, 8 + (p[2] - 8) * sc + dz]
         plain, groups = [], {}
+        turned = False
         for e in j["elements"]:
             fr, to = T(e["from"]), T(e["to"])
             cube = {"origin": [r4(-to[0] + 8), r4(fr[1]), r4(fr[2] - 8)],
@@ -743,6 +775,9 @@ def bedrock_blocks(B):
                     cube["uv"][face] = {"uv": [r4(u1), r4(v1)], "uv_size": [r4(u0 - u1), r4(v0 - v1)]}
                 else:
                     cube["uv"][face] = {"uv": [r4(u0), r4(v0)], "uv_size": [r4(u1 - u0), r4(v1 - v0)]}
+                if fd.get("rotation") and b["offset"] is not None:
+                    cube["uv"][face]["uv_rotation"] = fd["rotation"]
+                    turned = True
             r = e.get("rotation")
             if r and r.get("angle"):
                 o = T(r.get("origin", [8, 8, 8]))
@@ -755,7 +790,7 @@ def bedrock_blocks(B):
             bones.append({"name": f"r{i}", "parent": "root", "pivot": [r4(-o[0] + 8), r4(o[1]), r4(o[2] - 8)],
                           "rotation": rot, "cubes": cubes})
         geo = f"geometry.zenith.{bid}"
-        wj(f"{B}/models/blocks/{bid}.geo.json", {"format_version": "1.16.0", "minecraft:geometry": [{
+        wj(f"{B}/models/blocks/{bid}.geo.json", {"format_version": "1.21.0" if turned else "1.16.0", "minecraft:geometry": [{
             "description": {"identifier": geo, "texture_width": 16, "texture_height": 16,
                             "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]},
             "bones": bones}]})
