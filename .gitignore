@@ -10,3 +10,8 @@ archive/pets/
 
 # packs achetés (GUI Stone, Custom Ranks, Purple ESC, titres 3D) : pas sur GitHub
 src/achats/
+
+# boss achetés : pas sur GitHub
+src/boss/
+out/boss_rigs.bin
+out/boss_rigs.json
