@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def icon():
     """logo choisi par le propriétaire, déjà réduit en 64x64"""
-    return Image.open(f"{HERE}/src/server-icon.png").convert("RGB")
+    return Image.open(f"{HERE}/src/server-icon.png").convert("RGBA")
 
 
 def hexa(c):
