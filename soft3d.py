@@ -85,7 +85,8 @@ def load(path, group=None):
     return d, texs, els, chains
 
 
-def render(path, out, yaw=-35, pitch=25, size=512, group=None):
+def render(path, out, yaw=-35, pitch=25, size=512, group=None, gui=None):
+    """gui : rotation « display.gui » d'un modèle Java (comme dans l'inventaire), à la place de yaw et pitch"""
     d, texs, els, chains = load(path, group)
     # échelle UV : uv exprimées en pixels de la « résolution » du projet
     rw, rh = d["resolution"]["width"], d["resolution"]["height"]
@@ -95,6 +96,8 @@ def render(path, out, yaw=-35, pitch=25, size=512, group=None):
         uh = t.get("uv_height", rh if uw == rw else im.height * uw / im.width)
         tex_scale.append((im, im.width / uw, im.height / uh))
     cam = mul(rot([pitch, 0, 0]), rot([0, yaw, 0]))
+    if gui:
+        cam = mul(rot([gui[0], 0, 0]), mul(rot([0, gui[1], 0]), rot([0, 0, gui[2]])))
     polys = []
     for uid, e in els.items():
         if e.get("visibility") is False or e.get("type", "cube") != "cube" or uid not in chains:
@@ -123,7 +126,14 @@ def render(path, out, yaw=-35, pitch=25, size=512, group=None):
             ax, ay = cp[1][0] - cp[0][0], cp[1][1] - cp[0][1]
             bx, by = cp[3][0] - cp[0][0], cp[3][1] - cp[0][1]
             depth = sum(p[2] for p in cp) / 4
-            polys.append((depth, cp, uvs, f["texture"], SHADE[face], ax * by - ay * bx))
+            shade = SHADE[face]
+            if gui:                                   # lumière d'en haut à gauche, après la rotation
+                az, bz = cp[1][2] - cp[0][2], cp[3][2] - cp[0][2]
+                n = (ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx)
+                m = math.sqrt(sum(v * v for v in n)) or 1
+                n = [v / m * (1 if n[2] >= 0 else -1) for v in n]
+                shade = min(1.0, .62 + max(0, -.25 * n[0] + .35 * n[1] + .3 * n[2]))
+            polys.append((depth, cp, uvs, f["texture"], shade, ax * by - ay * bx))
     xs = [p[0] for q in polys for p in q[1]]
     ys = [p[1] for q in polys for p in q[1]]
     span = max(max(xs) - min(xs), max(ys) - min(ys)) or 1
