@@ -289,14 +289,14 @@ TABLE = {
     "bar_comptoir": (b_comptoir, "Comptoir de bar", {}),
     "bar_comptoir_angle": (b_angle, "Angle de comptoir", {}),
     "bar_tireuse": (b_tireuse, "Comptoir avec tireuse à bière", dict(cells=UP)),
-    "bar_etagere": (b_etagere, "Étagère à bouteilles", dict(cells=UP, light=7, light_at=[0, 1, -1])),
-    "bar_frigo": (b_frigo, "Frigo à boissons", dict(cells=UP, light=7, light_at=[0, 1, -1])),
+    "bar_etagere": (b_etagere, "Étagère à bouteilles", dict(cells=UP)),
+    "bar_frigo": (b_frigo, "Frigo à boissons", dict(cells=UP)),
     "bar_table_haute": (b_table, "Table haute", {}),
     "bar_fut": (b_fut, "Fût de bière", {}),
     "bar_verres": (b_verres, "Plateau de verres", {}),
     "bar_bouteilles": (b_bouteilles, "Bouteilles et verre", {}),
     "bar_champagne": (b_champagne, "Seau à champagne", {}),
-    "bar_enseigne": (b_enseigne, "Enseigne BAR", dict(mount="wall", light=12, light_at=[0, 0, 0])),
+    "bar_enseigne": (b_enseigne, "Enseigne BAR", dict(mount="wall", light=12, light_at=[0, 1, 0])),
     "bar_lampe": (b_lampe, "Lampe de bar", dict(mount="ceiling", light=14, light_at=[0, -1, 0])),
 }
 

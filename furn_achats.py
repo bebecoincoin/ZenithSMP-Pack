@@ -232,6 +232,8 @@ def furniture():
         if "light_at" in x:
             info["light_at"] = x["light_at"]
         out[fid] = (tex, meta, j, info)
+    import bar3d   # meubles de bar maison
+    out.update(bar3d.furniture())
     return out
 
 

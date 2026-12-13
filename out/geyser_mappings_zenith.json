@@ -1767,6 +1767,150 @@
      "display_handheld": false,
      "creative_category": "equipment"
     }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_comptoir",
+    "bedrock_identifier": "zenith:f_bar_comptoir",
+    "display_name": "Comptoir de bar",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_comptoir",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_comptoir_angle",
+    "bedrock_identifier": "zenith:f_bar_comptoir_angle",
+    "display_name": "Angle de comptoir",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_comptoir_angle",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_tireuse",
+    "bedrock_identifier": "zenith:f_bar_tireuse",
+    "display_name": "Comptoir avec tireuse à bière",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_tireuse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_etagere",
+    "bedrock_identifier": "zenith:f_bar_etagere",
+    "display_name": "Étagère à bouteilles",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_etagere",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_frigo",
+    "bedrock_identifier": "zenith:f_bar_frigo",
+    "display_name": "Frigo à boissons",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_frigo",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_table_haute",
+    "bedrock_identifier": "zenith:f_bar_table_haute",
+    "display_name": "Table haute",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_table_haute",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_fut",
+    "bedrock_identifier": "zenith:f_bar_fut",
+    "display_name": "Fût de bière",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_fut",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_verres",
+    "bedrock_identifier": "zenith:f_bar_verres",
+    "display_name": "Plateau de verres",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_verres",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_bouteilles",
+    "bedrock_identifier": "zenith:f_bar_bouteilles",
+    "display_name": "Bouteilles et verre",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_bouteilles",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_champagne",
+    "bedrock_identifier": "zenith:f_bar_champagne",
+    "display_name": "Seau à champagne",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_champagne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_enseigne",
+    "bedrock_identifier": "zenith:f_bar_enseigne",
+    "display_name": "Enseigne BAR",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_enseigne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_bar_lampe",
+    "bedrock_identifier": "zenith:f_bar_lampe",
+    "display_name": "Lampe de bar",
+    "bedrock_options": {
+     "icon": "zenith_f_bar_lampe",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
    }
   ]
  }

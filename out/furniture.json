@@ -1988,6 +1988,250 @@
    "mount": "floor",
    "model": "zenith:f_casino_cartes",
    "height": 1.0
+  },
+  "bar_comptoir": {
+   "name": "Comptoir de bar",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_comptoir",
+   "height": 1.0
+  },
+  "bar_comptoir_angle": {
+   "name": "Angle de comptoir",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_comptoir_angle",
+   "height": 1.0
+  },
+  "bar_tireuse": {
+   "name": "Comptoir avec tireuse à bière",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_tireuse",
+   "height": 1.0
+  },
+  "bar_etagere": {
+   "name": "Étagère à bouteilles",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_etagere",
+   "height": 1.0
+  },
+  "bar_frigo": {
+   "name": "Frigo à boissons",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_frigo",
+   "height": 1.0
+  },
+  "bar_table_haute": {
+   "name": "Table haute",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_table_haute",
+   "height": 1.0
+  },
+  "bar_fut": {
+   "name": "Fût de bière",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_fut",
+   "height": 1.0
+  },
+  "bar_verres": {
+   "name": "Plateau de verres",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_verres",
+   "height": 1.0
+  },
+  "bar_bouteilles": {
+   "name": "Bouteilles et verre",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_bouteilles",
+   "height": 1.0
+  },
+  "bar_champagne": {
+   "name": "Seau à champagne",
+   "category": "bar",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_bar_champagne",
+   "height": 1.0
+  },
+  "bar_enseigne": {
+   "name": "Enseigne BAR",
+   "category": "bar",
+   "solid": true,
+   "light": 12,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "light_at": [
+    0,
+    1,
+    0
+   ],
+   "model": "zenith:f_bar_enseigne",
+   "height": 1.0
+  },
+  "bar_lampe": {
+   "name": "Lampe de bar",
+   "category": "bar",
+   "solid": true,
+   "light": 14,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "ceiling",
+   "light_at": [
+    0,
+    -1,
+    0
+   ],
+   "model": "zenith:f_bar_lampe",
+   "height": 1.0
   }
  },
  "blocks": {
@@ -3413,6 +3657,225 @@
      "instrument=didgeridoo,note=9,powered=true",
      "instrument=didgeridoo,note=10,powered=true",
      "instrument=didgeridoo,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_bar_comptoir": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=didgeridoo,note=12,powered=true",
+     "instrument=didgeridoo,note=13,powered=true",
+     "instrument=didgeridoo,note=14,powered=true",
+     "instrument=didgeridoo,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_bar_comptoir_angle": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=bit,note=0,powered=true",
+     "instrument=bit,note=1,powered=true",
+     "instrument=bit,note=2,powered=true",
+     "instrument=bit,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_bar_tireuse": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=bit,note=4,powered=true",
+     "instrument=bit,note=5,powered=true",
+     "instrument=bit,note=6,powered=true",
+     "instrument=bit,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=bit,note=8,powered=true",
+     "instrument=bit,note=9,powered=true",
+     "instrument=bit,note=10,powered=true",
+     "instrument=bit,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_bar_etagere": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=bit,note=12,powered=true",
+     "instrument=bit,note=13,powered=true",
+     "instrument=bit,note=14,powered=true",
+     "instrument=bit,note=15,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=banjo,note=0,powered=true",
+     "instrument=banjo,note=1,powered=true",
+     "instrument=banjo,note=2,powered=true",
+     "instrument=banjo,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_bar_frigo": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=banjo,note=4,powered=true",
+     "instrument=banjo,note=5,powered=true",
+     "instrument=banjo,note=6,powered=true",
+     "instrument=banjo,note=7,powered=true"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=banjo,note=8,powered=true",
+     "instrument=banjo,note=9,powered=true",
+     "instrument=banjo,note=10,powered=true",
+     "instrument=banjo,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_bar_table_haute": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=banjo,note=12,powered=true",
+     "instrument=banjo,note=13,powered=true",
+     "instrument=banjo,note=14,powered=true",
+     "instrument=banjo,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_bar_fut": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=pling,note=0,powered=true",
+     "instrument=pling,note=1,powered=true",
+     "instrument=pling,note=2,powered=true",
+     "instrument=pling,note=3,powered=true"
+    ]
+   }
+  ],
+  "f_bar_verres": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=pling,note=4,powered=true",
+     "instrument=pling,note=5,powered=true",
+     "instrument=pling,note=6,powered=true",
+     "instrument=pling,note=7,powered=true"
+    ]
+   }
+  ],
+  "f_bar_bouteilles": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=pling,note=8,powered=true",
+     "instrument=pling,note=9,powered=true",
+     "instrument=pling,note=10,powered=true",
+     "instrument=pling,note=11,powered=true"
+    ]
+   }
+  ],
+  "f_bar_champagne": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=pling,note=12,powered=true",
+     "instrument=pling,note=13,powered=true",
+     "instrument=pling,note=14,powered=true",
+     "instrument=pling,note=15,powered=true"
+    ]
+   }
+  ],
+  "f_bar_enseigne": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=zombie,note=0,powered=false",
+     "instrument=zombie,note=1,powered=false",
+     "instrument=zombie,note=2,powered=false",
+     "instrument=zombie,note=3,powered=false"
+    ]
+   }
+  ],
+  "f_bar_lampe": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=zombie,note=4,powered=false",
+     "instrument=zombie,note=5,powered=false",
+     "instrument=zombie,note=6,powered=false",
+     "instrument=zombie,note=7,powered=false"
     ]
    }
   ]

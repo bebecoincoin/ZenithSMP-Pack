@@ -56,4 +56,4 @@ for fid, (tex, meta, j, info) in FA.furniture().items():
                   "bedrock_options": {"icon": "zenith_" + iid, "allow_offhand": True, "display_handheld": False, "creative_category": "equipment"}})
 build.wj(tp, atlas)
 build.wj(mp, maps)
-print("objets Bedrock :", len(FA.TABLE), "ajoutés,", sum(len(v) for v in maps["items"].values()), "en tout")
+print("objets Bedrock :", len(FA.furniture()), "ajoutés,", sum(len(v) for v in maps["items"].values()), "en tout")

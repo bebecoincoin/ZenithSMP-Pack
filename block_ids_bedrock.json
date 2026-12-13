@@ -43,5 +43,20 @@
  "f_casino_arbre_1_1_1": 47,
  "f_casino_arbre_1_2_1": 48,
  "f_casino_jetons_1_1_1": 49,
- "f_casino_cartes_1_1_1": 50
+ "f_casino_cartes_1_1_1": 50,
+ "f_bar_comptoir_1_1_1": 51,
+ "f_bar_comptoir_angle_1_1_1": 52,
+ "f_bar_tireuse_1_1_1": 53,
+ "f_bar_tireuse_1_2_1": 54,
+ "f_bar_etagere_1_1_1": 55,
+ "f_bar_etagere_1_2_1": 56,
+ "f_bar_frigo_1_1_1": 57,
+ "f_bar_frigo_1_2_1": 58,
+ "f_bar_table_haute_1_1_1": 59,
+ "f_bar_fut_1_1_1": 60,
+ "f_bar_verres_1_1_1": 61,
+ "f_bar_bouteilles_1_1_1": 62,
+ "f_bar_champagne_1_1_1": 63,
+ "f_bar_enseigne_1_1_1": 64,
+ "f_bar_lampe_1_1_1": 65
 }
