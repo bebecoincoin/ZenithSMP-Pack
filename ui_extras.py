@@ -257,7 +257,7 @@ def build_capes(pack, wj):
     a = f"{pack}/assets/zenith"
     os.makedirs(f"{a}/textures/item/cape", exist_ok=True)
     os.makedirs(f"{a}/models/item/cape", exist_ok=True)
-    capes = ["saison1", "zenith"]      # objets de menu de ZenithCosmetics ; les autres capes : capes.py
+    capes = ["saison1", "zenith", "galaxie"]      # objets de menu de ZenithCosmetics ; les autres capes : capes.py
     for cid in capes:
         shutil.copy(f"{CAPE_SRC}/{cid}.png", f"{a}/textures/item/cape/{cid}.png")
         t = f"zenith:item/cape/{cid}"

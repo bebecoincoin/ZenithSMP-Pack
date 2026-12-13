@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)
 JAR = os.path.expanduser("~/.minecraft/versions/26.3/26.3.jar")
-PLUGINS = ["ZenithSaison", "ZenithPvp", "ZenithBanque", "ZenithCasino", "ZenithCapes"]
+PLUGINS = ["ZenithSaison", "ZenithPvp", "ZenithBanque", "ZenithCasino"]
 W, H = 460, 252
 INK = (10, 12, 18)
 TEAL, GOLD, RED = (63, 224, 208), (255, 200, 61), (232, 70, 78)
