@@ -277,7 +277,7 @@ def build_capes(pack, wj):
                     "down": {"uv": uv(11, 0, 21, 1), "texture": "#0"},
                 },
             }],
-            "display": {"gui": {"rotation": [0, 180, 0], "scale": [0.8, 0.8, 0.8]}},
+            "display": {"gui": {"rotation": [0, 0, 0], "scale": [0.8, 0.8, 0.8]}},
         }
         wj(f"{a}/models/item/cape/{cid}.json", model)
         wj(f"{a}/items/cape_{cid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/cape/{cid}"}})
