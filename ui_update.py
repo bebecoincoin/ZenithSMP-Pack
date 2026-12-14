@@ -27,6 +27,10 @@ import holo  # noqa: E402
 holo.build(build.PACK, build.wj)      # textes flottants des box, des tops et des PNJ
 import pistolet3d  # noqa: E402
 pistolet3d.build(build.PACK, build.wj)   # pistolet du ban (/owner)
+import parures3d  # noqa: E402
+parures3d.build(build.PACK, build.wj)     # ailes, anneau, auréole portés
+import shaders  # noqa: E402
+shaders.build(build.PACK)                 # cosmétiques invisibles en première personne (après capes)
 import ui_stone  # noqa: E402
 ui_stone.build(build.PACK, build.wj)
 build.build_fonts()     # badges de grade (style Custom Ranks)

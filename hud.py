@@ -636,15 +636,7 @@ def build(pack, wj):
     dj["providers"] = lprov + dj["providers"]
     wj(dp, dj)
 
-    # menu Echap : le titre (menu.game) est déjà le logo, posé par build_lang
-    lang = f"{pack}/assets/minecraft/lang/fr_fr.json"
-    logo_png = f"{pack}/assets/zenith/textures/font/logo_menu.png"
-    if os.path.isfile(lang) and os.path.isfile(logo_png):
-        logo_char = json.load(open(lang))["menu.game"][0]
-        li = Image.open(logo_png)
-        bbox = li.getbbox()
-        logo_adv = round((bbox[2] if bbox else li.width) * 60 / li.height) + 1
-        build_esc(pack, wj, logo_char, logo_adv)
+    build_esc(pack, wj)
 
     meta = {
         "glyphs": glyphs, "spaces": {"pos": 0xE0E0, "neg": 0xE0F0},
@@ -720,6 +712,8 @@ if __name__ == "__main__":
 # --------------------------------------------------------------- menu Echap (boutons + panneau d'infos)
 ESC_INFO = ["ZenithSMP", "zenithsmp.mcserveur.fr", "discord.gg/zenithsmp", "zenithsmp.space"]
 ESC_PANEL_CHAR = ""
+ESC_LOGO_CHAR = chr(0xE621)
+ESC_LOGO_H, ESC_LOGO_GAP, ESC_PANEL_GAP = 86, 3, 3     # px GUI : hauteur du logo, écarts avec les boutons
 ESC_SPACE_POS = {chr(0xE630 + b): 1 << b for b in range(9)}
 ESC_SPACE_NEG = {chr(0xE640 + b): -(1 << b) for b in range(9)}
 
@@ -796,25 +790,36 @@ def esc_panel():
     return img
 
 
-def build_esc(pack, wj, logo_char, logo_adv):
+def build_esc(pack, wj):
     sdir = f"{pack}/assets/minecraft/textures/gui/sprites/widget"
     os.makedirs(sdir, exist_ok=True)
     meta = {"gui": {"scaling": {"type": "nine_slice", "width": 200, "height": 20, "border": 3}}}
     for name, kind in (("button", "normal"), ("button_highlighted", "hover"), ("button_disabled", "off")):
         esc_button(kind).save(f"{sdir}/{name}.png")
         wj(f"{sdir}/{name}.png.mcmeta", meta)
-    # panneau à droite du logo : le titre est sur la ligne Y=40, les boutons commencent plus bas
+    # logo et panneau sont accrochés au texte des boutons : ils les suivent à toutes les tailles de GUI.
+    # Un texte de bouton est à 6 px du haut du bouton ; une image de police commence à (haut du texte + 7 - ascent).
     panel = esc_panel()
     ldir = f"{pack}/assets/zenith/textures/font"
     panel.save(f"{ldir}/esc_panel.png")
-    top = 4                        # px GUI depuis le haut de l'écran : à côté du logo, au-dessus des boutons
+    import build as B
+    vide = 6 + 7 + ESC_LOGO_GAP             # bas transparent : l'ascent ne peut pas dépasser la hauteur
+    total = ESC_LOGO_H + vide
+    k = 256 // total                        # une image de police fait 256 px au plus
+    li = B.fit_h(B.logo_cropped(), ESC_LOGO_H * k)
+    logo = Image.new("RGBA", (li.width, total * k), (0, 0, 0, 0))
+    logo.paste(li, (0, 0))
+    logo.save(f"{ldir}/esc_logo.png")
+    adv = round(logo.getbbox()[2] / k) + 1
     dp = f"{pack}/assets/minecraft/font/default.json"
     dj = json.load(open(dp))
-    dj["providers"] = [p for p in dj["providers"] if p.get("file") != "zenith:font/esc_panel.png"
-                       and not (p.get("type") == "space" and ESC_PANEL_CHAR in str(p.get("advances", {})))]
-    dj["providers"].insert(0, {"type": "bitmap", "file": "zenith:font/esc_panel.png", "height": panel.height,
-                               "ascent": 7 - (top - 40), "chars": [ESC_PANEL_CHAR]})
-    dj["providers"].insert(0, {"type": "space", "advances": {**ESC_SPACE_POS, **ESC_SPACE_NEG}})
+    dj["providers"] = [p for p in dj["providers"] if p.get("file") not in ("zenith:font/esc_panel.png", "zenith:font/esc_logo.png")
+                       and not (p.get("type") == "space" and chr(0xE630) in p.get("advances", {}))]
+    dj["providers"][:0] = [
+        {"type": "space", "advances": {**ESC_SPACE_POS, **ESC_SPACE_NEG}},
+        {"type": "bitmap", "file": "zenith:font/esc_logo.png", "height": total, "ascent": total, "chars": [ESC_LOGO_CHAR]},
+        {"type": "bitmap", "file": "zenith:font/esc_panel.png", "height": panel.height,
+         "ascent": 7 - (14 + ESC_PANEL_GAP), "chars": [ESC_PANEL_CHAR]}]
     wj(dp, dj)
 
     def sp(n):
@@ -824,13 +829,18 @@ def build_esc(pack, wj, logo_char, logo_adv):
                 s += chr((0xE640 if neg else 0xE630) + b)
                 n -= 1 << b
         return s
-    # titre = logo (centré) ; on va à droite du centre + 110, on pose le panneau, puis on revient à la fin du logo
-    panel_x = logo_adv + 10
-    title = logo_char + sp(panel_x - logo_adv) + ESC_PANEL_CHAR + sp(logo_adv - (panel_x + panel.width + 1))
-    for lang in ("fr_fr", "en_us", "fr_ca"):
+
+    def centre(text, char, adv):
+        """image centrée sur le texte, sans changer la largeur du texte"""
+        w = _text_w(text)
+        x = round((w - adv) / 2)
+        return text + sp(x - w) + char + sp(w - x - adv)
+    for lang, (back, quit_) in {"fr_fr": ("Reprendre la partie", "Déconnexion"), "fr_ca": ("Reprendre la partie", "Déconnexion"),
+                                "en_us": ("Back to Game", "Disconnect")}.items():
         lp = f"{pack}/assets/minecraft/lang/{lang}.json"
         t = json.load(open(lp)) if os.path.isfile(lp) else {}
-        t["menu.game"] = title
-        t["menu.paused"] = title
+        t["menu.game"] = t["menu.paused"] = " "
+        t["menu.returnToGame"] = centre(back, ESC_LOGO_CHAR, adv)
+        t["menu.disconnect"] = centre(quit_, ESC_PANEL_CHAR, panel.width + 1)
         wj(lp, t)
     return panel
