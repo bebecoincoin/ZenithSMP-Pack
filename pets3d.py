@@ -107,6 +107,36 @@ def _element(e, texmap, glow_tex, uvsize, off, k=1.0):
     return el
 
 
+def _rot(x, y, z):
+    (a, b), (c, d), (e, f) = ((math.cos(math.radians(v)), math.sin(math.radians(v))) for v in (x, y, z))
+    return (np.array([[1, 0, 0], [0, a, -b], [0, b, a]]), np.array([[c, 0, d], [0, 1, 0], [-d, 0, c]]), np.array([[e, -f, 0], [f, e, 0], [0, 0, 1]]))
+
+
+def _place(el, W, off):
+    """élément posé par la matrice de son os : même boîte, déplacée, avec une seule rotation x/y/z autour de son centre"""
+    r = el.get("rotation"); c = (np.array(el["from"]) + el["to"]) / 2; h = (np.array(el["to"]) - el["from"]) / 2
+    X, Y, Z = _rot(r["x"], r["y"], r["z"]) if r else (np.eye(3),) * 3
+    Re = Z @ Y @ X; o = np.array(r["origin"]) if r else c
+    M = W[:3, :3]; k = np.linalg.norm(M, axis=0); R = (M / k) @ Re; h = h * np.linalg.norm(k[:, None] * Re, axis=0)        # k : grossissement de l'os (yeux…)
+    dec = np.array(off) - 8
+    c = M @ (Re @ (c - o) + o + dec) + W[:3, 3] - dec
+    y = math.asin(max(-1, min(1, -R[2, 0])))
+    out = dict(el, **{"from": [round(v, 4) for v in c - h], "to": [round(v, 4) for v in c + h]})
+    out["rotation"] = {"origin": [round(v, 4) for v in c], "x": round(math.degrees(math.atan2(R[2, 1], R[2, 2])), 3), "y": round(math.degrees(y), 3), "z": round(math.degrees(math.atan2(R[1, 0], R[0, 0])), 3)}
+    return out
+
+
+def _gui(els):
+    """icône d'inventaire : remplit la case, de trois quarts face"""
+    P = []
+    for e in els:
+        r = e["rotation"]; X, Y, Z = _rot(r["x"], r["y"], r["z"]); o = np.array(r["origin"])
+        P += [Z @ Y @ X @ (np.array([e[("from", "to")[i >> k & 1]][k] for k in range(3)]) - o) + o - 8 for i in range(8)]
+    X, Y, Z = _rot(18, 205, 0); Q = np.array(P) @ (X @ Y @ Z).T; lo, hi = Q.min(0), Q.max(0)
+    s = min(15.5 / max(hi[0] - lo[0], hi[1] - lo[1]), 4)
+    return {"rotation": [18, 205, 0], "translation": [round(float(-(lo[i] + hi[i]) / 2 * s), 3) for i in range(2)] + [0], "scale": [round(float(s), 4)] * 3}
+
+
 def _extent(els):
     m = 0.0
     for el in els:
@@ -251,17 +281,20 @@ def convert(path, pid, pack, wj):
     tex = {k: f"zenith:item/pet/{pid}_{k}" for k in texmap.values()}
     tex["particle"] = tex["0"]
 
-    # 1) modèle entier (pose de repos sans rotation des os) : icône
+    # 1) modèle entier (première image au repos) : icône
+    an0 = next((x for n in ("idle", "fly") for x in j.get("animations", []) if x["name"] == n), None)
+    W0 = _pose(bones, _channels(an0, bones) if an0 else {}, 0)
     flat = []
-    for b in bones:
+    for bi, b in enumerate(bones):
         if not b["skip"]:
             for u in b["cubes"]:
                 el = elements.get(u) and _element(elements[u], texmap, glow, uvsize, (0, 8, 0))
                 if el:
-                    flat.append(el)
+                    flat.append(_place(el, W0[bi], (0, 8, 0)))
     models3d.fit_bounds(flat)
     model = {"textures": tex, "elements": flat}
     model["display"] = models3d.block_display(model)
+    model["display"]["gui"] = _gui(flat)
     wj(f"{a}/models/item/pet/{pid}.json", model)
     wj(f"{a}/items/pet_{pid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/pet/{pid}"}})
 

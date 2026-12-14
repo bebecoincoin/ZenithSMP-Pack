@@ -21,6 +21,9 @@ def icon(fid, tex, meta, j):
     """rendu 3D du meuble, vu de devant (icône Bedrock)"""
     if meta:
         tex = tex.crop((0, 0, meta["animation"]["width"], meta["animation"]["height"]))
+    if fid.startswith("an_"):              # meubles faits avec atelier3d : son rendu (z-buffer) est plus juste
+        import atelier3d
+        return atelier3d.rendu(atelier3d.quads(j["elements"], tex), yaw=28, pitch=20, taille=128, marge=3, ss=4)
     buf = io.BytesIO()
     tex.save(buf, "PNG")
     els = []

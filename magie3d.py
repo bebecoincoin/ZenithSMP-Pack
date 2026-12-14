@@ -133,6 +133,49 @@ def dessin(fond, par_face):
     return f
 
 
+def quadrupede(p, qk=1., plus=None):
+    """animations d'un quatre-pattes bâti comme le chat (mêmes os et mêmes hanches) ; qk : force de la queue ; plus : {animation: {os: piste}}"""
+    qx = lambda v: (lambda t: qk * v(t)) if callable(v) else qk * v
+    anim = lambda nom, d, pistes: p.anim(nom, d, {o: c for o, c in {**pistes, **(plus or {}).get(nom, {})}.items() if o in p.os})
+    # --- animations. Angle x positif : patte vers l'avant, nez vers le haut ; genou négatif : pied replié vers l'arrière.
+    R = lambda x=0, y=0, z=0: {"rotation": lambda t: tuple(v(t) if callable(v) else v for v in (x, y, z))}
+    P_ = lambda y, z=0: {"position": lambda t: (0, y(t) if callable(y) else y, z(t) if callable(z) else z)}
+    def pattes(av, ar, gav=0, gar=0, dec=(0, 0, 0, 0), plat=.75):
+        """hanche et genou (fonction de t ou angle) des pattes avant et arrière ; dec : décalage de chaque patte ; plat : part de l'angle que la cheville rattrape (1 = pied à plat)"""
+        o = {}
+        for (n, h, g), d in zip((("avg", av, gav), ("avd", av, gav), ("arg", ar, gar), ("ard", ar, gar)), dec):
+            f = lambda v, d=d: (lambda t: v(t + d)) if callable(v) else v
+            h, g = f(h), f(g); va = lambda v, t: v(t) if callable(v) else v
+            o[n], o[n + "2"], o[n + "3"] = R(h), R(g), R(lambda t, h=h, g=g: -plat * (va(h, t) + va(g, t)))
+        return o
+    def queue(q1, balance, k=1, q2=0, q3=0, cote=0):
+        return {"q1": R(qx(q1), lambda t: balance * S(t, k) + cote), "q2": R(qx(q2), lambda t: balance * S(t, k, -.15) + cote), "q3": R(qx(q3), lambda t: 1.3 * balance * S(t, k, -.3) + cote)}
+    tic = lambda t, d, l=.03: max(0, 1 - abs(t - d) / l)
+    ferme = lambda *q: {"scale": lambda t: (1, 1 - .92 * min(1, sum(tic(t, d, .035) for d in q)), 1)}
+    leve = lambda t: max(0, math.cos(2 * math.pi * t))                       # la patte avance : on plie le genou
+    ot = {"oreilleg": R(0, 0, lambda t: 16 * tic(t, .3)), "oreilled": R(0, 0, lambda t: -16 * tic(t, .7))}
+    anim("idle", 4, {"tete": R(lambda t: 2 * S(t, 2), lambda t: 11 * S(t), lambda t: 6 * S(t, 1, .25)), "torse": R(lambda t: 1.2 * S(t, 2)), "yeux": ferme(.2, .75), **ot, "pendentif": R(0, 0, lambda t: 5 * S(t, 2)), **queue(lambda t: 4 * S(t), 18)})
+    anim("walk", .6, {"corps": {**P_(lambda t: .35 * abs(S(t))), **R(0, lambda t: 3 * S(t), lambda t: 2 * S(t))}, "torse": R(0, lambda t: -6 * S(t)), "tete": R(lambda t: 3 * S(t, 2), lambda t: 3 * S(t), lambda t: -2 * S(t)), "pendentif": R(lambda t: 10 * S(t, 2)),
+                        **pattes(lambda t: 30 * S(t), lambda t: 30 * S(t), lambda t: -48 * leve(t), lambda t: -40 * leve(t), (0, .5, .5, 0)), **queue(0, 14)})
+    # course : galop, le dos se plie et se tend, oreilles couchées, queue à l'horizontale
+    anim("run", .5, {"corps": {**P_(lambda t: .9 + 1.3 * S(t, 1, .1)), **R(lambda t: 11 * S(t, 1, .3))}, "torse": R(lambda t: 15 * S(t, 1, .05)), "tete": R(lambda t: -6 - 14 * S(t, 1, .15)), "oreilleg": R(26), "oreilled": R(26), "pendentif": R(lambda t: 30 + 20 * S(t)),
+                       **pattes(lambda t: 8 + 56 * S(t), lambda t: 4 - 54 * S(t), lambda t: -70 * leve(t), lambda t: -55 * max(0, -math.cos(2 * math.pi * t)), (0, .08, 0, .08)), **queue(lambda t: 44 + 12 * S(t, 1, .3), 5, 1, lambda t: 22 + 12 * S(t, 1, .1), -20)})
+    # saut : corps étiré vers le haut ; chute : pattes avant cherchent le sol, queue en l'air ; atterrissage : s'écrase puis se relève
+    anim("jump", .4, {"corps": R(lambda t: 24 + 2 * S(t)), "torse": R(8), "tete": R(-12), "oreilleg": R(18), "oreilled": R(18), "pendentif": R(-22), **pattes(48, -52, lambda t: -18 + 5 * S(t), -12, (0, .5, 0, .5), .2), **queue(34, 4, 1, 20, -10)})
+    anim("fall", .6, {"corps": R(lambda t: -14 + 2 * S(t)), "torse": R(-4), "tete": R(16), "oreilleg": R(-10, 0, 12), "oreilled": R(-10, 0, -12), "pendentif": R(25), **pattes(lambda t: 32 + 9 * S(t), lambda t: 34 + 9 * S(t), -12, -50, (0, .5, .25, .75)), **queue(-24, 22, 1, -10, 10)})
+    ecrase = lambda t: math.sin(math.pi * min(1, t * 1.15 + .25)) if t < .65 else max(0, math.sin(math.pi * min(1, t * 1.15 + .25)))
+    anim("land", .5, {"corps": {**P_(lambda t: -1.9 * ecrase(t)), **R(lambda t: -5 * ecrase(t))}, "tete": R(lambda t: -14 * ecrase(t)), "yeux": {"scale": lambda t: (1, 1 - .7 * ecrase(t), 1)}, "pendentif": R(lambda t: 18 * S(t, 2)), **pattes(lambda t: 46 * ecrase(t), lambda t: 46 * ecrase(t), lambda t: -92 * ecrase(t), lambda t: -92 * ecrase(t), plat=1), **queue(lambda t: 22 * ecrase(t), 8)})
+    # accroupi en marchant : chasse, ventre au ras du sol
+    anim("creep", 1, {"corps": {**P_(lambda t: -2 + .2 * S(t, 2)), **R(-2, lambda t: 4 * S(t))}, "torse": R(-3, lambda t: -7 * S(t)), "tete": R(6, lambda t: 2 * S(t)), "oreilleg": R(20), "oreilled": R(20),
+                        **pattes(lambda t: 58 + 20 * S(t), lambda t: 58 + 20 * S(t), lambda t: -100 - 14 * leve(t), lambda t: -100 - 14 * leve(t), (0, .5, .5, 0), 1), **queue(44, 12, 2, 30, -30)})
+    # assis : accroupi sans bouger, en véhicule, ou après quelques secondes sans bouger
+    anim("sit", 4, {"corps": {**P_(-1.6), **R(24)}, "tete": R(lambda t: -17 + 3 * S(t), lambda t: 16 * S(t), lambda t: 7 * S(t, 1, .2)), "yeux": ferme(.15, .6, .68), **ot, "pendentif": R(-22), **pattes(-24, 60, 0, 6, plat=1), **queue(38, 5, 1, 34, -8, 26)})
+    # dodo : pain de mie, yeux fermés, respiration
+    anim("sleep", 4, {"corps": {**P_(-3.75), "scale": lambda t: (1 + .02 * S(t), 1 + .03 * S(t), 1)}, "tete": {**P_(-2.1, .6), **R(lambda t: -4 + 2 * S(t), 14, 9)}, "yeux": {"scale": lambda t: (1, .1, 1)}, "oreilleg": R(12, 0, 8), "oreilled": R(12, 0, lambda t: -8 - 14 * tic(t, .6)), "pendentif": R(60), **pattes(84, 84, -8, -8), **queue(46, 3, 1, 40, -30, 48)})
+    anim("swim", .8, {"corps": {**P_(lambda t: .5 * S(t)), **R(10, 0, lambda t: 5 * S(t))}, "tete": R(6), "oreilleg": R(0, 0, 14), "oreilled": R(0, 0, -14), **pattes(lambda t: 20 + 42 * S(t), lambda t: -14 + 42 * S(t), lambda t: -55 * leve(t), lambda t: -55 * leve(t), (0, .5, .5, 0)), **queue(38, 16, 1, 22, -10)})
+    au_sol(p, "corps", ("idle", "walk", "land", "creep", "sit", "sleep"), ("run",), ("corps", "torse", *(a + b for a in ("avg", "avd", "arg", "ard") for b in ("2", "3"))))
+
+
 # ------------------------------------------------------------------ chat noir
 
 def chat():
@@ -172,43 +215,7 @@ def chat():
     p.bone("q2", (0, 8.5, 10.7), "q1", (-35, 0, 0)); p.cube("q2", (-1, 7.5, 10.3), (1, 9.5, 15), poil)
     p.bone("q3", (0, 8.5, 14.7), "q2", (35, 0, 0)); p.cube("q3", (-1.2, 7.3, 14.4), (1.2, 9.7, 17), violet)
     p.cube("q3", (-1.6, 6.9, 16.8), (1.6, 10.1, 19.4), lambda f, x, y, w, h: CLAIR if p.r.random() < .35 else TURQ, True); p.cube("q3", (-1, 7.5, 19.4), (1, 9.5, 21), lambda *a: TURQ, True); p.cube("q3", (-.5, 8, 21), (.5, 9, 22.3), lambda *a: FONCE, True)
-    # --- animations. Angle x positif : patte vers l'avant, nez vers le haut ; genou négatif : pied replié vers l'arrière.
-    R = lambda x=0, y=0, z=0: {"rotation": lambda t: tuple(v(t) if callable(v) else v for v in (x, y, z))}
-    P_ = lambda y, z=0: {"position": lambda t: (0, y(t) if callable(y) else y, z(t) if callable(z) else z)}
-    def pattes(av, ar, gav=0, gar=0, dec=(0, 0, 0, 0), plat=.75):
-        """hanche et genou (fonction de t ou angle) des pattes avant et arrière ; dec : décalage de chaque patte ; plat : part de l'angle que la cheville rattrape (1 = pied à plat)"""
-        o = {}
-        for (n, h, g), d in zip((("avg", av, gav), ("avd", av, gav), ("arg", ar, gar), ("ard", ar, gar)), dec):
-            f = lambda v, d=d: (lambda t: v(t + d)) if callable(v) else v
-            h, g = f(h), f(g); va = lambda v, t: v(t) if callable(v) else v
-            o[n], o[n + "2"], o[n + "3"] = R(h), R(g), R(lambda t, h=h, g=g: -plat * (va(h, t) + va(g, t)))
-        return o
-    def queue(q1, balance, k=1, q2=0, q3=0, cote=0):
-        return {"q1": R(q1, lambda t: balance * S(t, k) + cote), "q2": R(q2, lambda t: balance * S(t, k, -.15) + cote), "q3": R(q3, lambda t: 1.3 * balance * S(t, k, -.3) + cote)}
-    tic = lambda t, d, l=.03: max(0, 1 - abs(t - d) / l)
-    ferme = lambda *q: {"scale": lambda t: (1, 1 - .92 * min(1, sum(tic(t, d, .035) for d in q)), 1)}
-    leve = lambda t: max(0, math.cos(2 * math.pi * t))                       # la patte avance : on plie le genou
-    ot = {"oreilleg": R(0, 0, lambda t: 16 * tic(t, .3)), "oreilled": R(0, 0, lambda t: -16 * tic(t, .7))}
-    p.anim("idle", 4, {"tete": R(lambda t: 2 * S(t, 2), lambda t: 11 * S(t), lambda t: 6 * S(t, 1, .25)), "torse": R(lambda t: 1.2 * S(t, 2)), "yeux": ferme(.2, .75), **ot, "pendentif": R(0, 0, lambda t: 5 * S(t, 2)), **queue(lambda t: 4 * S(t), 18)})
-    p.anim("walk", .6, {"corps": {**P_(lambda t: .35 * abs(S(t))), **R(0, lambda t: 3 * S(t), lambda t: 2 * S(t))}, "torse": R(0, lambda t: -6 * S(t)), "tete": R(lambda t: 3 * S(t, 2), lambda t: 3 * S(t), lambda t: -2 * S(t)), "pendentif": R(lambda t: 10 * S(t, 2)),
-                        **pattes(lambda t: 30 * S(t), lambda t: 30 * S(t), lambda t: -48 * leve(t), lambda t: -40 * leve(t), (0, .5, .5, 0)), **queue(0, 14)})
-    # course : galop, le dos se plie et se tend, oreilles couchées, queue à l'horizontale
-    p.anim("run", .5, {"corps": {**P_(lambda t: .9 + 1.3 * S(t, 1, .1)), **R(lambda t: 11 * S(t, 1, .3))}, "torse": R(lambda t: 15 * S(t, 1, .05)), "tete": R(lambda t: -6 - 14 * S(t, 1, .15)), "oreilleg": R(26), "oreilled": R(26), "pendentif": R(lambda t: 30 + 20 * S(t)),
-                       **pattes(lambda t: 8 + 56 * S(t), lambda t: 4 - 54 * S(t), lambda t: -70 * leve(t), lambda t: -55 * max(0, -math.cos(2 * math.pi * t)), (0, .08, 0, .08)), **queue(lambda t: 44 + 12 * S(t, 1, .3), 5, 1, lambda t: 22 + 12 * S(t, 1, .1), -20)})
-    # saut : corps étiré vers le haut ; chute : pattes avant cherchent le sol, queue en l'air ; atterrissage : s'écrase puis se relève
-    p.anim("jump", .4, {"corps": R(lambda t: 24 + 2 * S(t)), "torse": R(8), "tete": R(-12), "oreilleg": R(18), "oreilled": R(18), "pendentif": R(-22), **pattes(48, -52, lambda t: -18 + 5 * S(t), -12, (0, .5, 0, .5), .2), **queue(34, 4, 1, 20, -10)})
-    p.anim("fall", .6, {"corps": R(lambda t: -14 + 2 * S(t)), "torse": R(-4), "tete": R(16), "oreilleg": R(-10, 0, 12), "oreilled": R(-10, 0, -12), "pendentif": R(25), **pattes(lambda t: 32 + 9 * S(t), lambda t: 34 + 9 * S(t), -12, -50, (0, .5, .25, .75)), **queue(-24, 22, 1, -10, 10)})
-    ecrase = lambda t: math.sin(math.pi * min(1, t * 1.15 + .25)) if t < .65 else max(0, math.sin(math.pi * min(1, t * 1.15 + .25)))
-    p.anim("land", .5, {"corps": {**P_(lambda t: -1.9 * ecrase(t)), **R(lambda t: -5 * ecrase(t))}, "tete": R(lambda t: -14 * ecrase(t)), "yeux": {"scale": lambda t: (1, 1 - .7 * ecrase(t), 1)}, "pendentif": R(lambda t: 18 * S(t, 2)), **pattes(lambda t: 46 * ecrase(t), lambda t: 46 * ecrase(t), lambda t: -92 * ecrase(t), lambda t: -92 * ecrase(t), plat=1), **queue(lambda t: 22 * ecrase(t), 8)})
-    # accroupi en marchant : chasse, ventre au ras du sol
-    p.anim("creep", 1, {"corps": {**P_(lambda t: -2 + .2 * S(t, 2)), **R(-2, lambda t: 4 * S(t))}, "torse": R(-3, lambda t: -7 * S(t)), "tete": R(6, lambda t: 2 * S(t)), "oreilleg": R(20), "oreilled": R(20),
-                        **pattes(lambda t: 58 + 20 * S(t), lambda t: 58 + 20 * S(t), lambda t: -100 - 14 * leve(t), lambda t: -100 - 14 * leve(t), (0, .5, .5, 0), 1), **queue(44, 12, 2, 30, -30)})
-    # assis : accroupi sans bouger, en véhicule, ou après quelques secondes sans bouger
-    p.anim("sit", 4, {"corps": {**P_(-1.6), **R(24)}, "tete": R(lambda t: -17 + 3 * S(t), lambda t: 16 * S(t), lambda t: 7 * S(t, 1, .2)), "yeux": ferme(.15, .6, .68), **ot, "pendentif": R(-22), **pattes(-24, 60, 0, 6, plat=1), **queue(38, 5, 1, 34, -8, 26)})
-    # dodo : pain de mie, yeux fermés, respiration
-    p.anim("sleep", 4, {"corps": {**P_(-3.75), "scale": lambda t: (1 + .02 * S(t), 1 + .03 * S(t), 1)}, "tete": {**P_(-2.1, .6), **R(lambda t: -4 + 2 * S(t), 14, 9)}, "yeux": {"scale": lambda t: (1, .1, 1)}, "oreilleg": R(12, 0, 8), "oreilled": R(12, 0, lambda t: -8 - 14 * tic(t, .6)), "pendentif": R(60), **pattes(84, 84, -8, -8), **queue(46, 3, 1, 40, -30, 48)})
-    p.anim("swim", .8, {"corps": {**P_(lambda t: .5 * S(t)), **R(10, 0, lambda t: 5 * S(t))}, "tete": R(6), "oreilleg": R(0, 0, 14), "oreilled": R(0, 0, -14), **pattes(lambda t: 20 + 42 * S(t), lambda t: -14 + 42 * S(t), lambda t: -55 * leve(t), lambda t: -55 * leve(t), (0, .5, .5, 0)), **queue(38, 16, 1, 22, -10)})
-    au_sol(p, "corps", ("idle", "walk", "land", "creep", "sit", "sleep"), ("run",), ("corps", "torse", *(a + b for a in ("avg", "avd", "arg", "ard") for b in ("2", "3"))))
+    quadrupede(p)
     return p
 
 

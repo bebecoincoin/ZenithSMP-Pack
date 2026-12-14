@@ -9,6 +9,7 @@ import os
 
 from PIL import Image
 
+import nouvelan3d
 import soft3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,7 +43,7 @@ def rendu(n):
 
 if __name__ == "__main__":
     for n in NOMS:
-        im = rendu(n)
+        im = rendu(n) if n != "nouvelan" else nouvelan3d.icone_cle()
         im.save(f"{HERE}/src/icons/key_{n}.png")
         im.resize((64, 64), Image.LANCZOS).save(f"{B}/key_{n}.png")
     print("icônes de clés :", len(NOMS))

@@ -6,161 +6,128 @@ Toutes les faces ont la teinte TEINTE : le shader (shaders.py) la reconnaît et 
 """
 import math
 import os
-import random
 import sys
 
 from PIL import Image, ImageDraw
 
+import atelier3d as A
+from atelier3d import M, bandes, cadre, ton
+
 TEINTE = (254, 253, 252)
 IDS = ("aile_ange", "aile_demon", "aureole")
-S = 64                                            # planche de 64 x 64
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-def mix(a, b, t): return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
-def lum(c, k): return tuple(max(0, min(255, round(v * k))) for v in c)
-
-
-class Modele:
-    def __init__(self):
-        self.im, self.els = Image.new("RGBA", (S, S), (0, 0, 0, 0)), []
-
-    def zone(self, x, y, w, h, f):
-        for j in range(h):
-            for i in range(w):
-                c = f(i, j)
-                if c is not None: self.im.putpixel((x + i, y + j), tuple(c[:3]) + (c[3] if len(c) > 3 else 255,))
-        return x, y, x + w, y + h
-
-    def box(self, a, b, uv, angle=0, o=None, axe="z", lueur=0, faces="north south east west up down", bord=None):
-        """uv : zone (px) des grandes faces ; bord : zone des autres"""
-        k = 16 / S
-        g = [round(v * k, 4) for v in uv]
-        t = [round(v * k, 4) for v in (bord or (uv[0], uv[1], uv[0] + 1, uv[1] + 1))]
-        e = {"from": [round(v, 3) for v in a], "to": [round(v, 3) for v in b],
-             "faces": {f: {"uv": g if f in ("north", "south") else t, "texture": "#0", "tintindex": 0} for f in faces.split()}}
-        if "north" in e["faces"]: e["faces"]["north"]["uv"] = [g[2], g[1], g[0], g[3]]      # même dessin des deux côtés
-        if angle: e["rotation"] = {"angle": round(angle, 2), "axis": axe, "origin": [round(v, 3) for v in (o or a)]}
-        if lueur: e["light_emission"] = lueur
-        self.els.append(e)
-        return self
-
-    def miroir(self):
-        """la même pièce vue dans un miroir (aile gauche) : pas d'échelle négative, le jeu cacherait les mauvaises faces"""
-        m = Modele(); m.im = self.im
-        for e in self.els:
-            a, b, f = e["from"], e["to"], dict(e["faces"])
-            f = {{"east": "west", "west": "east"}.get(k, k): {**v, "uv": [v["uv"][2], v["uv"][1], v["uv"][0], v["uv"][3]]} for k, v in f.items()}
-            n = {**e, "from": [round(16 - b[0], 3), *a[1:]], "to": [round(16 - a[0], 3), *b[1:]], "faces": f}
-            if "rotation" in e:
-                r = e["rotation"]
-                n["rotation"] = {**r, "angle": -r["angle"], "origin": [round(16 - r["origin"][0], 3), *r["origin"][1:]]}
-            m.els.append(n)
-        return m
-
-    def json(self, nom):
-        return {"texture_size": [S, S], "textures": {"0": f"zenith:item/parure_{nom}", "particle": f"zenith:item/parure_{nom}"}, "elements": self.els}
 
 
 def aile_ange():
-    """aile d'archange : trois rangées de plumes épaisses (trois pavés chacune, de plus en plus étroits), bras blanc, or aux bouts"""
-    m, R = Modele(), random.Random(5)
-    def plume(clair, bas, bout):                         # dessin 24 x 6 : racine à gauche, pointe à droite, arête au milieu
-        def f(x, y):
-            t = x / 23
-            c = mix(rgb(clair), rgb(bas), t ** 1.6 * .8)
-            if bout and t > .78 + .03 * (y % 2): c = mix(rgb(bout), rgb("C98A24"), max(0, (t - .85) * 2.5))
-            return lum(c, (1.04, 1., .9, 1., .97, .84)[y] * R.uniform(.985, 1.01))
+    """aile d'archange : trois rangées de plumes peintes (hampe claire, bout doré), bras de nacre, pièces d'or et gemme"""
+    m = A.Modele()
+    def peint(r, bout):
+        def f(face, x, y, w, h):
+            if face not in ("north", "south"): return ton(r, 2.4 if face == "up" else 1.2)
+            if face == "north": x = w - 1 - x                                   # racine à gauche des deux côtés
+            t = x / max(1, w - 1); l = 3.3 - 1.5 * t + (.9 if y == 0 else -.9 if y == h - 1 else .25 if y == h // 2 else 0)
+            if bout and x >= w - 2 - (y == h // 2): return ton(bout, 3 + (y == 0) - (y == h - 1))
+            return ton(r, l)
         return f
-    P = [m.zone(0, i * 7, 24, 6, plume(*c)) for i, c in enumerate((("FFFFFF", "C3D3EC", "F4C65A"), ("FFFFFF", "CEDCF1", ""), ("FFFDF6", "E6E9F2", ""), ("FFF8E4", "F3DCA0", "")))]
-    T = [m.zone(26, i * 7, 6, 6, lambda x, y, c=c: lum(rgb(c), R.uniform(.95, 1.02))) for i, c in enumerate(("DDE6F4", "E6EDF8", "F2F2F2", "F0D48C"))]
-    blanc = m.zone(36, 0, 16, 6, lambda x, y: lum(rgb("FFFFFF"), (1, 1, .97, .94, .9, .84)[y] * R.uniform(.985, 1)))
-    orr = m.zone(36, 8, 8, 8, lambda x, y: lum(rgb("F7C957"), (1.15, 1.08, 1, .97, .92, .86, .8, .7)[y]))
-    def penne(x, y, z, l, w, an, d, ep):
-        """trois pavés emboîtés : racine fine, milieu large, pointe"""
-        u, v = P[d], T[d]
-        for k, (a, b, h, e) in enumerate(((0, .3, .8, .8), (.28, .88, 1, 1), (.86, 1, .72, .8))):
-            m.box((x + l * a, y - w * h / 2, z - ep * e / 2), (x + l * b, y + w * h / 2, z + ep * e / 2), (u[0] + 24 * a, u[1], u[0] + 24 * b, u[3]), an, (x, y, z), bord=v)
+    def penne(x, y, z, l, w, an, r, bout, ep):
+        o = (x, y, z)
+        m.box(x, y - w * .36, z - ep * .4, x + l * .3, y + w * .36, z + ep * .4, peint(r, None), ("z", an, o))
+        m.box(x + l * .25, y - w / 2, z - ep / 2, x + l * .86, y + w / 2, z + ep / 2, peint(r, None), ("z", an, o))
+        m.box(x + l * .84, y - w * .34, z - ep * .4, x + l, y + w * .34, z + ep * .4, peint(r, bout), ("z", an, o))
     S_, C, W = (8, 8), (12.2, 16.8), (18.6, 20.2)        # épaule, coude, poignet
     def bras(t):                                         # 0 épaule, 1 coude, 2 poignet
         a, b, t = (S_, C, t) if t < 1 else (C, W, t - 1)
         return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
-    # rémiges : du poignet (longues, presque à l'horizontale) à l'épaule (pendantes)
-    n = 13
-    for i in range(n):
+    n = 14
+    for i in range(n):                                   # rémiges
         t = i / (n - 1); x, y = bras(2 - 1.75 * t); pli = min(1, t * 1.9)
-        penne(x, y - .5, 9.3 + (i % 2) * .42, 13.2 - 1.2 * pli - 4.8 * max(0, t - .35), 2.9, 4 - 92 * pli ** .8 - 6 * t, 0 if i < 7 else 1, .62)
-    for i in range(9):                                   # couvertures
-        t = i / 8; x, y = bras(1.96 - 1.62 * t)
-        penne(x, y - .2, 8.35 + (i % 2) * .3, 8.2 - 2.4 * t, 2.7, -8 - 84 * min(1, t * 1.7) ** .8, 2, .55)
-    for i in range(8):                                   # petites plumes dorées
-        t = i / 7; x, y = bras(1.9 - 1.5 * t)
-        penne(x, y, 7.6 + (i % 2) * .24, 4.6 - 1.2 * t, 2.3, -22 - 72 * min(1, t * 1.6) ** .8, 3, .5)
-    for a, b, e in ((S_, C, 2.3), (C, W, 2.0)):          # bras
+        penne(x, y - .5, 9.4 + (i % 2) * .46 + i * .012, 13.2 - 1.2 * pli - 4.8 * max(0, t - .35), 3.3, 6 - 94 * pli ** .8 - 6 * t, "plume", "or" if i < 9 else None, .7)
+    for i in range(10):                                  # couvertures
+        t = i / 9; x, y = bras(1.96 - 1.62 * t)
+        penne(x, y - .2, 8.4 + (i % 2) * .32 + i * .012, 8.4 - 2.4 * t, 3.1, -8 - 84 * min(1, t * 1.7) ** .8, "plume", None, .6)
+    for i in range(7):                                   # petites plumes de champagne
+        t = i / 6; x, y = bras(1.9 - 1.5 * t)
+        penne(x, y, 7.6 + (i % 2) * .26 + i * .012, 4.8 - 1.2 * t, 2.6, -22 - 72 * min(1, t * 1.6) ** .8, "creme", "champ", .55)
+    N, o = M("plume", d=1, taches=False), M("or", taches=False)
+    for a, b, e in ((S_, C, 2.4), (C, W, 2.1)):          # bras
         l = math.hypot(b[0] - a[0], b[1] - a[1]); an = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-        m.box((a[0] - .5, a[1] - e / 2, 6.9), (a[0] + l + .5, a[1] + e / 2, 9.2), blanc, an, (*a, 8), bord=blanc)
-    m.box((C[0] - 1.4, C[1] - 1.4, 6.7), (C[0] + 1.4, C[1] + 1.4, 9.4), blanc, 45, (*C, 8), bord=blanc)
-    m.box((W[0] - .9, W[1] - 1.2, 6.8), (W[0] + 1.5, W[1] + 1.2, 9.3), blanc, 12, (*W, 8), bord=blanc)
-    x, y = bras(.55); m.box((x - .6, y - 1.45, 6.6), (x + .6, y + 1.45, 9.5), orr, 64, (x, y, 8), bord=orr)      # anneaux d'or
-    x, y = bras(1.5); m.box((x - .5, y - 1.3, 6.65), (x + .5, y + 1.3, 9.45), orr, 28, (x, y, 8), bord=orr)
+        m.box(a[0] - .5, a[1] - e / 2, 6.9, a[0] + l + .5, a[1] + e / 2, 9.2, N, ("z", an, (*a, 8)))
+        for t in (.3, .62): q = a[0] + l * t; m.box(q, a[1] - e / 2 - .22, 6.7, q + 1.3, a[1] + e / 2 + .22, 9.4, o, ("z", an, (*a, 8)))
+    m.box(C[0] - 1.7, C[1] - 1.7, 6.5, C[0] + 1.7, C[1] + 1.7, 9.6, cadre("or", M("cerise", d=.6)), ("z", 45, (*C, 8)))
+    m.box(W[0] - 1, W[1] - 1.4, 6.7, W[0] + 1.6, W[1] + 1.4, 9.4, o, ("z", 14, (*W, 8))).box(W[0] + .6, W[1] + .6, 7.2, W[0] + 3.2, W[1] + 1.9, 8.9, o, ("z", 40, (*W, 8))).box(W[0] + 2.8, W[1] + .8, 7.5, W[0] + 4.8, W[1] + 1.6, 8.6, M("champ", taches=False), ("z", 40, (*W, 8)))
     return m
 
 
 def aile_demon():
-    m, R = Modele(), random.Random(6)
+    """aile de démon : membrane peinte (veines de braise, bord brûlé et déchiré), os noueux, griffes"""
+    m = A.Modele()
     racine, coude, poignet = (8, 8), (13, 15.5), (18.5, 17.5)
     doigts = [(30, 12), (27, 3.5), (20.5, -1), (13, .5)]
-    # membrane : 46 x 46 px pour 23 x 23 unités, de (7.5, 19) vers le bas à droite
-    X0, Y1, K = 7.5, 19, 2
+    X0, Y1, K, N_ = 7.5, 19, 2, 46
     q = lambda p: ((p[0] - X0) * K, (Y1 - p[1]) * K)
-    g = Image.new("L", (46 * 4, 46 * 4), 0)
-    d = ImageDraw.Draw(g)
-    def creux(a, b, c, f):                                  # bord arrondi entre deux doigts, tiré vers le poignet
-        return [tuple(((1 - t) ** 2 * a[k] + 2 * t * (1 - t) * (((a[k] + b[k]) / 2) * (1 - f) + c[k] * f) + t * t * b[k]) for k in (0, 1)) for t in [i / 10 for i in range(11)]]
+    g = Image.new("L", (N_ * 4, N_ * 4), 0)
+    def creux(a, b, c, f): return [tuple(((1 - t) ** 2 * a[k] + 2 * t * (1 - t) * (((a[k] + b[k]) / 2) * (1 - f) + c[k] * f) + t * t * b[k]) for k in (0, 1)) for t in [i / 10 for i in range(11)]]
     bord = []
     for a, b in zip(doigts, doigts[1:]): bord += creux(a, b, poignet, .55)
     bord += creux(doigts[-1], (8, 5.5), coude, .4)
-    d.polygon([tuple(v * 4 for v in q(p)) for p in [racine, coude, poignet, *bord]], fill=255)
-    g = g.resize((46, 46), Image.BOX)
-    def memb(x, y):
-        if g.getpixel((x, y)) < 120: return None
-        px, py = X0 + x / K, Y1 - y / K
-        dp = math.hypot(px - poignet[0], py - poignet[1]) / 15
-        an = math.atan2(py - poignet[1], px - poignet[0])
-        dd = min(abs(an - math.atan2(b - poignet[1], a - poignet[0])) for a, b in doigts)     # près d'un doigt : plus sombre
-        c = mix(rgb("C8202F"), rgb("4A0712"), min(1, dp * .95))
-        lim = any(not (0 <= x + i < 46 and 0 <= y + j < 46) or g.getpixel((x + i, y + j)) < 120 for i, j in ((1, 0), (-1, 0), (0, 1)))
-        if lim: return rgb("2A030A")
-        if (x * 7 + y * 3 + x * y) % 23 == 0: return lum(c, 1.35)                              # veines
-        return lum(c, (.7 + min(.4, dd * 1.6)) * R.uniform(.95, 1.05))
-    z = m.zone(0, 0, 46, 46, memb)
-    m.box((X0, Y1 - 23, 8), (X0 + 23, Y1, 8.02), z, faces="north south")
-    cuir = m.zone(48, 0, 14, 4, lambda x, y: lum(rgb("3A0A12"), [1.5, 1.15, .95, .7][y] * R.uniform(.92, 1.06)))
-    os_ = m.zone(48, 6, 14, 3, lambda x, y: lum(rgb("55121C"), [1.35, 1, .75][y] * R.uniform(.94, 1.04)))
-    corne = m.zone(48, 12, 8, 4, lambda x, y: mix(rgb("E8D9BC"), rgb("6C5540"), x / 8))
-    def barre(a, b, e, zone, p=None):
-        l = math.hypot(b[0] - a[0], b[1] - a[1])
-        p = p or e
-        m.box((a[0], a[1] - e / 2, 8 - p / 2), (a[0] + l, a[1] + e / 2, 8 + p / 2), zone, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), (*a, 8), bord=zone)
-    barre(racine, coude, 2, cuir); barre(coude, poignet, 1.7, cuir)
-    for p in doigts:
-        mi = ((poignet[0] * .45 + p[0] * .55) + .4, (poignet[1] * .45 + p[1] * .55) + .4)      # doigt plié
-        barre(poignet, mi, .95, os_); barre(mi, p, .6, os_)
-    barre(poignet, (poignet[0] + 1.2, poignet[1] + 4), 1, corne); barre((poignet[0] + 1.2, poignet[1] + 4), (poignet[0] + 3, poignet[1] + 5.4), .6, corne)
-    barre(coude, (coude[0] - 1.2, coude[1] + 2.2), .8, corne)
+    ImageDraw.Draw(g).polygon([tuple(v * 4 for v in q(p)) for p in [racine, coude, poignet, *bord]], fill=255)
+    g = g.resize((N_, N_), Image.BOX)
+    trous = ((22.6, 4.8, .9), (16.6, 4.6, .7), (25.4, 8.4, .75))
+    def dedans(x, y): return 0 <= x < N_ and 0 <= y < N_ and g.getpixel((x, y)) >= 120 and all(math.hypot(X0 + x / K - a, (Y1 - y / K - b) * .6) > r for a, b, r in trous)
+    ang = sorted(math.atan2(b - poignet[1], a - poignet[0]) for a, b in doigts)
+    def memb(face, x, y, w, h):
+        if face == "north": x = N_ - 1 - x
+        if not dedans(x, y): return None
+        px, py = X0 + x / K, Y1 - y / K; d = math.hypot(px - poignet[0], py - poignet[1]); an = math.atan2(py - poignet[1], px - poignet[0])
+        if not all(dedans(x + i, y + j) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))): return ton("sang", 0)
+        dd = min(abs(an - v) for v in ang) * d                                       # distance au doigt le plus proche
+        l = 3.1 - d / 6.2 - (1 if dd < 1 else 0)
+        if int(d * 1.15 + 2.2 * math.sin(an * 9)) % 5 == 0 and dd > 1.4 and d > 4: return ton("feu", 2.6 - d / 9)   # veines de braise
+        return ton("sang", l + (.6 if A.bruit(x // 4, y // 3, 5) < .2 else 0))
+    m.box(X0, Y1 - 23, 8, X0 + 23, Y1, 8.02, memb, d=K, faces="north south")
+    cuir, os_, corne = M("sang", d=-.9, taches=False), M("sang", d=-.5, taches=False), M("ivoire", d=-.6, taches=False)
+    def barre(a, b, e, mat, p=None):
+        l = math.hypot(b[0] - a[0], b[1] - a[1]); p = p or e
+        m.box(a[0], a[1] - e / 2, 8 - p / 2, a[0] + l, a[1] + e / 2, 8 + p / 2, mat, ("z", math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), (*a, 8)))
+    def noeud(p, r, mat=cuir): m.box(p[0] - r, p[1] - r, 8 - r, p[0] + r, p[1] + r, 8 + r, mat, ("z", 45, (*p, 8)))
+    barre(racine, coude, 2.3, cuir); barre(coude, poignet, 1.9, cuir); noeud(racine, 1.5); noeud(coude, 1.45); noeud(poignet, 1.35)
+    for t in (.3, .6):                                                                # plaques d'os sur le bras
+        p = tuple(racine[k] + (coude[k] - racine[k]) * t for k in (0, 1)); m.box(p[0] - .5, p[1] + .6, 7.2, p[0] + .7, p[1] + 2.1, 8.8, corne, ("z", 56, (*p, 8)))
+    for k, p in enumerate(doigts):
+        mi = ((poignet[0] * .45 + p[0] * .55) + .4, (poignet[1] * .45 + p[1] * .55) + .4)
+        barre(poignet, mi, 1.15, os_); barre(mi, p, .75, os_); noeud(mi, .62, os_)
+        a = math.atan2(p[1] - mi[1], p[0] - mi[0]); z = (p[0] + 1.5 * math.cos(a), p[1] + 1.5 * math.sin(a)); barre(p, (min(31.5, z[0]), z[1]), .6, corne)
+    P1, P2, P3 = (poignet[0] + .8, poignet[1] + 2.4), (poignet[0] + 2, poignet[1] + 4.4), (poignet[0] + 4, poignet[1] + 5.6)
+    barre(poignet, P1, 1.4, corne); barre(P1, P2, 1.05, corne); barre(P2, P3, .65, corne)
+    barre(coude, (coude[0] - 1.4, coude[1] + 2.2), 1.1, corne); barre((coude[0] - 1.4, coude[1] + 2.2), (coude[0] - 3, coude[1] + 3.2), .65, corne)
     return m
 
 
 def aureole():
-    """auréole fine et lumineuse : anneau clair, liseré d'or"""
-    m = Modele()
-    a = m.zone(0, 0, 16, 4, lambda x, y: [rgb("FFFEF2"), rgb("FFF7CF"), rgb("FFEFA8"), rgb("FFE27A")][y])
-    o = m.zone(0, 6, 8, 4, lambda x, y: [rgb("FFD866"), rgb("F7C957"), rgb("E9AC38"), rgb("C98A24")][y])
-    n, r = 24, 5.2
-    for q, h, e, z in ((r, .32, .3, a), (r + .42, .2, .16, o)):
-        w = 2 * (q + e) * math.tan(math.pi / n) + .04
-        for i in range(n): m.box((8 - w / 2, 8 - h, 8 - q - e), (8 + w / 2, 8 + h, 8 - q + e), (i % 8, z[1], i % 8 + 4, z[3]), 360 * i / n, (8, 8, 8), "y", 15, bord=(0, z[1], 4, z[1] + 2))
+    """auréole : anneau d'or ciselé, filet de lumière, huit perles et une étoile devant"""
+    m = A.Modele(); n = 24
+    m.anneau(8, 8, 8, 5.4, .75, .42, bandes("or", "champ", 2, 1), n, "y", glow=15, d=2); m.anneau(8, 8.1, 8, 4.95, .3, .24, M("lueur", True, d=1, taches=False), n, "y", glow=15); m.anneau(8, 8.1, 8, 5.85, .3, .24, M("lueur", True, d=1, taches=False), n, "y", glow=15)
+    for i in range(1, 8):
+        a = 45 * i; m.box(7.45, 7.45, 2.0, 8.55, 8.55, 3.1, M("lueur", taches=False), ("y", a, (8, 8, 8)), glow=15)
+    m.etoile(8, 8.3, 2.3, 1.5, .7, "or", glow=15)
     return m
+
+
+def elements(m, miroir=False):
+    """éléments Java teintés (voir TEINTE) ; miroir : aile gauche, sans échelle négative (le jeu cacherait les mauvaises faces)"""
+    els = m.elements()
+    for e in els:
+        for v in e["faces"].values(): v["tintindex"] = 0
+    if not miroir: return els
+    out = []
+    for e in els:
+        a, b = e["from"], e["to"]; n = dict(e, **{"from": [round(16 - b[0], 3), *a[1:]], "to": [round(16 - a[0], 3), *b[1:]]})
+        n["faces"] = {{"east": "west", "west": "east"}.get(k, k): dict(v, uv=[v["uv"][2], v["uv"][1], v["uv"][0], v["uv"][3]]) for k, v in e["faces"].items()}
+        if "rotation" in e: r = e["rotation"]; n["rotation"] = dict(r, angle=r["angle"] * (1 if r["axis"] == "x" else -1), origin=[round(16 - r["origin"][0], 3), *r["origin"][1:]])
+        out.append(n)
+    return out
 
 
 def build(pack, wj):
@@ -168,34 +135,25 @@ def build(pack, wj):
     os.makedirs(f"{a}/textures/item", exist_ok=True)
     for nom in IDS:
         m = globals()[nom]()
-        m.im.save(f"{a}/textures/item/parure_{nom}.png")
-        for cle, mm in ((nom, m), (nom + "_g", m.miroir())) if nom.startswith("aile") else ((nom, m),):
-            j = mm.json(nom)
+        m.atlas()[0].save(f"{a}/textures/item/parure_{nom}.png")
+        for cle, g in ((nom, False), (nom + "_g", True)) if nom.startswith("aile") else ((nom, False),):
+            j = {"textures": {"0": f"zenith:item/parure_{nom}", "particle": f"zenith:item/parure_{nom}"}, "elements": elements(m, g)}
             if nom == "aureole": j["display"] = dict(j.get("display", {}), gui={"rotation": [38, 0, 0], "scale": [1.25, 1.25, 1.25]})     # menu : vue de trois quarts
             wj(f"{a}/models/item/parure_{cle}.json", j)
             wj(f"{a}/items/parure_{cle}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/parure_{cle}",
                                                            "tints": [{"type": "minecraft:constant", "value": TEINTE[0] << 16 | TEINTE[1] << 8 | TEINTE[2]}]}})
 
 
-def bbmodel(m, chemin):
-    import base64, io, json
-    b = io.BytesIO(); m.im.save(b, "PNG"); els = []
-    for k, e in enumerate(m.els):
-        r, rot = e.get("rotation"), [0, 0, 0]
-        if r: rot["xyz".index(r["axis"])] = r["angle"]
-        els.append({"uuid": str(k), "from": e["from"], "to": e["to"], "origin": r["origin"] if r else [8, 8, 8], "rotation": rot,
-                    "faces": {f: {"uv": [c * S / 16 for c in v["uv"]], "texture": 0} for f, v in e["faces"].items()}})
-    json.dump({"resolution": {"width": S, "height": S}, "elements": els, "outliner": [x["uuid"] for x in els],
-               "textures": [{"uv_width": S, "uv_height": S, "source": "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()}]}, open(chemin, "w"))
-
-
 if __name__ == "__main__":
-    import soft3d
-    o = Image.new("RGBA", (1640, 440), (58, 64, 78, 255))
-    for i, nom in enumerate(IDS):
-        t = sys.argv[1] + ".bbmodel"
-        bbmodel(globals()[nom](), t)
-        soft3d.render(t, sys.argv[1] + ".tmp.png", size=400, gui=[0, 180, 0] if i < 2 else [28, 20, 0])
-        r = Image.open(sys.argv[1] + ".tmp.png").convert("RGBA")
-        o.alpha_composite(r, (10 + i * 410, 20)); os.remove(t); os.remove(sys.argv[1] + ".tmp.png")
-    o.convert("RGB").save(sys.argv[1])
+    V = []
+    for nom in IDS:
+        m = globals()[nom]()
+        if nom == "aureole": V += [(A.voir(m, yaw=20, pitch=24, taille=640), nom)]; continue
+        def deux(d, y):
+            els = [dict(e) for e in elements(m)]; g = elements(m, True)
+            for e, s in [(e, 1) for e in els] + [(e, -1) for e in g]:                 # l'écart des deux charnières
+                for k in ("from", "to"): e[k] = [e[k][0] + 1.6 * s, *e[k][1:]]
+                if "rotation" in e: e["rotation"] = dict(e["rotation"], origin=[e["rotation"]["origin"][0] + 1.6 * s, *e["rotation"]["origin"][1:]])
+            return A.rendu(A.quads(els + g, m.atlas()[0]), yaw=y, pitch=8, taille=640)
+        V += [(deux(0, 0), nom + " devant"), (deux(0, 160), f"{nom} derrière ({len(m.els)})")]
+    A.planche(V, sys.argv[1], 2, 660)
