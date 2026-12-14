@@ -392,7 +392,8 @@ def build_fonts():
 
 # ---------------------------------------------------------------- textes du jeu
 def build_lang():
-    t = {"menu.game": GLYPHS["logo_menu"], "menu.paused": GLYPHS["logo_menu"]}
+    t = {"menu.game": GLYPHS["logo_menu"], "menu.paused": GLYPHS["logo_menu"],
+         "container.inventory": " "}          # le mot « Inventaire » passait sous la barre des fonds en pierre
     for lang in ("fr_fr", "en_us", "fr_ca"):
         wj(f"{PACK}/assets/minecraft/lang/{lang}.json", t)
 
