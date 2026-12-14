@@ -234,6 +234,8 @@ def furniture():
         out[fid] = (tex, meta, j, info)
     import bar3d   # meubles de bar maison
     out.update(bar3d.furniture())
+    import nouvelan3d   # décorations du Nouvel An
+    out.update(nouvelan3d.decorations())
     return out
 
 

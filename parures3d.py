@@ -1,4 +1,4 @@
-"""Parures portées (ailes d'ange, ailes de démon, anneau des abysses, auréole), dessinées ici de zéro : à nous.
+"""Parures portées (ailes d'ange, ailes de démon, auréole), dessinées ici de zéro : à nous.
 
 ZenithCosmetics les affiche en ItemDisplay accrochés au joueur. Une aile = un modèle, charnière en (8, 8, 8), qui part vers +x.
 Toutes les faces ont la teinte TEINTE : le shader (shaders.py) la reconnaît et n'affiche pas la parure collée à la caméra.
@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageDraw
 
 TEINTE = (254, 253, 252)
-IDS = ("aile_ange", "aile_demon", "anneau_abysse", "aureole")
+IDS = ("aile_ange", "aile_demon", "aureole")
 S = 64                                            # planche de 64 x 64
 
 
@@ -63,35 +63,46 @@ class Modele:
 
 
 def aile_ange():
+    """aile d'archange : trois rangées de plumes épaisses (trois pavés chacune, de plus en plus étroits), bras blanc, or aux bouts"""
     m, R = Modele(), random.Random(5)
-    # plumes : 4 dessins (rémiges claires, bouts bleutés ou dorés), 20 x 5 px, la pointe à droite
-    P = []
-    for n, (base, bout) in enumerate((("FFFFFF", "B9D3F2"), ("FBFDFF", "C9DDF6"), ("F2F7FF", "DCE8FA"), ("FFFDF4", "F3DFA6"))):
-        def f(x, y, base=base, bout=bout):
-            if (x >= 19 and y != 2) or (x >= 18 and y in (0, 4)): return None
-            c = mix(rgb(base), rgb(bout), max(0, (x - 8) / 11) ** 1.4)
-            return lum(c, {0: 1.0, 1: 1.0, 2: .9, 3: .95, 4: .7}[y] * (.8 if x >= 18 else 1))
-        P.append(m.zone(0, n * 6, 20, 5, f))
-    os_ = m.zone(24, 0, 12, 4, lambda x, y: lum(rgb("FFFFFF"), [1, .97, .93, .85][y] * R.uniform(.97, 1)))
-    orr = m.zone(24, 6, 4, 4, lambda x, y: [rgb("FFE9A8"), rgb("F6C95C"), rgb("DDA23A")][(x + y) % 3])
-    bras = lambda t: (8 + 10.5 * t, 8 + 9.5 * math.sin(t * math.pi * .56) - .6 * t)         # courbe du bras
-
-    def rang(n, l0, l1, a0, a1, w, z, dessin, t0=0., t1=1., ep=.35):
-        for i in range(n):
-            t = i / (n - 1)
-            x, y = bras(t0 + (t1 - t0) * t)
-            lo, an = l0 + (l1 - l0) * t ** .8, a0 + (a1 - a0) * t ** 1.25
-            zz = z + (i % 2) * .22
-            m.box((x, y - w / 2, zz), (x + lo, y + w / 2, zz + ep), P[dessin(i)], an, (x, y, zz))
-    rang(11, 8, 13.4, -104, -8, 3.1, 8.1, lambda i: i % 2)                        # rémiges
-    rang(8, 5.2, 8.2, -100, -20, 3, 7.5, lambda i: 2, 0, .97)                    # couvertures
-    rang(7, 2.8, 4.4, -96, -30, 2.6, 6.95, lambda i: 3, .05, .95)                # petites plumes dorées
-    pts = [bras(i / 6) for i in range(7)]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):                                  # bras
-        l = math.hypot(x1 - x0, y1 - y0)
-        m.box((x0, y0 - .85, 7), (x0 + l + .35, y0 + .85, 8.9), os_, math.degrees(math.atan2(y1 - y0, x1 - x0)), (x0, y0, 8), bord=(24, 0, 36, 4))
-    x, y = bras(.5)
-    m.box((x - .7, y - 1.15, 6.8), (x + .7, y + 1.15, 9.1), orr, 18, (x, y, 8), bord=orr)      # bague dorée
+    def plume(clair, bas, bout):                         # dessin 24 x 6 : racine à gauche, pointe à droite, arête au milieu
+        def f(x, y):
+            t = x / 23
+            c = mix(rgb(clair), rgb(bas), t ** 1.6 * .8)
+            if bout and t > .78 + .03 * (y % 2): c = mix(rgb(bout), rgb("C98A24"), max(0, (t - .85) * 2.5))
+            return lum(c, (1.04, 1., .9, 1., .97, .84)[y] * R.uniform(.985, 1.01))
+        return f
+    P = [m.zone(0, i * 7, 24, 6, plume(*c)) for i, c in enumerate((("FFFFFF", "C3D3EC", "F4C65A"), ("FFFFFF", "CEDCF1", ""), ("FFFDF6", "E6E9F2", ""), ("FFF8E4", "F3DCA0", "")))]
+    T = [m.zone(26, i * 7, 6, 6, lambda x, y, c=c: lum(rgb(c), R.uniform(.95, 1.02))) for i, c in enumerate(("DDE6F4", "E6EDF8", "F2F2F2", "F0D48C"))]
+    blanc = m.zone(36, 0, 16, 6, lambda x, y: lum(rgb("FFFFFF"), (1, 1, .97, .94, .9, .84)[y] * R.uniform(.985, 1)))
+    orr = m.zone(36, 8, 8, 8, lambda x, y: lum(rgb("F7C957"), (1.15, 1.08, 1, .97, .92, .86, .8, .7)[y]))
+    def penne(x, y, z, l, w, an, d, ep):
+        """trois pavés emboîtés : racine fine, milieu large, pointe"""
+        u, v = P[d], T[d]
+        for k, (a, b, h, e) in enumerate(((0, .3, .8, .8), (.28, .88, 1, 1), (.86, 1, .72, .8))):
+            m.box((x + l * a, y - w * h / 2, z - ep * e / 2), (x + l * b, y + w * h / 2, z + ep * e / 2), (u[0] + 24 * a, u[1], u[0] + 24 * b, u[3]), an, (x, y, z), bord=v)
+    S_, C, W = (8, 8), (12.2, 16.8), (18.6, 20.2)        # épaule, coude, poignet
+    def bras(t):                                         # 0 épaule, 1 coude, 2 poignet
+        a, b, t = (S_, C, t) if t < 1 else (C, W, t - 1)
+        return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+    # rémiges : du poignet (longues, presque à l'horizontale) à l'épaule (pendantes)
+    n = 13
+    for i in range(n):
+        t = i / (n - 1); x, y = bras(2 - 1.75 * t); pli = min(1, t * 1.9)
+        penne(x, y - .5, 9.3 + (i % 2) * .42, 13.2 - 1.2 * pli - 4.8 * max(0, t - .35), 2.9, 4 - 92 * pli ** .8 - 6 * t, 0 if i < 7 else 1, .62)
+    for i in range(9):                                   # couvertures
+        t = i / 8; x, y = bras(1.96 - 1.62 * t)
+        penne(x, y - .2, 8.35 + (i % 2) * .3, 8.2 - 2.4 * t, 2.7, -8 - 84 * min(1, t * 1.7) ** .8, 2, .55)
+    for i in range(8):                                   # petites plumes dorées
+        t = i / 7; x, y = bras(1.9 - 1.5 * t)
+        penne(x, y, 7.6 + (i % 2) * .24, 4.6 - 1.2 * t, 2.3, -22 - 72 * min(1, t * 1.6) ** .8, 3, .5)
+    for a, b, e in ((S_, C, 2.3), (C, W, 2.0)):          # bras
+        l = math.hypot(b[0] - a[0], b[1] - a[1]); an = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        m.box((a[0] - .5, a[1] - e / 2, 6.9), (a[0] + l + .5, a[1] + e / 2, 9.2), blanc, an, (*a, 8), bord=blanc)
+    m.box((C[0] - 1.4, C[1] - 1.4, 6.7), (C[0] + 1.4, C[1] + 1.4, 9.4), blanc, 45, (*C, 8), bord=blanc)
+    m.box((W[0] - .9, W[1] - 1.2, 6.8), (W[0] + 1.5, W[1] + 1.2, 9.3), blanc, 12, (*W, 8), bord=blanc)
+    x, y = bras(.55); m.box((x - .6, y - 1.45, 6.6), (x + .6, y + 1.45, 9.5), orr, 64, (x, y, 8), bord=orr)      # anneaux d'or
+    x, y = bras(1.5); m.box((x - .5, y - 1.3, 6.65), (x + .5, y + 1.3, 9.45), orr, 28, (x, y, 8), bord=orr)
     return m
 
 
@@ -140,34 +151,15 @@ def aile_demon():
     return m
 
 
-def anneau_abysse():
-    m = Modele()
-    a = m.zone(0, 0, 16, 4, lambda x, y: mix(rgb("B8FFF5"), rgb("1FB9B0"), (y + x % 3) / 5))
-    b = m.zone(0, 6, 16, 4, lambda x, y: mix(rgb("35A9C9"), rgb("0B3F59"), (y + x % 4) / 6))
-    o = m.zone(0, 12, 4, 4, lambda x, y: rgb("F2FFFD") if (x, y) in ((1, 1), (2, 1), (1, 2)) else rgb("7FF3E6"))
-    n = 28
-    for (r, ph, h, e, zone, lu) in ((12.6, 0, 1.5, .9, a, 15), (11.4, math.pi, 1.5, .7, b, 10)):
-        w = 2 * r * math.tan(math.pi / n) + .25
-        for i in range(n):
-            an = 2 * math.pi * i / n
-            y = 8 + math.sin(an * 2 + ph) * 3
-            x, z = 8, 8 - r
-            m.box((x - w / 2, y - h / 2, z - e / 2), (x + w / 2, y + h / 2, z + e / 2), (zone[0] + i % 12, zone[1], zone[0] + i % 12 + 4, zone[3]), math.degrees(an), (8, y, 8), "y", lu, bord=(zone[0], zone[1], zone[0] + 4, zone[3]))
-    for i in range(6):
-        an = 2 * math.pi * i / 6 + .3
-        x, z, y = 8 + math.cos(an) * 13.2, 8 + math.sin(an) * 13.2, 8 + math.sin(i * 2.3) * 4.5
-        t = .55 + (i % 3) * .2
-        m.box((x - t, y - t, z - t), (x + t, y + t, z + t), o, 45, (x, y, z), "y", 15, bord=o)
-    return m
-
-
 def aureole():
+    """auréole fine et lumineuse : anneau clair, liseré d'or"""
     m = Modele()
-    a = m.zone(0, 0, 16, 4, lambda x, y: [rgb("FFFBE0"), rgb("FFEFA0"), rgb("FFDD6A"), rgb("F2BC3C")][y])
-    n, r = 16, 5.4
-    w = 2 * r * math.tan(math.pi / n) + .3
-    for i in range(n):
-        m.box((8 - w / 2, 7.45, 8 - r - .55), (8 + w / 2, 8.55, 8 - r + .55), (i % 8, 0, i % 8 + 4, 4), 360 * i / n, (8, 8, 8), "y", 15, bord=(0, 0, 4, 2))
+    a = m.zone(0, 0, 16, 4, lambda x, y: [rgb("FFFEF2"), rgb("FFF7CF"), rgb("FFEFA8"), rgb("FFE27A")][y])
+    o = m.zone(0, 6, 8, 4, lambda x, y: [rgb("FFD866"), rgb("F7C957"), rgb("E9AC38"), rgb("C98A24")][y])
+    n, r = 24, 5.2
+    for q, h, e, z in ((r, .32, .3, a), (r + .42, .2, .16, o)):
+        w = 2 * (q + e) * math.tan(math.pi / n) + .04
+        for i in range(n): m.box((8 - w / 2, 8 - h, 8 - q - e), (8 + w / 2, 8 + h, 8 - q + e), (i % 8, z[1], i % 8 + 4, z[3]), 360 * i / n, (8, 8, 8), "y", 15, bord=(0, z[1], 4, z[1] + 2))
     return m
 
 
@@ -178,7 +170,9 @@ def build(pack, wj):
         m = globals()[nom]()
         m.im.save(f"{a}/textures/item/parure_{nom}.png")
         for cle, mm in ((nom, m), (nom + "_g", m.miroir())) if nom.startswith("aile") else ((nom, m),):
-            wj(f"{a}/models/item/parure_{cle}.json", mm.json(nom))
+            j = mm.json(nom)
+            if nom == "aureole": j["display"] = dict(j.get("display", {}), gui={"rotation": [38, 0, 0], "scale": [1.25, 1.25, 1.25]})     # menu : vue de trois quarts
+            wj(f"{a}/models/item/parure_{cle}.json", j)
             wj(f"{a}/items/parure_{cle}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/parure_{cle}",
                                                            "tints": [{"type": "minecraft:constant", "value": TEINTE[0] << 16 | TEINTE[1] << 8 | TEINTE[2]}]}})
 

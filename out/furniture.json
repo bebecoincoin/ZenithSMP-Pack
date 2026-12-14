@@ -41,6 +41,13 @@
     9.0,
     8.0
    ]
+  },
+  "nouvelan": {
+   "hinge": [
+    0.0,
+    13.0,
+    8.5
+   ]
   }
  },
  "furniture": {
@@ -2232,6 +2239,307 @@
    ],
    "model": "zenith:f_bar_lampe",
    "height": 1.0
+  },
+  "an_horloge": {
+   "name": "Horloge de minuit",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_horloge",
+   "height": 1.0
+  },
+  "an_2027": {
+   "name": "Grand 2027",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 8,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "light_at": [
+    0,
+    1,
+    0
+   ],
+   "model": "zenith:f_an_2027",
+   "height": 1.0
+  },
+  "an_enseigne": {
+   "name": "Enseigne Bonne Année",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 12,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "light_at": [
+    0,
+    1,
+    0
+   ],
+   "model": "zenith:f_an_enseigne",
+   "height": 1.0
+  },
+  "an_tour": {
+   "name": "Tour de flûtes",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_tour",
+   "height": 1.0
+  },
+  "an_bouteille": {
+   "name": "Bouteille géante",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_bouteille",
+   "height": 1.0
+  },
+  "an_buffet": {
+   "name": "Buffet du réveillon",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_buffet",
+   "height": 1.0
+  },
+  "an_ballons": {
+   "name": "Ballons de fête",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_ballons",
+   "height": 1.0
+  },
+  "an_boule": {
+   "name": "Boule à facettes",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 12,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "ceiling",
+   "light_at": [
+    0,
+    -1,
+    0
+   ],
+   "model": "zenith:f_an_boule",
+   "height": 1.0
+  },
+  "an_lanterne": {
+   "name": "Lanterne étoile",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 14,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "ceiling",
+   "light_at": [
+    0,
+    -1,
+    0
+   ],
+   "model": "zenith:f_an_lanterne",
+   "height": 1.0
+  },
+  "an_guirlande": {
+   "name": "Guirlande d'étoiles",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 9,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "wall",
+   "light_at": [
+    0,
+    -1,
+    0
+   ],
+   "model": "zenith:f_an_guirlande",
+   "height": 1.0
+  },
+  "an_cadeaux": {
+   "name": "Pile de cadeaux",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_cadeaux",
+   "height": 1.0
+  },
+  "an_canon": {
+   "name": "Canon à confettis",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_canon",
+   "height": 1.0
+  },
+  "an_caisse": {
+   "name": "Caisse de feux d'artifice",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_caisse",
+   "height": 1.0
+  },
+  "an_fusee": {
+   "name": "Fusée géante",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_fusee",
+   "height": 1.0
+  },
+  "an_sablier": {
+   "name": "Sablier de l'année",
+   "category": "nouvelan",
+   "solid": true,
+   "light": 0,
+   "seat": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "cells": [],
+   "seats": [],
+   "mount": "floor",
+   "model": "zenith:f_an_sablier",
+   "height": 1.0
   }
  },
  "blocks": {
@@ -2270,6 +2578,12 @@
    "instrument=basedrum,note=1,powered=true",
    "instrument=basedrum,note=2,powered=true",
    "instrument=basedrum,note=3,powered=true"
+  ],
+  "crate_nouvelan": [
+   "instrument=trumpet_exposed,note=4,powered=true",
+   "instrument=trumpet_exposed,note=5,powered=true",
+   "instrument=trumpet_exposed,note=6,powered=true",
+   "instrument=trumpet_exposed,note=7,powered=true"
   ],
   "f_bouteille_vin": [
    "instrument=basedrum,note=24,powered=true",
@@ -2878,6 +3192,12 @@
    "instrument=zombie,note=1,powered=true",
    "instrument=zombie,note=2,powered=true",
    "instrument=zombie,note=3,powered=true"
+  ],
+  "crate_nouvelan": [
+   "instrument=trumpet_oxidized,note=4,powered=false",
+   "instrument=trumpet_oxidized,note=5,powered=false",
+   "instrument=trumpet_oxidized,note=6,powered=false",
+   "instrument=trumpet_oxidized,note=7,powered=false"
   ],
   "f_moulin_automne": [
    "instrument=dragon,note=0,powered=false",
@@ -3876,6 +4196,244 @@
      "instrument=zombie,note=5,powered=false",
      "instrument=zombie,note=6,powered=false",
      "instrument=zombie,note=7,powered=false"
+    ]
+   }
+  ],
+  "f_an_horloge": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=zombie,note=8,powered=false",
+     "instrument=zombie,note=9,powered=false",
+     "instrument=zombie,note=10,powered=false",
+     "instrument=zombie,note=11,powered=false"
+    ]
+   },
+   {
+    "cell": [
+     0,
+     1,
+     0
+    ],
+    "states": [
+     "instrument=zombie,note=12,powered=false",
+     "instrument=zombie,note=13,powered=false",
+     "instrument=zombie,note=14,powered=false",
+     "instrument=zombie,note=15,powered=false"
+    ]
+   }
+  ],
+  "f_an_2027": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=0,powered=false",
+     "instrument=skeleton,note=1,powered=false",
+     "instrument=skeleton,note=2,powered=false",
+     "instrument=skeleton,note=3,powered=false"
+    ]
+   }
+  ],
+  "f_an_enseigne": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=4,powered=false",
+     "instrument=skeleton,note=5,powered=false",
+     "instrument=skeleton,note=6,powered=false",
+     "instrument=skeleton,note=7,powered=false"
+    ]
+   }
+  ],
+  "f_an_tour": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=8,powered=false",
+     "instrument=skeleton,note=9,powered=false",
+     "instrument=skeleton,note=10,powered=false",
+     "instrument=skeleton,note=11,powered=false"
+    ]
+   }
+  ],
+  "f_an_bouteille": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=skeleton,note=12,powered=false",
+     "instrument=skeleton,note=13,powered=false",
+     "instrument=skeleton,note=14,powered=false",
+     "instrument=skeleton,note=15,powered=false"
+    ]
+   }
+  ],
+  "f_an_buffet": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=0,powered=false",
+     "instrument=creeper,note=1,powered=false",
+     "instrument=creeper,note=2,powered=false",
+     "instrument=creeper,note=3,powered=false"
+    ]
+   }
+  ],
+  "f_an_ballons": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=4,powered=false",
+     "instrument=creeper,note=5,powered=false",
+     "instrument=creeper,note=6,powered=false",
+     "instrument=creeper,note=7,powered=false"
+    ]
+   }
+  ],
+  "f_an_boule": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=8,powered=false",
+     "instrument=creeper,note=9,powered=false",
+     "instrument=creeper,note=10,powered=false",
+     "instrument=creeper,note=11,powered=false"
+    ]
+   }
+  ],
+  "f_an_lanterne": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=creeper,note=12,powered=false",
+     "instrument=creeper,note=13,powered=false",
+     "instrument=creeper,note=14,powered=false",
+     "instrument=creeper,note=15,powered=false"
+    ]
+   }
+  ],
+  "f_an_guirlande": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=8,powered=false",
+     "instrument=trumpet_oxidized,note=9,powered=false",
+     "instrument=trumpet_oxidized,note=10,powered=false",
+     "instrument=trumpet_oxidized,note=11,powered=false"
+    ]
+   }
+  ],
+  "f_an_cadeaux": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_oxidized,note=12,powered=false",
+     "instrument=trumpet_oxidized,note=13,powered=false",
+     "instrument=trumpet_oxidized,note=14,powered=false",
+     "instrument=trumpet_oxidized,note=15,powered=false"
+    ]
+   }
+  ],
+  "f_an_canon": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=0,powered=false",
+     "instrument=trumpet_weathered,note=1,powered=false",
+     "instrument=trumpet_weathered,note=2,powered=false",
+     "instrument=trumpet_weathered,note=3,powered=false"
+    ]
+   }
+  ],
+  "f_an_caisse": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=4,powered=false",
+     "instrument=trumpet_weathered,note=5,powered=false",
+     "instrument=trumpet_weathered,note=6,powered=false",
+     "instrument=trumpet_weathered,note=7,powered=false"
+    ]
+   }
+  ],
+  "f_an_fusee": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=8,powered=false",
+     "instrument=trumpet_weathered,note=9,powered=false",
+     "instrument=trumpet_weathered,note=10,powered=false",
+     "instrument=trumpet_weathered,note=11,powered=false"
+    ]
+   }
+  ],
+  "f_an_sablier": [
+   {
+    "cell": [
+     0,
+     0,
+     0
+    ],
+    "states": [
+     "instrument=trumpet_weathered,note=12,powered=false",
+     "instrument=trumpet_weathered,note=13,powered=false",
+     "instrument=trumpet_weathered,note=14,powered=false",
+     "instrument=trumpet_weathered,note=15,powered=false"
     ]
    }
   ]

@@ -150,6 +150,12 @@ def crates():
                 parts[k]["display"] = parts[""]["display"]
             c = dict(g.BOXES[name], accent=crates2.THEMES[name]["acc"], gem=crates2.THEMES[name]["gem"], hinge=hinge)
             out[name] = (tex, parts, c)
+        import nouvelan3d   # box du Nouvel An, faite maison
+        tex, parts, hinge = nouvelan3d.crate()
+        parts[""]["display"] = block_display(parts[""], 0.55)
+        for k in ("_base", "_lid", "_inner"):
+            parts[k]["display"] = parts[""]["display"]
+        out["nouvelan"] = (tex, parts, dict(g.BOXES["zenith"], accent="#F7C957", gem="#C4233B", hinge=hinge))
         return out
     for name, (tex, m, (hy, hz)) in crates2.all_crates().items():
         tid = f"zenith:item/crate/{name}"

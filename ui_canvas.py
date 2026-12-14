@@ -283,7 +283,7 @@ def source_images(pack):
     out = {}
     for n in ("pb_1", "pb_2", "pb_3", "pb_4", "pb_5", "pb_6", "grade_chevalier", "grade_noble", "grade_roi", "grade_empereur"):
         out[n] = Image.open(f"{HERE}/src/shop/{n}.png").convert("RGBA")
-    for n in ("key_rare", "key_epic", "key_zenith", "crate_rare", "crate_epic", "crate_zenith", "crate_spawner", "crate_vote"):
+    for n in ("key_rare", "key_epic", "key_zenith", "key_nouvelan", "crate_rare", "crate_epic", "crate_zenith", "crate_spawner", "crate_vote"):
         out[n] = Image.open(f"{HERE}/src/icons/{n}.png").convert("RGBA")
     # rendus 3D (Blender, render_fast.py) des modèles fournis : pièces d'or 1..6, coffres de rareté
     for fn in sorted(os.listdir(f"{HERE}/src/shop/3d")):

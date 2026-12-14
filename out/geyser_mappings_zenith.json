@@ -1911,6 +1911,186 @@
      "display_handheld": false,
      "creative_category": "equipment"
     }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_horloge",
+    "bedrock_identifier": "zenith:f_an_horloge",
+    "display_name": "Horloge de minuit",
+    "bedrock_options": {
+     "icon": "zenith_f_an_horloge",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_2027",
+    "bedrock_identifier": "zenith:f_an_2027",
+    "display_name": "Grand 2027",
+    "bedrock_options": {
+     "icon": "zenith_f_an_2027",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_enseigne",
+    "bedrock_identifier": "zenith:f_an_enseigne",
+    "display_name": "Enseigne Bonne Année",
+    "bedrock_options": {
+     "icon": "zenith_f_an_enseigne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_tour",
+    "bedrock_identifier": "zenith:f_an_tour",
+    "display_name": "Tour de flûtes",
+    "bedrock_options": {
+     "icon": "zenith_f_an_tour",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_bouteille",
+    "bedrock_identifier": "zenith:f_an_bouteille",
+    "display_name": "Bouteille géante",
+    "bedrock_options": {
+     "icon": "zenith_f_an_bouteille",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_buffet",
+    "bedrock_identifier": "zenith:f_an_buffet",
+    "display_name": "Buffet du réveillon",
+    "bedrock_options": {
+     "icon": "zenith_f_an_buffet",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_ballons",
+    "bedrock_identifier": "zenith:f_an_ballons",
+    "display_name": "Ballons de fête",
+    "bedrock_options": {
+     "icon": "zenith_f_an_ballons",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_boule",
+    "bedrock_identifier": "zenith:f_an_boule",
+    "display_name": "Boule à facettes",
+    "bedrock_options": {
+     "icon": "zenith_f_an_boule",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_lanterne",
+    "bedrock_identifier": "zenith:f_an_lanterne",
+    "display_name": "Lanterne étoile",
+    "bedrock_options": {
+     "icon": "zenith_f_an_lanterne",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_guirlande",
+    "bedrock_identifier": "zenith:f_an_guirlande",
+    "display_name": "Guirlande d'étoiles",
+    "bedrock_options": {
+     "icon": "zenith_f_an_guirlande",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_cadeaux",
+    "bedrock_identifier": "zenith:f_an_cadeaux",
+    "display_name": "Pile de cadeaux",
+    "bedrock_options": {
+     "icon": "zenith_f_an_cadeaux",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_canon",
+    "bedrock_identifier": "zenith:f_an_canon",
+    "display_name": "Canon à confettis",
+    "bedrock_options": {
+     "icon": "zenith_f_an_canon",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_caisse",
+    "bedrock_identifier": "zenith:f_an_caisse",
+    "display_name": "Caisse de feux d'artifice",
+    "bedrock_options": {
+     "icon": "zenith_f_an_caisse",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_fusee",
+    "bedrock_identifier": "zenith:f_an_fusee",
+    "display_name": "Fusée géante",
+    "bedrock_options": {
+     "icon": "zenith_f_an_fusee",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
+   },
+   {
+    "type": "definition",
+    "model": "zenith:f_an_sablier",
+    "bedrock_identifier": "zenith:f_an_sablier",
+    "display_name": "Sablier de l'année",
+    "bedrock_options": {
+     "icon": "zenith_f_an_sablier",
+     "allow_offhand": true,
+     "display_handheld": false,
+     "creative_category": "equipment"
+    }
    }
   ]
  }

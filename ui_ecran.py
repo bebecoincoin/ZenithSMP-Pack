@@ -239,7 +239,7 @@ def icons(pack):
     for n, (t, s) in BLOCKS.items():
         o[n] = iso(tex(z, f"block/{t}"), tex(z, f"block/{s}"), tex(z, f"block/{s}"))
     for fn in os.listdir(f"{HERE}/src/shop/3d"):
-        if fn.endswith(".png"):
+        if fn.endswith(".png") and "nouvelan" not in fn:     # pas dans les écrans : leurs caractères ne bougent pas
             o[fn[:-4]] = square(Image.open(f"{HERE}/src/shop/3d/{fn}").convert("RGBA"), 64)
     for k in ("vote", "quete", "rare", "epic", "spawner", "zenith"):
         o["cle_" + k] = square(Image.open(f"{HERE}/src/icons/key_{k}.png").convert("RGBA"), 64, 2)

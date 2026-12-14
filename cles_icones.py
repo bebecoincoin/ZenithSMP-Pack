@@ -14,7 +14,7 @@ import soft3d
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = f"{HERE}/out/ZenithPack/assets/zenith"
 B = f"{HERE}/out/ZenithPack-bedrock/textures/zenith"
-NOMS = ("vote", "quete", "rare", "epic", "spawner", "zenith")
+NOMS = ("vote", "quete", "rare", "epic", "spawner", "zenith", "nouvelan")
 
 
 def rendu(n):

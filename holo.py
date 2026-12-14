@@ -347,6 +347,7 @@ TITLES = {
     "topheure": ("Top Temps de jeu", "montre", (134, 246, 255), (46, 182, 240), (8, 62, 112), (4, 28, 56)),
     "topmort": ("Top Morts", "crane", (255, 255, 255), (178, 184, 200), (58, 62, 76), (26, 28, 36)),
     "topjump": ("Top Jump", "fleches", (150, 255, 146), (48, 196, 104), (8, 78, 44), (4, 38, 20)),
+    "box_nouvelan": ("Box Nouvel An", "montre", (255, 236, 150), (247, 178, 46), (30, 38, 92), (10, 14, 44)),
     # au-dessus des PNJ (ZenithNPC)
     "pnj_casino": ("Casino", "jeton", (255, 232, 92), (246, 172, 30), (110, 60, 4), (54, 28, 2)),
     "pnj_roulette": ("Roulette", "roue", (255, 126, 104), (232, 48, 48), (98, 12, 18), (48, 4, 8)),
@@ -382,6 +383,8 @@ BIG = {
     "A": [".####.", "##..##", "##..##", "######", "##..##", "##..##", "##..##"],
     "M": ["##...##", "###.###", "#######", "##.#.##", "##...##", "##...##", "##...##"],
     "J": ["....##", "....##", "....##", "....##", "....##", "##..##", ".####."],
+    "v": ["......", "......", "##..##", "##..##", "##..##", ".####.", "..##.."],
+    "N": ["##..##", "###.##", "######", "######", "##.###", "##..##", "##..##"],
     "a": ["......", "......", ".####.", "....##", ".#####", "##..##", ".#####"],
     "d": ["....##", "....##", ".#####", "##..##", "##..##", "##..##", ".#####"],
     "e": ["......", "......", ".####.", "##..##", "######", "##....", ".#####"],
@@ -495,7 +498,7 @@ def title(key):
 
 def glyphs():
     """nom -> (image, ascent)"""
-    out = {k: (title(k), 13) for k in TITLES if not k.startswith("pnj_")}      # dépasse au-dessus de sa ligne : ne touche pas celle du dessous
+    out = {k: (title(k), 13) for k in TITLES if not k.startswith("pnj_") and k != "box_nouvelan"}      # dépasse au-dessus de sa ligne : ne touche pas celle du dessous
     grey, gold = (236, 240, 248), (255, 196, 40)
     for n, l, r in (("souris_droite", grey, gold), ("souris_gauche", gold, grey)):
         out[n] = (outline(bitmap(MOUSE, {"g": l, "D": r, "w": PAL["e"], "e": PAL["s"]}), (58, 64, 80, 255)), 8)
@@ -507,7 +510,7 @@ def glyphs():
         line.putpixel((x, 0), (236, 240, 248, a))
         line.putpixel((x + 1, 1), (40, 44, 56, a))
     out["trait"] = (line, 5)
-    out.update({k: (title(k), 13) for k in TITLES if k.startswith("pnj_")})      # à la fin : les anciens caractères ne bougent pas
+    out.update({k: (title(k), 13) for k in TITLES if k.startswith("pnj_")} | {"box_nouvelan": (title("box_nouvelan"), 13)})      # à la fin : les anciens caractères ne bougent pas
     return out
 
 

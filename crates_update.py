@@ -17,7 +17,7 @@ B = os.path.join(build.OUT, "ZenithPack-bedrock")
 build.bedrock_blocks(B)
 # icônes Bedrock des box : rendus 3D (src/icons/crate_*.png, faits par soft3d depuis les modèles achetés)
 from PIL import Image  # noqa: E402
-for name in ("vote", "quete", "rare", "epic", "spawner", "zenith"):
+for name in ("vote", "quete", "rare", "epic", "spawner", "zenith", "nouvelan"):
     ip = os.path.join(build.SRC, "icons", f"crate_{name}.png")
     icon = Image.open(ip).convert("RGBA")
     icon = icon.crop(icon.split()[3].getbbox())

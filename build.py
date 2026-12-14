@@ -207,7 +207,11 @@ def build_models3d(icons):
             wj(f"{A}/items/{mid}.json", {"model": {"type": "minecraft:model", "model": f"zenith:item/crate/{name}{part or '_full'}"}})
         import crates_mcmobs as MC
         if MC.available():   # clés du pack acheté (choix du joueur)
-            ktex, kj = MC.key(name)
+            if name == "nouvelan":
+                import nouvelan3d
+                ktex, kj = nouvelan3d.key()
+            else:
+                ktex, kj = MC.key(name)
             os.makedirs(f"{A}/textures/item/key", exist_ok=True)
             ktex.save(f"{A}/textures/item/key/{name}.png")
             wj(f"{A}/models/item/key/{name}.json", kj)
@@ -725,7 +729,7 @@ def build_furniture_blocks():
     reg = json.load(open(os.path.join(OUT, "furniture.json")))
     entries = [(f"crate_{n}", f"item/crate/{n}_full", 0) for n in reg["crates"]]
     entries += [(f"f_{fid}", f"item/furniture/{fid}", int(info.get("light", 0))) for fid, info in reg["furniture"].items()
-                if info["category"] not in ("casino", "bar")]     # casino, bar : barrière + modèle seulement, plus aucun bloc de note côté Java
+                if info["category"] not in ("casino", "bar", "nouvelan")]     # casino, bar : barrière + modèle seulement, plus aucun bloc de note côté Java
     variants = {}
     # numéros de blocs FIGÉS (block_ids.json, versionné) : un meuble garde toujours ses 4 états,
     # même si on en ajoute ou en retire d'autres -> les meubles déjà posés ne changent jamais d'apparence
@@ -794,7 +798,7 @@ def bedrock_parts(reg, ids, ids_path):
     out = {}
     PARTS.clear()
     for fid, (_, _, j, info) in FA.furniture().items():
-        if info["category"] not in ("casino", "bar"):
+        if info["category"] not in ("casino", "bar", "nouvelan"):
             continue
         for cell, els in FA.bedrock_parts(j, info):
             k = f"f_{fid}_" + "_".join(str(c + 1) for c in cell)

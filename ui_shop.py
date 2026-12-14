@@ -425,7 +425,7 @@ def build_layers(pack, wj):
 SPRITES = ["pb_1", "pb_2", "pb_3", "pb_4", "pb_5", "pb_6",
            "grade_chevalier", "grade_noble", "grade_roi", "grade_empereur"]
 MODELS3D = {
-    "key_rare": "zenith:item/key/rare", "key_epic": "zenith:item/key/epic", "key_zenith": "zenith:item/key/zenith",
+    "key_rare": "zenith:item/key/rare", "key_epic": "zenith:item/key/epic", "key_zenith": "zenith:item/key/zenith", "key_nouvelan": "zenith:item/key/nouvelan",
     "cape_zenith": "zenith:item/cape/zenith", "spawner": "minecraft:block/spawner",
 }
 SPAWNER_GUI = {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625] * 3}

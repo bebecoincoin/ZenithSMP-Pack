@@ -30,7 +30,9 @@ pistolet3d.build(build.PACK, build.wj)   # pistolet du ban (/owner)
 import pets3d  # noqa: E402
 pets3d.build(build.PACK, build.wj)        # pets (src/pets) et out/pet_rigs.json
 import parures3d  # noqa: E402
-parures3d.build(build.PACK, build.wj)     # ailes, anneau, auréole portés
+parures3d.build(build.PACK, build.wj)     # ailes, auréole portées
+import nouvelan3d  # noqa: E402
+nouvelan3d.accessoires(build.PACK, build.wj)   # chapeaux et accessoires du Nouvel An
 import shaders  # noqa: E402
 shaders.build(build.PACK)                 # cosmétiques invisibles en première personne (après capes)
 import ui_stone  # noqa: E402
