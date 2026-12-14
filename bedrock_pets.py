@@ -200,6 +200,9 @@ def build(B, pet_defs):
         if move and move != idle:
             animations["move"] = f"animation.zenith_pet_{pid}.{move}"
             animate = [{"idle": "query.ground_speed < 0.3"}, {"move": "query.ground_speed >= 0.3"}]
+            if "run" in names:
+                animations["run"] = f"animation.zenith_pet_{pid}.run"
+                animate[1:] = [{"move": "query.ground_speed >= 0.3 && query.ground_speed < 5.0"}, {"run": "query.ground_speed >= 5.0"}]
         elif idle:
             animate = ["idle"]
         ident = f"zenith:pet_{pid}"

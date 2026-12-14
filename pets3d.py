@@ -26,7 +26,7 @@ import models3d
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = f"{HERE}/src/pets"
 RIGS = f"{HERE}/out/pet_rigs.json"
-ANIMS = ("idle", "walk", "fly", "loop")   # animations utiles au plugin (en boucle)
+ANIMS = ("idle", "walk", "fly", "loop", "run", "jump", "fall", "land", "creep", "sit", "sleep", "swim")   # animations utiles au plugin (en boucle)
 STEP = 0.1                                  # secondes entre deux images (2 ticks)
 LIMIT = 23.5                                # demi-taille max d'un os autour de son pivot (bornes [-16, 32])
 

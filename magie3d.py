@@ -1,4 +1,4 @@
-"""Pets « magie noire » faits maison : chat noir, grimoire volant, crâne enflammé -> .bbmodel lisibles par pets3d.py et Blockbench.
+"""Pets « magie noire » faits maison : chat noir, grimoire volant, crâne -> .bbmodel lisibles par pets3d.py et Blockbench.
 
     python3 magie3d.py <dossier>     écrit <id>.bbmodel et <id>.png (aperçu)
 
@@ -72,15 +72,41 @@ class Pet:
                        "source": "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()})
         j = {"meta": {"format_version": "4.10", "model_format": "free", "box_uv": False}, "name": self.id, "resolution": {"width": N, "height": N},
              "elements": self.els, "outliner": json.loads(json.dumps(self.roots)), "textures": tx, "animations": [a for a, _ in self.an.values()]}
-        if pose:                                     # pour l'aperçu : fige une image de l'animation (rotations seulement)
-            nom, t = pose; pistes = self.an[nom][1]
+        if pose:                                     # pour l'aperçu : fige une image de l'animation (rotations et positions)
+            nom, t = pose; pistes = self.an[nom][1]; E = {e["uuid"]: e for e in json.loads(json.dumps(self.els))}; j["elements"] = list(E.values())
+            def pousse(g, v):
+                o = E[g] if isinstance(g, str) else g
+                o["origin"] = [a + b for a, b in zip(o["origin"], v)]
+                if isinstance(g, str): o["from"], o["to"] = ([a + b for a, b in zip(o[k], v)] for k in ("from", "to"))
+                else: [pousse(c, v) for c in g["children"]]
             def w(g):
                 if isinstance(g, dict):
-                    f = pistes.get(g["name"], {}).get("rotation")
-                    if f: g["rotation"] = [a + b for a, b in zip(g["rotation"], f(t))]
                     for c in g["children"]: w(c)
+                    ch = pistes.get(g["name"], {})
+                    if "position" in ch: pousse(g, ch["position"](t))
+                    if "rotation" in ch: g["rotation"] = [a + b for a, b in zip(g["rotation"], ch["rotation"](t))]
             for g in j["outliner"]: w(g)
         return j
+
+
+def au_sol(p, os_, toujours, jamais_dessous=(), pieds=()):
+    """cale l'animation en hauteur : le point le plus bas du modèle touche le sol (toujours), ou ne passe jamais dessous"""
+    import numpy as np, pets3d
+    for nom in (*toujours, *jamais_dessous):
+        j = p.json(); B = pets3d._bones(j); E = {e["uuid"]: e for e in j["elements"]}; a, pistes = p.an[nom]; ch = pets3d._channels(a, B); n = round(a["length"] / .1); dy = []
+        for i in range(n + 1):
+            M = pets3d._pose(B, ch, i * .1); bas = 99
+            for k, b in enumerate(B):
+                if pieds and b["name"] not in pieds: continue
+                for u in b["cubes"]:
+                    e = E[u]; R = pets3d._T(e["origin"]) @ pets3d._R(e.get("rotation", (0, 0, 0))) @ pets3d._T([-v for v in e["origin"]])
+                    for x in (0, 1):
+                        for y in (0, 1):
+                            for z in (0, 1): bas = min(bas, (M[k] @ R @ np.array([(e["from"], e["to"])[x][0], (e["from"], e["to"])[y][1], (e["from"], e["to"])[z][2], 1.]))[1])
+            dy.append(-bas if nom in toujours else max(0, -bas))
+        av = pistes.setdefault(os_, {}).get("position", lambda t: (0, 0, 0))
+        pistes[os_]["position"] = lambda t, av=av, dy=dy, n=n: (av(t)[0], av(t)[1] + dy[min(n, round(t * n))], av(t)[2])
+        p.anim(nom, a["length"], pistes); print(" ", nom, "calé de", round(min(dy), 2), "à", round(max(dy), 2))
 
 
 S = lambda t, k=1, d=0.: math.sin(2 * math.pi * (k * t + d))
@@ -114,17 +140,18 @@ def chat():
     poil, clair, violet, rose = matiere(p, N1, .05, .22), matiere(p, N2, .05, .2), matiere(p, V), matiere(p, (214, 110, 170))
     lueur = lambda *a: TURQ
     p.bone("corps", (0, 6, 0))
-    p.cube("corps", (-3.5, 4, -5), (3.5, 10, 5), poil); p.cube("corps", (-3, 4.5, 5), (3, 9.5, 6), poil); p.cube("corps", (-2.5, 4.2, -6), (2.5, 9, -5), clair)
-    for x, y, z in ((-3.6, 8, -2), (-3.6, 6, 2), (3.1, 7, 0), (3.1, 8.5, 3), (-1, 9.6, 2), (1.5, 9.6, -1), (-2, 9.6, 4)):      # étoiles dans le poil
-        p.cube("corps", (x, y, z), (x + .5, y + .5, z + .5), lueur, True)
+    p.cube("corps", (-3.5, 4, -.5), (3.5, 10, 5), poil); p.cube("corps", (-3, 4.5, 5), (3, 9.5, 6), poil)
+    p.bone("torse", (0, 7, 0), "corps"); p.cube("torse", (-3.4, 4.1, -5), (3.4, 9.9, 1), poil); p.cube("torse", (-2.5, 4.2, -6), (2.5, 9, -5), clair)
+    for x, y, z in ((-3.6, 8, -2), (-3.6, 6, 2), (3.1, 7, 1.5), (3.1, 8.5, 3), (-1, 9.6, 2), (1.5, 9.5, -1.5), (-2, 9.6, 4)):  # étoiles dans le poil
+        p.cube("torse" if z < 0 else "corps", (x, y, z), (x + .5, y + .5, z + .5), lueur, True)
     # tête
-    p.bone("tete", (0, 10, -5), "corps")
+    p.bone("tete", (0, 10, -5), "torse"); p.bone("yeux", (0, 11.8, -12), "tete")
     p.cube("tete", (-5, 8, -12), (5, 16, -4), poil); p.cube("tete", (-5.6, 8.6, -10.5), (5.6, 12.5, -6), clair)                    # joues
     p.cube("tete", (-2, 8.3, -13), (2, 10.8, -12), matiere(p, (62, 50, 84), .05))                                                   # museau
     p.cube("tete", (-.75, 10.1, -13.4), (.75, 11, -12.9), rose, d=2)
     for s in (-1, 1):
         a, b = sorted((s * 1.3, s * 4.1))
-        p.cube("tete", (a, 10.8, -12.25), (b, 13.8, -11.9), lambda f, x, y, w, h: CLAIR if y < 2 and x in (1, 2) else (10, 20, 34) if w * .4 <= x < w * .62 else mix(TURQ, (20, 170, 190), y / h), True, 2)      # yeux fendus
+        p.cube("yeux", (a, 10.8, -12.25), (b, 13.8, -11.9), lambda f, x, y, w, h: CLAIR if y < 2 and x in (1, 2) else (10, 20, 34) if w * .4 <= x < w * .62 else mix(TURQ, (20, 170, 190), y / h), True, 2)      # yeux fendus
         for k in (0, 1):                                                                                                                  # moustaches
             x0, x1 = sorted((s * 2, s * 7)); p.cube("tete", (x0, 9.2 + k, -12.6), (x1, 9.4 + k, -12.4), lambda *q: (206, 196, 232), rot=(0, s * -14, s * (k * 16 - 8)), origine=(s * 2, 9.3 + k, -12.5))
         o = f"oreille{'g' if s < 0 else 'd'}"; p.bone(o, (s * 3.3, 15.5, -8), "tete", (0, 0, -s * 8))
@@ -134,22 +161,54 @@ def chat():
     lune = [".###..", "###...", "##....", "##....", "###...", ".####."]                                                              # croissant de lune sur le front
     p.cube("tete", (-1.1, 13.5, -12.2), (1.3, 15.9, -12.05), lambda f, x, y, w, h: CLAIR if lune[y][x] == "#" else None, True, 2.5, faces="north")
     # collier et pendentif
-    p.cube("corps", (-3.9, 8.2, -5.4), (3.9, 9.6, -3.6), violet); p.bone("pendentif", (0, 8.4, -6), "corps")
+    p.cube("torse", (-3.9, 8.2, -5.4), (3.9, 9.6, -3.6), violet); p.bone("pendentif", (0, 8.4, -6), "torse")
     p.cube("pendentif", (-1, 6, -6.7), (1, 8.2, -6), lambda f, x, y, w, h: (255, 214, 92) if (x + y) % 3 else (255, 240, 170), d=2); p.cube("pendentif", (-.5, 6.5, -6.9), (.5, 7.5, -6.6), lueur, True)
     # pattes
     for nom, x, z in (("avg", -2.3, -3.6), ("avd", 2.3, -3.6), ("arg", -2.3, 3.6), ("ard", 2.3, 3.6)):
-        p.bone(nom, (x, 5, z), "corps"); p.cube(nom, (x - 1.2, 1, z - 1.2), (x + 1.2, 6, z + 1.2), poil); p.cube(nom, (x - 1.4, 0, z - 1.9), (x + 1.4, 1.6, z + 1.2), clair)
+        p.bone(nom, (x, 5.5, z), "torse" if z < 0 else "corps"); p.cube(nom, (x - 1.25, 2.4, z - 1.25), (x + 1.25, 6, z + 1.25), poil)
+        p.bone(nom + "2", (x, 2.9, z), nom); p.cube(nom + "2", (x - 1.15, 1, z - 1.15), (x + 1.15, 3.2, z + 1.15), poil); p.bone(nom + "3", (x, 1.2, z), nom + "2"); p.cube(nom + "3", (x - 1.4, 0, z - 1.9), (x + 1.4, 1.6, z + 1.2), clair)
     # queue en trois morceaux, bout en flamme
     p.bone("q1", (0, 8.5, 5.5), "corps", (-50, 0, 0)); p.cube("q1", (-1, 7.5, 5.5), (1, 9.5, 11), poil)
     p.bone("q2", (0, 8.5, 10.7), "q1", (-35, 0, 0)); p.cube("q2", (-1, 7.5, 10.3), (1, 9.5, 15), poil)
     p.bone("q3", (0, 8.5, 14.7), "q2", (35, 0, 0)); p.cube("q3", (-1.2, 7.3, 14.4), (1.2, 9.7, 17), violet)
     p.cube("q3", (-1.6, 6.9, 16.8), (1.6, 10.1, 19.4), lambda f, x, y, w, h: CLAIR if p.r.random() < .35 else TURQ, True); p.cube("q3", (-1, 7.5, 19.4), (1, 9.5, 21), lambda *a: TURQ, True); p.cube("q3", (-.5, 8, 21), (.5, 9, 22.3), lambda *a: FONCE, True)
-    queue = lambda k, a: {"q1": {"rotation": lambda t: (4 * S(t, k), a * S(t, k), 0)}, "q2": {"rotation": lambda t: (0, a * S(t, k, -.15), 0)}, "q3": {"rotation": lambda t: (0, a * 1.3 * S(t, k, -.3), 0)}}
-    tic = lambda t, d: max(0, 1 - abs(t - d) / .03)
-    p.anim("idle", 4, {"tete": {"rotation": lambda t: (2 * S(t, 2), 9 * S(t), 5 * S(t, 1, .25))}, "corps": {"position": lambda t: (0, .15 * S(t, 2), 0)}, "oreilleg": {"rotation": lambda t: (0, 0, 16 * tic(t, .3))}, "oreilled": {"rotation": lambda t: (0, 0, -16 * tic(t, .7))},
-                       "pendentif": {"rotation": lambda t: (0, 0, 5 * S(t, 2))}, **queue(1, 16)})
-    pas = lambda d: {"rotation": lambda t: (32 * S(t, 1, d), 0, 0)}
-    p.anim("walk", .8, {"corps": {"position": lambda t: (0, .5 * abs(S(t)), 0)}, "tete": {"rotation": lambda t: (3 * S(t, 2), 0, 0)}, "avg": pas(0), "ard": pas(0), "avd": pas(.5), "arg": pas(.5), "pendentif": {"rotation": lambda t: (10 * S(t, 2), 0, 0)}, **queue(1, 10)})
+    # --- animations. Angle x positif : patte vers l'avant, nez vers le haut ; genou négatif : pied replié vers l'arrière.
+    R = lambda x=0, y=0, z=0: {"rotation": lambda t: tuple(v(t) if callable(v) else v for v in (x, y, z))}
+    P_ = lambda y, z=0: {"position": lambda t: (0, y(t) if callable(y) else y, z(t) if callable(z) else z)}
+    def pattes(av, ar, gav=0, gar=0, dec=(0, 0, 0, 0), plat=.75):
+        """hanche et genou (fonction de t ou angle) des pattes avant et arrière ; dec : décalage de chaque patte ; plat : part de l'angle que la cheville rattrape (1 = pied à plat)"""
+        o = {}
+        for (n, h, g), d in zip((("avg", av, gav), ("avd", av, gav), ("arg", ar, gar), ("ard", ar, gar)), dec):
+            f = lambda v, d=d: (lambda t: v(t + d)) if callable(v) else v
+            h, g = f(h), f(g); va = lambda v, t: v(t) if callable(v) else v
+            o[n], o[n + "2"], o[n + "3"] = R(h), R(g), R(lambda t, h=h, g=g: -plat * (va(h, t) + va(g, t)))
+        return o
+    def queue(q1, balance, k=1, q2=0, q3=0, cote=0):
+        return {"q1": R(q1, lambda t: balance * S(t, k) + cote), "q2": R(q2, lambda t: balance * S(t, k, -.15) + cote), "q3": R(q3, lambda t: 1.3 * balance * S(t, k, -.3) + cote)}
+    tic = lambda t, d, l=.03: max(0, 1 - abs(t - d) / l)
+    ferme = lambda *q: {"scale": lambda t: (1, 1 - .92 * min(1, sum(tic(t, d, .035) for d in q)), 1)}
+    leve = lambda t: max(0, math.cos(2 * math.pi * t))                       # la patte avance : on plie le genou
+    ot = {"oreilleg": R(0, 0, lambda t: 16 * tic(t, .3)), "oreilled": R(0, 0, lambda t: -16 * tic(t, .7))}
+    p.anim("idle", 4, {"tete": R(lambda t: 2 * S(t, 2), lambda t: 11 * S(t), lambda t: 6 * S(t, 1, .25)), "torse": R(lambda t: 1.2 * S(t, 2)), "yeux": ferme(.2, .75), **ot, "pendentif": R(0, 0, lambda t: 5 * S(t, 2)), **queue(lambda t: 4 * S(t), 18)})
+    p.anim("walk", .6, {"corps": {**P_(lambda t: .35 * abs(S(t))), **R(0, lambda t: 3 * S(t), lambda t: 2 * S(t))}, "torse": R(0, lambda t: -6 * S(t)), "tete": R(lambda t: 3 * S(t, 2), lambda t: 3 * S(t), lambda t: -2 * S(t)), "pendentif": R(lambda t: 10 * S(t, 2)),
+                        **pattes(lambda t: 30 * S(t), lambda t: 30 * S(t), lambda t: -48 * leve(t), lambda t: -40 * leve(t), (0, .5, .5, 0)), **queue(0, 14)})
+    # course : galop, le dos se plie et se tend, oreilles couchées, queue à l'horizontale
+    p.anim("run", .5, {"corps": {**P_(lambda t: .9 + 1.3 * S(t, 1, .1)), **R(lambda t: 11 * S(t, 1, .3))}, "torse": R(lambda t: 15 * S(t, 1, .05)), "tete": R(lambda t: -6 - 14 * S(t, 1, .15)), "oreilleg": R(26), "oreilled": R(26), "pendentif": R(lambda t: 30 + 20 * S(t)),
+                       **pattes(lambda t: 8 + 56 * S(t), lambda t: 4 - 54 * S(t), lambda t: -70 * leve(t), lambda t: -55 * max(0, -math.cos(2 * math.pi * t)), (0, .08, 0, .08)), **queue(lambda t: 44 + 12 * S(t, 1, .3), 5, 1, lambda t: 22 + 12 * S(t, 1, .1), -20)})
+    # saut : corps étiré vers le haut ; chute : pattes avant cherchent le sol, queue en l'air ; atterrissage : s'écrase puis se relève
+    p.anim("jump", .4, {"corps": R(lambda t: 24 + 2 * S(t)), "torse": R(8), "tete": R(-12), "oreilleg": R(18), "oreilled": R(18), "pendentif": R(-22), **pattes(48, -52, lambda t: -18 + 5 * S(t), -12, (0, .5, 0, .5), .2), **queue(34, 4, 1, 20, -10)})
+    p.anim("fall", .6, {"corps": R(lambda t: -14 + 2 * S(t)), "torse": R(-4), "tete": R(16), "oreilleg": R(-10, 0, 12), "oreilled": R(-10, 0, -12), "pendentif": R(25), **pattes(lambda t: 32 + 9 * S(t), lambda t: 34 + 9 * S(t), -12, -50, (0, .5, .25, .75)), **queue(-24, 22, 1, -10, 10)})
+    ecrase = lambda t: math.sin(math.pi * min(1, t * 1.15 + .25)) if t < .65 else max(0, math.sin(math.pi * min(1, t * 1.15 + .25)))
+    p.anim("land", .5, {"corps": {**P_(lambda t: -1.9 * ecrase(t)), **R(lambda t: -5 * ecrase(t))}, "tete": R(lambda t: -14 * ecrase(t)), "yeux": {"scale": lambda t: (1, 1 - .7 * ecrase(t), 1)}, "pendentif": R(lambda t: 18 * S(t, 2)), **pattes(lambda t: 46 * ecrase(t), lambda t: 46 * ecrase(t), lambda t: -92 * ecrase(t), lambda t: -92 * ecrase(t), plat=1), **queue(lambda t: 22 * ecrase(t), 8)})
+    # accroupi en marchant : chasse, ventre au ras du sol
+    p.anim("creep", 1, {"corps": {**P_(lambda t: -2 + .2 * S(t, 2)), **R(-2, lambda t: 4 * S(t))}, "torse": R(-3, lambda t: -7 * S(t)), "tete": R(6, lambda t: 2 * S(t)), "oreilleg": R(20), "oreilled": R(20),
+                        **pattes(lambda t: 58 + 20 * S(t), lambda t: 58 + 20 * S(t), lambda t: -100 - 14 * leve(t), lambda t: -100 - 14 * leve(t), (0, .5, .5, 0), 1), **queue(44, 12, 2, 30, -30)})
+    # assis : accroupi sans bouger, en véhicule, ou après quelques secondes sans bouger
+    p.anim("sit", 4, {"corps": {**P_(-1.6), **R(24)}, "tete": R(lambda t: -17 + 3 * S(t), lambda t: 16 * S(t), lambda t: 7 * S(t, 1, .2)), "yeux": ferme(.15, .6, .68), **ot, "pendentif": R(-22), **pattes(-24, 60, 0, 6, plat=1), **queue(38, 5, 1, 34, -8, 26)})
+    # dodo : pain de mie, yeux fermés, respiration
+    p.anim("sleep", 4, {"corps": {**P_(-3.75), "scale": lambda t: (1 + .02 * S(t), 1 + .03 * S(t), 1)}, "tete": {**P_(-2.1, .6), **R(lambda t: -4 + 2 * S(t), 14, 9)}, "yeux": {"scale": lambda t: (1, .1, 1)}, "oreilleg": R(12, 0, 8), "oreilled": R(12, 0, lambda t: -8 - 14 * tic(t, .6)), "pendentif": R(60), **pattes(84, 84, -8, -8), **queue(46, 3, 1, 40, -30, 48)})
+    p.anim("swim", .8, {"corps": {**P_(lambda t: .5 * S(t)), **R(10, 0, lambda t: 5 * S(t))}, "tete": R(6), "oreilleg": R(0, 0, 14), "oreilled": R(0, 0, -14), **pattes(lambda t: 20 + 42 * S(t), lambda t: -14 + 42 * S(t), lambda t: -55 * leve(t), lambda t: -55 * leve(t), (0, .5, .5, 0)), **queue(38, 16, 1, 22, -10)})
+    au_sol(p, "corps", ("idle", "walk", "land", "creep", "sit", "sleep"), ("run",), ("corps", "torse", *(a + b for a in ("avg", "avd", "arg", "ard") for b in ("2", "3"))))
     return p
 
 
@@ -200,14 +259,14 @@ def grimoire():
     return p
 
 
-# ------------------------------------------------------------------ crâne enflammé
+# ------------------------------------------------------------------ crâne
 
 def crane():
     p = Pet("crane"); OS = (226, 216, 190)
     os_, sombre = matiere(p, OS, .09, .25, .3), lambda f, x, y, w, h: (22, 14, 30)
-    fissure = ({"up": [], "north": ["..........", ".....#....", "......#...", ".....#....", "....#....."], "east": ["....#.....", "...#......", "...##.....", ".....#...."], "south": ["..#.......", "...#......", "..##......", ".#........"]}, {"#": (120, 102, 92)})
+    fissure = ({"up": ["..........", "...#......", "....##....", "......#...", ".....#....", "......##.."], "north": ["..........", ".....#....", "......#...", ".....#....", "....#....."], "east": ["....#.....", "...#......", "...##.....", ".....#...."], "south": ["..#.......", "...#......", "..##......", ".#........"]}, {"#": (120, 102, 92)})
     p.bone("crane", (0, 9, 0))
-    p.cube("crane", (-5, 9, -5), (5, 17, 6), dessin(os_, fissure)); p.cube("crane", (-4.2, 17, -4), (4.2, 18, 5), os_); p.cube("crane", (-5.4, 11, -3), (5.4, 15.5, 4.5), os_)
+    p.cube("crane", (-5, 9, -5), (5, 17, 6), dessin(os_, fissure)); p.cube("crane", (-4.2, 17, -4), (4.2, 18, 5), dessin(os_, fissure)); p.cube("crane", (-5.4, 11, -3), (5.4, 15.5, 4.5), os_)
     p.cube("crane", (-4.6, 12.6, -5.8), (4.6, 14.6 + .3, -5), os_)                                                                    # arcade
     p.cube("crane", (-4.4, 7.4, -5.4), (4.4, 10, 1), os_)                                                                               # pommettes et mâchoire du haut
     for s in (-1, 1):
@@ -219,30 +278,14 @@ def crane():
     dent = matiere(p, (252, 248, 234), .03, .1, .12)
     p.cube("crane", (-4.2, 5.6, -4.6), (4.2, 7.4, -4.2), sombre)                                                                          # noir derrière les dents
     for i in range(5): x = -3.9 + i * 1.6; p.cube("crane", (x, 5.9 if i % 4 else 5.3, -5.3), (x + 1.2, 7.5, -4.4), dent)                # dents du haut, canines plus longues
-    p.cube("crane", (-3.2, 6, -3.8), (3.2, 8, 0), lambda *a: FONCE, True)                                                          # feu dans la bouche
+    p.cube("crane", (-3.2, 6, -3.8), (3.2, 8, 0), sombre)                                                                        # fond de la bouche
     p.bone("machoire", (0, 7.5, 1), "crane", (10, 0, 0))
     p.cube("machoire", (-4, 2.2, -5), (4, 4.2, 0), os_); p.cube("machoire", (-4.4, 2.6, -1.5), (-3.2, 8, 1), os_); p.cube("machoire", (3.2, 2.6, -1.5), (4.4, 8, 1), os_)
     for i in range(4): x = -3.1 + i * 1.65; p.cube("machoire", (x, 4.2, -4.9), (x + 1.2, 5.3, -4), dent)
-    # flammes : langues de cubes empilés, blanc à la base, bleu-vert foncé au bout
-    def langue(nom, x, y, z, h, l, rot):
-        p.bone(nom, (x, y, z), "crane", rot); n = 6
-        for i in range(n):
-            w = l * (.8, 1, .86, .62, .4, .2)[i]; dx, dz = (0, .12, .22, .05, -.2, -.1)[i] * l, (0, 0, .1, .25, .3, .5)[i] * l * .6
-            f = lambda fa, u, v, W, H, i=i: mix(mix(CLAIR, TURQ, min(1, (i + p.r.random() * .5) / 2)), FONCE, max(0, (i - 2.4 + p.r.random() * .6) / 3))
-            p.cube(nom, (x - w / 2 + dx, y + h * i / n, z - w / 2 + dz), (x + w / 2 + dx, y + h * (i + 1) / n, z + w / 2 + dz), f, True)
-    R = [("f0", 0, 17, 1.2, 15, 4.2, (-10, 0, 0)), ("f1", -3.2, 17, -1, 9.5, 2.8, (2, 30, 16)), ("f2", 3.2, 17, -.6, 11, 2.8, (-4, -30, -14)), ("f3", -3.4, 16.6, 4, 12, 3, (-24, 0, 12)), ("f4", 3.4, 16.6, 4, 9.5, 3, (-26, 0, -14)),
-         ("f5", 0, 16, 5.2, 11, 3.4, (-40, 0, 0)), ("f6", 0, 17.4, -2.9, 7, 2.2, (12, 45, 0)), ("f7", -5.2, 15, 3, 7, 2, (-22, 0, 26)), ("f8", 5.2, 15, 3, 7.5, 2, (-22, 0, -26))]
-    for r in R: langue(*r)
-    def feu(v, vent):
-        out = {}
-        for i, r in enumerate(R):
-            d = i * .37
-            out[r[0]] = {"rotation": lambda t, d=d: (vent + 7 * S(t, v, d), 0, 8 * S(t, v, d + .3)), "scale": lambda t, d=d: (1 + .1 * S(t, v * 2, d), 1 + .22 * S(t, v, d + .1), 1 + .1 * S(t, v * 2, d))}
-        return out
     claque = lambda t: 13 * max(0, S(t, 4)) if .55 < t < .95 else 0
     cligne = {"scale": lambda t: (1, 1 - .85 * max(0, 1 - abs(t - .4) / .035), 1)}
-    p.anim("idle", 4, {"crane": {"position": lambda t: (0, .9 * S(t), 0), "rotation": lambda t: (3 * S(t, 1, .2), 8 * S(t), 4 * S(t, 1, .4))}, "machoire": {"rotation": lambda t: (claque(t), 0, 0)}, "oeilg": cligne, "oeild": cligne, **feu(4, 0)})
-    p.anim("fly", 1.6, {"crane": {"position": lambda t: (0, .7 * S(t), 0), "rotation": lambda t: (9, 0, 5 * S(t))}, "machoire": {"rotation": lambda t: (9 + 7 * S(t, 2), 0, 0)}, **feu(3, -24)})
+    p.anim("idle", 4, {"crane": {"position": lambda t: (0, .9 * S(t), 0), "rotation": lambda t: (3 * S(t, 1, .2), 8 * S(t), 4 * S(t, 1, .4))}, "machoire": {"rotation": lambda t: (claque(t), 0, 0)}, "oeilg": cligne, "oeild": cligne})
+    p.anim("fly", 1.6, {"crane": {"position": lambda t: (0, .7 * S(t), 0), "rotation": lambda t: (9, 0, 5 * S(t))}, "machoire": {"rotation": lambda t: (9 + 7 * S(t, 2), 0, 0)}})
     return p
 
 
