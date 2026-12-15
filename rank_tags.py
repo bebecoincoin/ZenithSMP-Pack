@@ -23,6 +23,8 @@ EXTRA = {
     "J": ["..###", "...#.", "...#.", "...#.", "#..#.", ".##.."],
     "s": [".....", ".####", "#....", ".###.", "....#", "####."],
     "f": ["..##", ".#..", "####", ".#..", ".#..", ".#.."],
+    "B": ["####.", "#...#", "####.", "#...#", "#...#", "####."],
+    " ": ["..", "..", "..", "..", "..", ".."],
 }
 
 # grade LuckPerms -> (texte, tag du pack qui donne les couleurs et les crochets, image du pack telle quelle ?)
@@ -41,6 +43,8 @@ RANKS = {
     "default": ("Joueur", "player", False),
     "partenaire": ("Partenaire", "omega", False),
     "videaste": ("Videaste", "youtube", False),
+    # deux tags : dégradé de gauche (support, cyan) à droite (twitch, violet)
+    "betatesteur": ("Beta Testeur", ("support", "twitch"), False),
 }
 
 
@@ -58,26 +62,38 @@ def rank_image(rid):
     if not available() or rid not in RANKS:
         return None
     text, tpl, as_is = RANKS[rid]
-    t = Image.open(os.path.join(TAGS, f"{tpl}_text.png")).convert("RGBA")
+    left_tpl, right_tpl = tpl if isinstance(tpl, tuple) else (tpl, tpl)
+    t = Image.open(os.path.join(TAGS, f"{left_tpl}_text.png")).convert("RGBA")
+    t2 = Image.open(os.path.join(TAGS, f"{right_tpl}_text.png")).convert("RGBA")
     if as_is:
         return t
     font = _font()
-    a, b = t.getpixel((0, 0)), t.getpixel((1, 1))
-    c, d = t.getpixel((0, 11)), t.getpixel((1, 10))
+
+    def couleurs(im):
+        return im.getpixel((0, 0)), im.getpixel((1, 1)), im.getpixel((0, 11)), im.getpixel((1, 10))
+
+    gauche, droite = couleurs(t), couleurs(t2)
     glyphs = [font.get(ch) or font.get(ch.lower()) or font.get(ch.upper()) for ch in text]
     glyphs = [g for g in glyphs if g]
     tw = sum(len(g[0]) for g in glyphs) + max(0, len(glyphs) - 1)
     w = 7 + tw + 7
     img = Image.new("RGBA", (w, 12), (0, 0, 0, 0))
     img.paste(t.crop((0, 0, 7, 12)), (0, 0))
-    img.paste(t.crop((t.width - 7, 0, t.width, 12)), (w - 7, 0))
-    column = [a, b, a, a, a, a, c, c, c, c, d, c]
+    img.paste(t2.crop((t2.width - 7, 0, t2.width, 12)), (w - 7, 0))
+
+    def melange(x):
+        k = 0 if w <= 15 else (x - 7) / (w - 15)
+        return tuple(tuple(round(u + (v - u) * k) for u, v in zip(cg, cd)) for cg, cd in zip(gauche, droite))
+
     for x in range(7, w - 7):
+        a, b, c, d = melange(x)
+        column = [a, b, a, a, a, a, c, c, c, c, d, c]
         for y in range(12):
             img.putpixel((x, y), column[y])
     x = 7
     for g in glyphs:
         for gx in range(len(g[0])):
+            a, b, c, d = melange(x + gx)
             for gy in range(6):
                 if g[gy][gx] == "#":
                     img.putpixel((x + gx, 3 + gy), b if gy < 3 else d)
