@@ -21,7 +21,7 @@ F = [
 EDGE = [(27, 14), (73, 14), (94, 36), (50, 92), (6, 36)]
 
 
-def gem(s=64, tilt=0, star=None):
+def gem_hd(s=64, tilt=0, star=None):
     """gemme violette taillée, contour sombre, éclat"""
     star = s >= 48 if star is None else star
     k = 8
@@ -56,7 +56,7 @@ def gem(s=64, tilt=0, star=None):
     return img.resize((s, s), Image.LANCZOS)
 
 
-def coin(s=64):
+def coin_hd(s=64):
     """pièce d'or épaisse, Z en relief"""
     k = 8
     S = s * k
@@ -97,7 +97,7 @@ def pack(n, s=256):
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
 
     def put(size, cx, cy, tilt=0, star=True):
-        g = gem(int(size * s / 100), tilt, star)
+        g = gem_hd(int(size * s / 100), tilt, star)
         sh = Image.new("RGBA", g.size, (20, 4, 40, 0))
         sh.putalpha(g.getchannel("A").point(lambda v: v * 90 // 255))
         x, y = int(cx * s / 100 - g.width / 2), int(cy * s / 100 - g.height / 2)
@@ -124,6 +124,86 @@ def pack(n, s=256):
             put(z, x, y, t, z > 37)
     return img
 
+
+
+# ---------------------------------------------------------------- logos pixel (style Minecraft)
+# 16 x 16, agrandis sans lissage : icônes de la boutique, du /trade et des écrans.
+PX_GEM = [
+    "..............w.",
+    ".............www",
+    "..............w.",
+    "...oooooooooo...",
+    "..obbaabbcccdo..",
+    ".obaabbbbcccddo.",
+    "obbbbbbccccddddo",
+    "occccbbbbdddeeeo",
+    ".occcbbbddddeeo.",
+    "..occbbbdddeeo..",
+    "...ocbbddddeo...",
+    "....ocbbddeo....",
+    ".....obbdeo.....",
+    "......obdo......",
+    ".......oo.......",
+    "................",
+]
+GEM_COL = {"o": (46, 12, 86), "a": (250, 236, 255), "b": (222, 170, 255), "c": (186, 112, 252),
+           "d": (150, 70, 240), "e": (104, 34, 198), "w": (255, 255, 255)}
+
+
+def _px(rows, col):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, r in enumerate(rows):
+        for x, ch in enumerate(r):
+            if ch in col:
+                im.putpixel((x, y), col[ch] + (255,))
+    return im
+
+
+def _up(im, s):
+    """agrandit sans lissage ; taille non multiple de 16 : on passe par le multiple au-dessus"""
+    k = max(1, -(-s // 16))
+    big = im.resize((16 * k, 16 * k), Image.NEAREST)
+    return big if big.width == s else big.resize((s, s), Image.NEAREST)
+
+
+def gem16():
+    return _px(PX_GEM, GEM_COL)
+
+
+COIN_COL = {"o": (74, 36, 4), "r": (168, 88, 8), "m": (222, 140, 20), "g": (255, 190, 40),
+            "l": (255, 222, 104), "w": (255, 247, 196), "z": (255, 249, 214), "s": (176, 96, 8)}
+PX_COIN = [
+    "....oooooooo....",
+    "..oowwllllggoo..",
+    ".owllggggggggmo.",
+    ".olgzzzzzzzggmo.",
+    "olggzzzzzzzsggmo",
+    "olgggggggzzsggmo",
+    "olggggggzzsgggmo",
+    "omgggggzzsggggmo",
+    "omggggzzsgggggmo",
+    "omgggzzsgggggmmo",
+    "omggzzzzzzzggmmo",
+    ".omggsssssssmmo.",
+    ".ormmmmmmmmmmro.",
+    "..orrmmmmmmrro..",
+    "...oorrrrrroo...",
+    ".....oooooo.....",
+]
+
+
+def coin16():
+    return _px(PX_COIN, COIN_COL)
+
+
+def gem(s=64, tilt=0, star=None):
+    """gemme PB en pixel art (tilt/star gardés pour la compatibilité, sans effet)"""
+    return _up(gem16(), s)
+
+
+def coin(s=64):
+    """pièce Z en pixel art"""
+    return _up(coin16(), s)
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

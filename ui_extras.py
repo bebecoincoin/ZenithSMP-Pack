@@ -187,6 +187,9 @@ def screen_cosmetics():
 def build_gui(pack, wj):
     tdir = f"{pack}/assets/zenith/textures/gui_font"
     os.makedirs(tdir, exist_ok=True)
+    # objet invisible des menus (zenith:blank) : sans lui, damier violet et noir à la place
+    os.makedirs(f"{pack}/assets/zenith/items", exist_ok=True)
+    wj(f"{pack}/assets/zenith/items/blank.json", {"model": {"type": "minecraft:empty"}})
     providers = [{"type": "space", "advances": {**SPACE_POS, **SPACE_NEG}}]
     makers = {"shop": screen_shop, "confirm": screen_confirm, "trade": screen_trade, "spawner": screen_spawner,
               "storage": screen_storage, "cosmetics": screen_cosmetics,
